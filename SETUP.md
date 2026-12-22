@@ -8,7 +8,7 @@ The learner approved these in the setup message: pushing to main of this repo no
 
 - Confirm the attached repo is the learner's own copy and is **private**. If it is public, stop and ask them to make it private, because it will hold their results. If it is the original kit rather than their copy, or you cannot push to it, point them to README steps 1 and 2.
 - Confirm `/mnt/project-files/` exists and is writable.
-- Find the objectives PDF attached to their message. If it is missing, ask for it along with the questions in step 2, and link the download in README.
+- Find the objectives attached to their message, as the PDF or as a finished `N10-009-objectives.md`. If it is missing, ask for it along with the questions in step 2, and link the download in README.
 
 ## 2. Ask, in one message
 
@@ -21,7 +21,9 @@ Carry on with everything that does not depend on the answers. Write the answers 
 
 ## 3. Turn the PDF into the objectives file
 
-Write `N10-009-objectives.md`. Item ids are counted from its structure, so the shape matters:
+If the learner attached a finished `N10-009-objectives.md` instead of the PDF, use it as it is, run the check below for the counts and structure, and skip the writing.
+
+Otherwise write `N10-009-objectives.md`. Item ids are counted from its structure, so the shape matters:
 
 - `# CompTIA Network+ Certification Exam Objectives`, then the exam number and document version.
 - `## Exam Domain Weightings` with a table of domain and percentage. They must total 100.
