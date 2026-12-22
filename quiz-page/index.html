@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net+ Quiz</title>
+<meta name="claude:search" content="A study page for CompTIA Network+ with three tabs: an opening quiz, a closing quiz and a quick multiple choice drill. Quiz questions are open-ended with typed answer boxes, one question per screen, submitted for grading at the end. The drill tab asks multiple choice questions on the topics missed most.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--pan:light-dark(#eef2ff,#141a2e);--ink:light-dark(#0b1020,#e8ecf8);--mut:light-dark(#4a5470,#a3acc6);--line:light-dark(#d3dbf5,#2a3354);--acc:light-dark(#1240e0,#7d9bff);--strip:#1240e0;--ok:light-dark(#0b7a3b,#5fd38d);--no:light-dark(#b42318,#ff8a80);--okb:light-dark(#e7f6ed,#10291b);--nob:light-dark(#fdecea,#2e1412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--strip);color:#fff;padding:18px 0 0}
+header h1{font-size:34px}
+#status{margin:6px 0 14px;font-size:15px;opacity:.95}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;font:600 16px Inter,sans-serif;color:#fff;background:transparent;border:0;border-radius:10px 10px 0 0;padding:12px 18px;min-height:48px;cursor:pointer;opacity:.85}
+nav button[aria-selected=true]{background:var(--bg);color:var(--acc);opacity:1}
+nav button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffd24d;margin-left:8px;vertical-align:middle}
+main{padding:24px 0 60px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:22px}
+.lead{font-size:19px;font-weight:600;margin:0 0 6px}
+.mut{color:var(--mut);font-size:15px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:15px;margin-bottom:14px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}.prog i{display:block;height:100%;background:var(--acc)}
+.stem{font-size:18px;margin:0 0 16px;white-space:pre-wrap}
+.part{margin:0 0 18px}
+.part label{display:block;font-weight:600;margin-bottom:8px}
+textarea{width:100%;min-height:110px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+textarea:disabled{opacity:.6}
+.reason{font-weight:600;margin:4px 0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{font:600 16px Inter,sans-serif;min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.small{min-height:40px;padding:6px 14px;font-size:15px}
+.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.spacer{flex:1}
+.review li{margin:6px 0}.review .blank{color:var(--no);font-weight:600}
+.score{font:700 52px/1 "Space Grotesk",sans-serif;color:var(--acc);margin:6px 0}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss b{display:block}
+.ready{background:var(--okb);color:var(--ok);border-radius:10px;padding:12px 14px;font-weight:600;margin:14px 0}
+.warn{background:var(--nob);color:var(--no);border-radius:10px;padding:12px 14px;margin:14px 0}
+.lesson{margin-top:18px}
+.lesson p{white-space:pre-wrap}
+section+section{margin-top:22px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{text-align:left;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--okb)}.opt.wrong{border-color:var(--no);background:var(--nob)}
+.fb{border-radius:10px;padding:14px;margin-top:8px}.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}.fb p{margin:6px 0 0}
+.stats{margin-top:6px;display:flex;gap:22px;flex-wrap:wrap;margin-bottom:16px}.stats b{display:block;font:700 28px "Space Grotesk",sans-serif;color:var(--acc)}.stats span{font-size:14px;color:var(--mut)}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:40px}
+ol.rank{padding-left:22px}ol.rank li{margin:4px 0}ol.rank small{color:var(--mut)}
+@media(max-width:600px){header h1{font-size:28px}.card{padding:16px}.score{font-size:44px}}
+.topo{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;overflow-x:auto;margin:10px 0}.topo svg{display:block;width:100%;min-width:620px;height:auto}
+.topo .ln{stroke:var(--mut);stroke-width:2}.topo .ll,.topo .ip{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.topo .ll{fill:var(--mut);font:12px Inter,sans-serif;text-anchor:middle}
+.topo .nd{cursor:pointer}.topo .nd rect{fill:var(--pan);stroke:var(--line);stroke-width:2}.topo .nd:hover rect,.topo .nd:focus rect{stroke:var(--acc)}.topo .nd:focus{outline:none}
+.topo .nd.sel rect{stroke:var(--acc);stroke-width:4}.topo .nd.right rect{stroke:var(--ok);stroke-width:4;fill:var(--okb)}.topo .nd.wrong rect{stroke:var(--no);stroke-width:4;fill:var(--nob)}
+.topo .ic{fill:var(--acc);font:700 13px "Space Grotesk",sans-serif;text-anchor:middle}.topo .lb{fill:var(--ink);font:600 13px Inter,sans-serif;text-anchor:middle}.topo .ip{fill:var(--mut);font:12px ui-monospace,monospace;text-anchor:middle}
+.tool{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0;background:var(--bg)}.tool .bar{background:#1f2937;color:#e5e7eb;font:600 13px ui-monospace,monospace;padding:8px 12px}
+.tscroll{overflow-x:auto}.tool table{border-collapse:collapse;width:100%;font:14px/1.4 ui-monospace,Menlo,monospace}.tool th{text-align:left;padding:8px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}.tool td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tool tbody tr{cursor:pointer}.tool tbody tr:hover,.tool tbody tr:focus{background:var(--pan);outline:none}.tool tr.sel{background:var(--pan);box-shadow:inset 4px 0 var(--acc)}.tool tr.right{background:var(--okb);box-shadow:inset 4px 0 var(--ok)}.tool tr.wrong{background:var(--nob);box-shadow:inset 4px 0 var(--no)}
+.cfg{padding:14px;display:grid;gap:12px}.cfg label{display:grid;gap:6px;font-weight:600}.cfg select,.pick select{font:16px Inter,sans-serif;min-height:44px;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--pan);color:var(--ink);max-width:100%}
+.okt{color:var(--ok);font-weight:600}.not{color:var(--no);font-weight:600}.pick{display:grid;gap:6px;font-weight:600;margin-top:14px}
+.ord{padding-left:24px}.ord li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0;background:var(--bg)}.ord li.right{border-color:var(--ok);background:var(--okb)}.ord li.wrong{border-color:var(--no);background:var(--nob)}.mv{display:flex;gap:6px;flex:none}
+.opt.on{border-color:var(--acc);box-shadow:inset 4px 0 var(--acc)}
+.scen summary{font-weight:600}.scen{margin:0 0 14px}
+.prog i.busy{width:40%;animation:slide 1.4s ease-in-out infinite alternate}@keyframes slide{from{margin-left:0}to{margin-left:60%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Net+ Quiz</h1>
+    <p id="status">Loading your next quiz&hellip;</p>
+    <nav role="tablist">
+      <button role="tab" id="t-opening" data-tab="opening" aria-selected="false">Opening quiz</button>
+      <button role="tab" id="t-closing" data-tab="closing" aria-selected="false">Closing quiz</button>
+      <button role="tab" id="t-drill" data-tab="drill" aria-selected="false">Quick drill</button>
+      <button role="tab" id="t-pbq" data-tab="pbq" aria-selected="false">PBQ drill</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="view" aria-live="polite"><div class="card"><p class="lead">Loading&hellip;</p></div></main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = 'netplus-quiz-v1';
+let files = null, db = null, cm = null;
+let current = null;                  // quiz/current.json
+const Q = {}, RES = {}, ANS = {}, SUB = {}, STAT = {}, LES = {};
+let tab = null, pos = {opening: -1, closing: -1}, saveT = {}, subscribed = {};
+let local = {}; try { local = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
+const keep = () => { try { localStorage.setItem(LS, JSON.stringify(local)); } catch (e) {} };
+
+async function readJSON(path) {
+  for (let i = 0; i < 2; i++) {
+    try { const r = await files.read(path); return JSON.parse(new TextDecoder().decode(r.bytes)); }
+    catch (e) { if (e && e.code === 'not_found') return null; if (i) throw e; await new Promise(r => setTimeout(r, 1500)); }
+  }
+}
+const timeout = (p, ms = 10000) => Promise.race([p, new Promise((_, r) => setTimeout(() => r({code: 'timeout'}), ms))]);
+
+// ---------- quiz data ----------
+function flat(q) {               // list of screens: {sec, qu, i, n, of}
+  const out = [];
+  for (const s of q.sections) s.questions.forEach((qu, i) => out.push({sec: s, qu, i, of: s.questions.length}));
+  return out;
+}
+const pkey = (s, qu, p) => s.id + '.' + qu.n + '.' + (p.label || 'x');
+function answers(id) { return ANS[id] || (ANS[id] = Object.assign({a: {}, dk: {}}, local['a_' + id] || {})); }
+
+function saveAns(id) {
+  const a = answers(id); a.updated_at = new Date().toISOString();
+  local['a_' + id] = a; keep();
+  if (!db) return;
+  clearTimeout(saveT[id]);
+  saveT[id] = setTimeout(() => { db.doc('answers/' + id).set(JSON.parse(JSON.stringify(a))).catch(() => {}); }, 800);
+}
+
+async function loadQuiz(id) {
+  if (!id || Q[id]) return;
+  const q = await readJSON('quiz/' + id + '.json');
+  if (q) Q[id] = q;
+  RES[id] = await readJSON('quiz/results/' + id + '-results.json');
+  if (db) {
+    try {
+      const [a, s] = await timeout(Promise.all([db.doc('answers/' + id).get(), db.doc('submissions/' + id).get()]));
+      if (a.exists) { const d = JSON.parse(JSON.stringify(a.data())); if (!ANS[id] || (d.updated_at || '') >= (answers(id).updated_at || '')) ANS[id] = Object.assign({a: {}, dk: {}}, d); }
+      if (s.exists) SUB[id] = s.data();
+    } catch (e) {}
+    try { const l = await timeout(db.doc('lessons/' + id).get()); if (l.exists) LES[id] = JSON.parse(JSON.stringify(l.data())); } catch (e) {}
+    if (!subscribed[id]) {
+      subscribed[id] = true;
+      db.doc('status/' + id).onSnapshot(async snap => {
+        const was = STAT[id];
+        STAT[id] = snap.exists ? snap.data() : null;
+        if (STAT[id] && STAT[id].graded && !RES[id]) RES[id] = await readJSON('quiz/results/' + id + '-results.json').catch(() => null);
+        if (JSON.stringify(was) !== JSON.stringify(STAT[id])) { header(); if (tab !== 'drill') render(); }
+      }, () => {});
+    }
+  }
+}
+
+function stateOf(id) {
+  if (!id || !Q[id]) return 'none';
+  if (RES[id]) return 'graded';
+  if (SUB[id] || local['sub_' + id]) return 'submitted';
+  const a = answers(id);
+  return Object.keys(a.a).length || Object.keys(a.dk).length ? 'started' : 'new';
+}
+
+function header() {
+  if (!current) return;
+  const c = current.closing, o = current.opening;
+  const sc = stateOf(c), so = stateOf(o);
+  let msg;
+  const kurt = id => STAT[id] && STAT[id].kurt_ready;
+  if (c && (sc === 'new' || sc === 'started')) msg = 'Next: ' + Q[c].label + ', on the Closing quiz tab.';
+  else if (o && (so === 'new' || so === 'started')) msg = 'Next: ' + Q[o].label + ', on the Opening quiz tab.';
+  else if ((o && so === 'submitted' && !kurt(o)) || (c && sc === 'submitted' && !kurt(c))) msg = 'Submitted. Grading now; Kurt\'s plan updates right after.';
+  else if ((o && kurt(o)) || (c && kurt(c))) msg = 'Kurt is ready. Start your voice teach whenever you like.';
+  else msg = 'All caught up. The Quick drill tab is always open.';
+  $('status').textContent = msg;
+  for (const t of ['opening', 'closing']) {
+    const id = current[t], st = stateOf(id), b = $('t-' + t);
+    b.querySelector('.dot')?.remove();
+    if (st === 'new' || st === 'started') b.insertAdjacentHTML('beforeend', '<span class="dot" aria-label="ready"></span>');
+  }
+}
+
+// ---------- render ----------
+function setTab(t, push) {
+  tab = t;
+  for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.tab === t);
+  if (push && location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+  render();
+}
+
+function render() {
+  if (tab === 'drill') return Drill.render();
+  if (tab === 'pbq') return PBQ.render();
+  const id = current && current[tab];
+  const st = stateOf(id), v = $('view');
+  const other = tab === 'opening' ? 'closing' : 'opening';
+  if (st === 'none') {
+    v.innerHTML = `<div class="card"><p class="lead">No ${tab} quiz waiting right now.</p><p class="mut">${tab === 'opening' ? 'A new opening quiz shows up here once the next topic is ready.' : 'Your next closing quiz shows up here after Kurt has taught the topic.'}</p>${current && current[other] && ['new','started'].includes(stateOf(current[other])) ? `<div class="row"><button class="btn" data-go="${other}">Go to the ${other} quiz</button></div>` : ''}</div>`;
+    return;
+  }
+  const q = Q[id];
+  if (st === 'graded') return renderResults(id);
+  if (st === 'submitted') return renderSubmitted(id);
+  const screens = flat(q);
+  let p = pos[tab];
+  if (p < 0) {
+    const a = answers(id);
+    v.innerHTML = `<div class="card"><p class="mut">${esc(q.label)}</p>${q.sections.map(s => `<p class="lead">${esc(s.heading)}</p>`).join('')}
+      <p class="mut">Type your answer in the box under each question. Your answers save as you go, so you can close this and come back.</p>
+      <div class="row"><button class="btn" id="start">${Object.keys(a.a).length ? 'Pick up where you left off' : 'Start'}</button></div></div>`;
+    $('start').onclick = () => { pos[tab] = Math.min(local['p_' + id] || 0, screens.length - 1); render(); window.scrollTo(0, 0); };
+    return;
+  }
+  if (p >= screens.length) return renderReview(id, screens);
+  const {sec, qu, i, of} = screens[p], a = answers(id);
+  const first = i === 0 && sec !== q.sections[0];
+  v.innerHTML = `<div class="card">
+    ${first ? `<p class="lead">${esc(sec.heading)}</p>` : ''}
+    <div class="meta"><span>${esc(sec.kind === 'voice_retest' || sec.kind === 'check_first' ? 'Re-test' : q.label)}</span><span>Question ${i + 1} of ${of}</span></div>
+    <div class="prog"><i style="width:${Math.round((p + 1) / screens.length * 100)}%"></i></div>
+    <p class="stem">${esc(qu.stem)}</p>
+    ${qu.parts.map(pt => { const k = pkey(sec, qu, pt), dk = !!a.dk[k]; return `<div class="part">
+      ${pt.ask ? `<label for="f-${esc(k)}">${pt.label ? esc(pt.label) + ') ' : ''}${esc(pt.ask)}</label>` : ''}
+      <textarea id="f-${esc(k)}" data-k="${esc(k)}" ${dk ? 'disabled' : ''} placeholder="Your answer" aria-label="Answer ${esc(pt.label || '')}">${esc(a.a[k] || '')}</textarea>
+      <div class="row"><button class="btn small alt ${dk ? 'on' : ''}" data-dk="${esc(k)}" aria-pressed="${dk}">Don't know</button></div></div>`; }).join('')}
+    <p class="reason">${esc(qu.reason_line)}</p>
+    <div class="row"><button class="btn alt" id="back" ${p === 0 ? 'disabled' : ''}>Back</button><span class="spacer"></span><button class="btn" id="next">${p === screens.length - 1 ? 'Review and submit' : 'Next'}</button></div>
+    <div class="row"><button class="btn small alt" id="finish">Finish now</button><span class="mut" id="fmsg">Ends the quiz here and grades what you've answered.</span></div></div>`;
+  local['p_' + id] = p; keep();
+  v.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => { a.a[t.dataset.k] = t.value; if (!t.value) delete a.a[t.dataset.k]; saveAns(id); header(); }));
+  v.querySelectorAll('[data-dk]').forEach(b => b.onclick = () => { const k = b.dataset.dk; if (a.dk[k]) delete a.dk[k]; else a.dk[k] = true; saveAns(id); render(); });
+  $('finish').onclick = () => { const b = $('finish'); if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'Tap again to finish'; $('fmsg').textContent = 'Questions you have not reached are skipped, not counted wrong.'; return; } submit(id, b, p); };
+  $('back').onclick = () => { pos[tab]--; render(); window.scrollTo(0, 0); };
+  $('next').onclick = () => { pos[tab]++; render(); window.scrollTo(0, 0); };
+  const firstBox = v.querySelector('textarea:not(:disabled)'); if (firstBox && !firstBox.value && matchMedia('(min-width:700px)').matches) firstBox.focus();
+}
+
+function renderReview(id, screens) {
+  const q = Q[id], a = answers(id);
+  let blank = 0;
+  const items = screens.map(({sec, qu, i}, idx) => {
+    const miss = qu.parts.filter(pt => { const k = pkey(sec, qu, pt); return !a.dk[k] && !(a.a[k] || '').trim(); }).length;
+    blank += miss;
+    return `<li><button class="btn small alt" data-jump="${idx}">${sec.kind === 'voice_retest' ? 'Re-test ' : ''}Question ${i + 1}</button> ${miss ? `<span class="blank">${miss} box${miss > 1 ? 'es' : ''} empty</span>` : '<span class="mut">answered</span>'}</li>`;
+  }).join('');
+  $('view').innerHTML = `<div class="card"><p class="lead">Ready to submit ${esc(q.label)}?</p>
+    <p class="mut">${blank ? blank + ' empty box' + (blank > 1 ? 'es count' : ' counts') + ' as "don\'t know". You can go back and fill ' + (blank > 1 ? 'them' : 'it') + ' first.' : 'Every box has an answer.'} Once you submit, the answers lock and grading starts.</p>
+    <ul class="review">${items}</ul>
+    <div class="row"><button class="btn alt" id="back">Back</button><span class="spacer"></span><button class="btn" id="submit">Submit for grading</button></div><p id="smsg" class="mut"></p></div>`;
+  $('view').querySelectorAll('[data-jump]').forEach(b => b.onclick = () => { pos[tab] = +b.dataset.jump; render(); window.scrollTo(0, 0); });
+  $('back').onclick = () => { pos[tab]--; render(); };
+  $('submit').onclick = () => submit(id, $('submit'));
+}
+
+async function wake(id, el) {
+  // Sends a short note to Claude on this page, which starts grading right away.
+  if (!cm) return 'none';
+  try {
+    if (await cm.canSendToClaude() !== 'available') return 'none';
+    const anchor = await cm.anchorFor(el);
+    await cm.sendToClaude({anchor, text: 'Quiz submitted: ' + id + ' (' + Q[id].label + '). Grade only what was answered if it was ended early. Please grade it now under tutor section 14 and update Kurt\'s plan.'});
+    return 'sent';
+  } catch (e) { return e && e.code === 'consent_required' ? 'consent' : 'none'; }
+}
+
+async function submit(id, btn, stopAt) {
+  const msg = t => { const m = $('smsg') || $('fmsg'); if (m) m.textContent = t; };
+  btn.disabled = true; msg('Saving your answers…');
+  const a = answers(id);
+  const doc = {id, label: Q[id].label, submitted_at: new Date().toISOString(), answers: JSON.parse(JSON.stringify(a))};
+  if (stopAt !== undefined) { const sc = flat(Q[id])[stopAt]; doc.ended_early = true; doc.last_screen = {section: sc.sec.id, question: sc.qu.n}; }
+  if (!db) { msg('This page needs to be open in Claude to submit. Your answers are kept in this browser.'); btn.disabled = false; return; }
+  clearTimeout(saveT[id]);
+  const woke = wake(id, btn);
+  try { await timeout(Promise.all([db.doc('submissions/' + id).set(doc), db.doc('answers/' + id).set(doc.answers)]), 15000); }
+  catch (e) { msg('Could not save just now. Check your connection and tap Submit again.'); btn.disabled = false; return; }
+  SUB[id] = doc; local['sub_' + id] = doc.submitted_at; local['wake_' + id] = await woke; keep();
+  header(); render(); window.scrollTo(0, 0);
+}
+
+function renderSubmitted(id) {
+  const q = Q[id], s = STAT[id] || {}, w = local['wake_' + id];
+  const next = tab === 'closing' && current.opening && ['new', 'started'].includes(stateOf(current.opening));
+  $('view').innerHTML = `<div class="card"><p class="lead">${esc(q.label)} is submitted.</p>
+    ${s.kurt_ready ? `<div class="ready">Graded, and Kurt is ready. Start your voice teach whenever you like.</div>` : s.graded ? `<div class="ready">Graded. Kurt's plan is updating now.</div>` : `<p>Grading has started. Your score shows up here, and this page says when Kurt is ready.</p>`}
+    ${!s.graded && w !== 'sent' ? `<div class="warn">The grader didn't get the signal from this page. Tap the button below to send it again. If that doesn't work, it gets picked up within the hour.</div><div class="row"><button class="btn alt" id="rewake">Start grading now</button></div>` : ''}
+    ${next ? `<div class="row"><button class="btn" data-go="opening">Go on to ${esc(Q[current.opening].label)}</button></div>` : ''}</div>`;
+  const r = $('rewake'); if (r) r.onclick = async () => { r.disabled = true; local['wake_' + id] = await wake(id, r); keep(); render(); };
+}
+
+function renderResults(id) {
+  const q = Q[id], r = RES[id], s = STAT[id] || {}, les = LES[id] || {answers: {}};
+  const next = tab === 'closing' && current.opening && ['new', 'started'].includes(stateOf(current.opening));
+  const secName = sid => { const sec = q.sections.find(x => x.id === sid); return sec ? (sec.kind === 'voice_retest' ? 'Re-test' : sec.kind === 'check_first' ? 'Quick re-check' : q.label) : sid; };
+  const verdict = {}; for (const lv of r.lesson_verdicts || []) verdict[lv.id] = lv;
+  $('view').innerHTML = `<div class="card"><p class="mut">${esc(q.label)}</p>
+    <div class="score">${esc(r.score.right)} of ${esc(r.score.of)}</div>
+    ${s.kurt_ready && !next ? '<div class="ready">Kurt is ready. Start your voice teach whenever you like.</div>' : ''}
+    ${(r.sections || []).map(sec => `<section><h3>${esc(secName(sec.id))}${sec.score ? ': ' + esc(sec.score.right) + ' of ' + esc(sec.score.of) : ''}</h3>
+      ${(sec.misses || []).map(m => `<div class="miss"><b>Question ${esc(m.n)}${m.part ? esc(m.part) : ''}: ${esc(m.answer)}</b><span class="mut">You put: ${esc(m.gave || 'blank')}</span></div>`).join('') || '<p class="mut">No misses.</p>'}</section>`).join('')}
+    ${r.kurt_line ? `<p><b>Kurt:</b> ${esc(r.kurt_line)}</p>` : ''}
+    ${r.ended_early ? `<p class="mut">${esc(r.ended_early)}</p>` : ''}
+    <p>${esc(r.next_line || '')}</p>
+    ${next ? `<div class="row"><button class="btn" data-go="opening">Go on to ${esc(Q[current.opening].label)}</button></div>` : ''}</div>
+    ${(r.lessons || []).map(l => `<div class="card lesson"><h3>${esc(l.title)}</h3><p>${esc(l.teach)}</p><p class="reason">${esc(l.check)}</p>
+      <textarea data-lesson="${esc(l.id)}" placeholder="Your answer">${esc(les.answers[l.id] || '')}</textarea>
+      <div class="row"><button class="btn small" data-lsave="${esc(l.id)}">Save answer</button><span class="mut" id="lm-${esc(l.id)}">${verdict[l.id] ? esc(verdict[l.id].verdict + '. ' + verdict[l.id].note) : les.answers[l.id] ? 'Saved. Checked with your next quiz.' : ''}</span></div></div>`).join('')}`;
+  $('view').querySelectorAll('[data-lsave]').forEach(b => b.onclick = async () => {
+    const lid = b.dataset.lsave, t = $('view').querySelector(`[data-lesson="${CSS.escape(lid)}"]`);
+    les.answers[lid] = t.value; LES[id] = les; b.disabled = true;
+    try { await db.doc('lessons/' + id).set({answers: les.answers, saved_at: new Date().toISOString()}); $('lm-' + lid).textContent = 'Saved. Checked with your next quiz.'; }
+    catch (e) { $('lm-' + lid).textContent = 'Could not save. Try again.'; }
+    b.disabled = false;
+  });
+}
+
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { setTab(g.dataset.go, true); window.scrollTo(0, 0); } });
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => setTab(b.dataset.tab, true));
+
+// ---------- quick drill (multiple choice) ----------
+const Drill = (() => {
+  let bank = {topics: []}, prog = {topics: {}, imported: [], answered: 0, right: 0}, doc = null, cur = null, lastId = null, done = false, shown = {}, saving = false, pend = false, t = null, loaded = false;
+  try { const s = localStorage.getItem('netplus-drill-v1'); if (s) prog = Object.assign(prog, JSON.parse(s)); } catch (e) {}
+  const P = id => (prog.topics[id] ||= {right: 0, wrong: 0, streak: 0, seen: {}});
+  const misses = x => (x.misses || []).length + P(x.id).wrong;
+  const score = x => { const p = P(x.id), base = (x.misses || []).length * 2 + p.wrong * 1.5; if (x.status === 'pending' && !base) return .6 - p.streak * .2; return base - p.streak * 1.2 + (p.streak >= 3 ? -5 : 0); };
+  const topics = () => (bank.topics || []).filter(x => x.questions && x.questions.length);
+  function pick() { const ts = topics(); let best = null, bs = -1e9; for (const x of ts) { if (ts.length > 1 && x.id === lastId) continue; const s = score(x) - (shown[x.id] || 0) * 1.6 + Math.random() * .9; if (s > bs) { bs = s; best = x; } } return best; }
+  function save() { try { localStorage.setItem('netplus-drill-v1', JSON.stringify(prog)); } catch (e) {} if (!doc) return; clearTimeout(t); t = setTimeout(flush, 800); }
+  async function flush() { if (saving) { pend = true; return; } saving = true; try { await doc.set(JSON.parse(JSON.stringify(Object.assign({}, prog, {saved: new Date().toISOString()})))); } catch (e) {} saving = false; if (pend) { pend = false; flush(); } }
+  function next() {
+    done = false; const x = pick(); if (!x) { cur = null; return; }
+    lastId = x.id; shown[x.id] = (shown[x.id] || 0) + 1;
+    const p = P(x.id); let qi = 0, min = 1e9;
+    x.questions.forEach((q, i) => { const n = (p.seen[i] || 0) + Math.random() * .5; if (n < min) { min = n; qi = i; } });
+    const q = x.questions[qi];
+    cur = {x, q, qi, order: q.options.map((_, i) => i).sort(() => Math.random() - .5)};
+  }
+  function answer(i) {
+    if (done || !cur) return; done = true;
+    const {x, q, qi} = cur, p = P(x.id), ok = i === q.answer;
+    p.seen[qi] = (p.seen[qi] || 0) + 1; prog.answered++;
+    if (ok) { prog.right++; p.right++; p.streak++; } else { p.wrong++; p.streak = 0; }
+    p.last = new Date().toISOString(); cur.picked = i; cur.ok = ok; save(); render();
+  }
+  function render() {
+    if (tab !== 'drill') return;
+    if (!loaded) { $('view').innerHTML = '<div class="card"><p class="lead">Loading the drill&hellip;</p></div>'; return; }
+    if (!cur) next();
+    const ts = topics().slice().sort((a, b) => score(b) - score(a));
+    const toFix = ts.filter(x => P(x.id).streak < 3).length;
+    const v = $('view');
+    if (!cur) { v.innerHTML = '<div class="card"><p class="lead">No drill questions yet.</p></div>'; return; }
+    const {x, q, order} = cur, last = (x.misses || []).filter(m => m.said).slice(-1)[0];
+    v.innerHTML = `<div class="stats"><div><b>${toFix}</b><span>topics to fix</span></div><div><b>${prog.answered}</b><span>answered</span></div><div><b>${prog.answered ? Math.round(prog.right / prog.answered * 100) + '%' : '–'}</b><span>accuracy</span></div></div>
+      <div class="card"><div class="meta"><span>${esc(x.title)}</span><span>Objective ${esc(x.obj)} · missed ${misses(x)} ${misses(x) === 1 ? 'time' : 'times'}</span></div>
+      <p class="stem">${esc(q.q)}</p>
+      <div class="opts">${order.map((oi, n) => `<button class="opt ${done ? (oi === q.answer ? 'right' : oi === cur.picked ? 'wrong' : '') : ''}" data-i="${oi}" ${done ? 'disabled' : ''}>${n + 1}. ${esc(q.options[oi])}</button>`).join('')}</div>
+      ${done ? `<div class="fb ${cur.ok ? 'ok' : 'no'}"><b>${cur.ok ? 'Right.' : 'Not quite.'} ${esc(x.key)}</b><p>${esc(q.why)}</p>${cur.ok ? '' : `<p>${esc(x.explain)}</p>`}${last && !cur.ok ? `<p class="mut">In a session you said: "${esc(last.said)}"</p>` : ''}${P(x.id).streak >= 3 ? '<p class="mut">Three in a row. This one drops down the list for now.</p>' : ''}</div>` : ''}
+      <div class="row">${done ? '<button class="btn" id="dnext">Next question</button>' : '<button class="btn alt" id="dskip">Skip</button>'}<span class="mut">Keys 1 to 4 answer, Enter goes on.</span></div></div>
+      <details><summary>Most missed topics</summary><ol class="rank">${ts.map(y => `<li>${esc(y.title)} <small>${esc(y.obj)} · ${misses(y)}${P(y.id).streak >= 3 ? ' · fixed for now' : ''}</small></li>`).join('')}</ol></details>`;
+    v.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
+    const n = $('dnext') || $('dskip'); n.onclick = () => { next(); render(); }; if (done) $('dnext').focus();
+  }
+  document.addEventListener('keydown', e => {
+    if (tab !== 'drill' || e.target.tagName === 'TEXTAREA' || !cur) return;
+    if (/^[1-4]$/.test(e.key) && !done) { const oi = cur.order[+e.key - 1]; if (oi !== undefined) answer(oi); }
+    else if (e.key === 'Enter' && done && document.activeElement?.id !== 'dnext') { next(); render(); }
+  });
+  async function load() {
+    try { const b = await readJSON('drill/missed-bank.json'); if (b && Array.isArray(b.topics)) bank = b; } catch (e) {}
+    if (db) {
+      doc = db.doc('progress/learner');
+      try { const s = await timeout(doc.get()); if (s.exists) { const d = s.data(); if ((d.answered || 0) >= (prog.answered || 0)) { prog = Object.assign({topics: {}, imported: [], answered: 0, right: 0}, JSON.parse(JSON.stringify(d))); delete prog.saved; } else save(); } else if (prog.answered) save(); } catch (e) {}
+    }
+    loaded = true; render();
+  }
+  return {render, load};
+})();
+
+
+// ---------- PBQ drill (fresh performance-based questions, made by Claude on request) ----------
+const PBQ = (() => {
+  let topics = null, sample = null, sampleTried = false, st = {phase: 'idle'}, obj = 'mix', busy = null, err = '';
+  try { const s = localStorage.getItem('netplus-pbq-v1'); if (s) st = JSON.parse(s); } catch (e) {}
+  if (st.phase === 'building') st = {phase: 'idle'};
+  const keepP = () => { try { localStorage.setItem('netplus-pbq-v1', JSON.stringify(st)); } catch (e) {} };
+  const KINDS = ['router', 'switch', 'l3switch', 'firewall', 'server', 'pc', 'laptop', 'ap', 'cloud', 'phone', 'printer', 'camera', 'nas', 'modem', 'lb'];
+  const ICON = {router: 'R', switch: 'SW', l3switch: 'L3', firewall: 'FW', server: 'SRV', pc: 'PC', laptop: 'LT', ap: 'AP', cloud: 'NET', phone: 'TEL', printer: 'PRN', camera: 'CAM', nas: 'NAS', modem: 'MDM', lb: 'LB'};
+
+  function pickTopics() {
+    let ls = (topics && topics.leaves) || [];
+    if (obj !== 'mix') ls = ls.filter(l => l.obj === obj);
+    if (!ls.length) return [];
+    const by = {}; for (const l of ls) (by[l.obj] ||= []).push(l);
+    const objs = Object.keys(by);
+    const w = o => by[o].reduce((s, l) => s + (l.state === 'IN PROGRESS' || l.state === 'TAUGHT' ? 2 : 1), 0);
+    let tot = objs.reduce((s, o) => s + w(o), 0), r = Math.random() * tot, main = objs[0];
+    for (const o of objs) { r -= w(o); if (r <= 0) { main = o; break; } }
+    const pool = by[main].slice().sort(() => Math.random() - .5).sort((a, b) => (b.state !== 'VERIFIED') - (a.state !== 'VERIFIED'));
+    const chosen = pool.slice(0, 4);
+    if (obj === 'mix' && objs.length > 1) { const o2 = objs.filter(o => o !== main && o.split('.')[0] === main.split('.')[0]); const pk = (o2.length ? o2 : objs.filter(o => o !== main)); const o = pk[Math.floor(Math.random() * pk.length)]; if (o) chosen.push(by[o][Math.floor(Math.random() * by[o].length)]); }
+    return chosen.map(l => ({term: l.name, objective: l.obj + ' ' + ((topics.objective_titles || {})[l.obj] || ''), missed_before: l.state !== 'VERIFIED'}));
+  }
+
+  function prompt(tp, fix) {
+    return `You write one CompTIA Network+ (N10-009) performance-based question (PBQ) for a learner drilling at home.${topics.learner ? ' About them: ' + topics.learner : ''}
+
+Build it on these topics they have already studied (use at least three; the ones marked missed_before matter most):
+${JSON.stringify(tp, null, 1)}
+
+Make it feel like a real exam PBQ, not multiple choice in disguise:
+- One storyline: a named company, named people and machines, real-looking IP addresses, a short history of what changed, and one detail that does not matter. 2 or 3 short paragraphs.
+- Exactly 4 parts, all on that one storyline, each a different step of working the problem.
+- At least 2 parts must be clicks on a rendered interface: type "topology" (click a device on a network diagram) or type "table" (click a row of tool output laid out like the real tool: show interfaces status, show mac address-table, show vlan, show ip route, ipconfig /all, netstat, arp -a, a Wi-Fi analyzer list, a firewall log, a DHCP lease list).
+- The other parts may be "config" (a mock settings window with dropdown fields, such as a firewall rule editor, switch port settings, DHCP scope options or an AP config page), "order" (put steps in order, such as the troubleshooting methodology using CompTIA's full step names), or "choice" (one best answer, use at most once).
+- Every answer must be decided by what is shown on screen or in the scenario, with exactly one correct answer. Distractors must be plausible to someone who half knows the topic.
+- Distances in feet and miles only, never meters or kilometers. Never call a device a "box".
+- "explain": 1 to 3 plain sentences: why the answer is right and what the tempting wrong pick actually is.
+
+Return only JSON in this shape:
+{"title": "short title",
+ "scenario": "paragraphs separated by \\n\\n",
+ "parts": [
+  {"type": "topology", "prompt": "question ending in ?", "nodes": [{"id": "n1", "label": "CORE-SW1", "kind": "one of ${KINDS.join('|')}", "ip": "10.0.0.2 or empty", "x": 0-100, "y": 0-100}], "links": [{"a": "n1", "b": "n2", "label": "Gi0/1 or empty"}], "answer": "node id", "explain": "..."},
+  {"type": "table", "prompt": "...?", "tool": "the command or window name", "columns": ["Port", "Status"], "rows": [["Gi0/1", "connected"]], "answer": row index from 0, "explain": "..."},
+  {"type": "config", "prompt": "...?", "window": "window title", "fields": [{"label": "Action", "options": ["Allow", "Deny"], "answer": option index from 0}], "explain": "..."},
+  {"type": "order", "prompt": "...?", "items": ["in the CORRECT order, 3 to 7 items"], "explain": "..."},
+  {"type": "choice", "prompt": "...?", "options": ["4 options"], "answer": index from 0, "explain": "..."}
+ ]}
+Topology: 5 to 10 nodes laid out left to right or top to bottom so labels do not overlap (x and y between 5 and 95, at least 15 apart). Table: 4 to 10 rows. Config: 2 to 4 fields, 2 to 5 options each.${fix ? '\n\nYour last answer was rejected: ' + fix + '. Fix that and return the full JSON again.' : ''}`;
+  }
+
+  function check(p) {
+    if (!p || typeof p !== 'object' || !Array.isArray(p.parts) || p.parts.length !== 4 || typeof p.scenario !== 'string') return 'it needs a scenario and exactly 4 parts';
+    let clicks = 0;
+    for (const [i, x] of p.parts.entries()) {
+      const n = 'part ' + (i + 1);
+      if (!x || typeof x.prompt !== 'string') return n + ' has no prompt';
+      if (x.type === 'topology') { clicks++; if (!Array.isArray(x.nodes) || x.nodes.length < 3 || !Array.isArray(x.links)) return n + ' needs nodes and links'; if (!x.nodes.some(d => d.id === x.answer)) return n + ' answer is not a node id'; for (const l of x.links) if (!x.nodes.some(d => d.id === l.a) || !x.nodes.some(d => d.id === l.b)) return n + ' has a link to a missing node'; }
+      else if (x.type === 'table') { clicks++; if (!Array.isArray(x.columns) || !Array.isArray(x.rows) || x.rows.length < 2) return n + ' needs columns and rows'; if (!(Number.isInteger(x.answer) && x.answer >= 0 && x.answer < x.rows.length)) return n + ' answer is not a row index'; }
+      else if (x.type === 'config') { if (!Array.isArray(x.fields) || !x.fields.length) return n + ' needs fields'; for (const f of x.fields) if (!Array.isArray(f.options) || !(Number.isInteger(f.answer) && f.answer >= 0 && f.answer < f.options.length)) return n + ' has a field with a bad answer'; }
+      else if (x.type === 'order') { if (!Array.isArray(x.items) || x.items.length < 3) return n + ' needs 3 or more items'; }
+      else if (x.type === 'choice') { if (!Array.isArray(x.options) || !(Number.isInteger(x.answer) && x.answer >= 0 && x.answer < x.options.length)) return n + ' has a bad answer'; }
+      else return n + ' has an unknown type';
+    }
+    if (clicks < 2) return 'at least 2 parts must be topology or table';
+    if (/\b(\d+\s?(meters?|metres?|km|kilomet))/i.test(JSON.stringify(p))) return 'use feet and miles, never meters or kilometers';
+    return '';
+  }
+
+  async function start() {
+    err = '';
+    if (!sampleTried) { sampleTried = true; sample = await claude.use('sample').catch(() => null); }
+    if (!sample) { err = 'This page could not reach Claude to write a PBQ. Reopen the page and try again.'; render(); return; }
+    const tp = pickTopics();
+    if (!tp.length) { err = 'No studied topics found for that choice yet.'; render(); return; }
+    st = {phase: 'building'}; render();
+    busy = new AbortController();
+    let p = null, fix = '';
+    try {
+      for (let i = 0; i < 2 && !p; i++) {
+        const out = await sample.json(prompt(tp, fix), {modelTier: 'complex', signal: busy.signal});
+        fix = check(out); if (!fix) p = out;
+      }
+      if (!p) throw {message: 'The PBQ came back broken twice (' + fix + ').'};
+    } catch (e) {
+      st = {phase: 'idle'}; busy = null;
+      err = e && e.code === 'rate_limited' ? 'Claude is busy right now. Give it a minute, then try again.' : e && e.code === 'not_granted' ? 'Claude calls are turned off for this page.' : e && e.name === 'AbortError' ? '' : 'Something went wrong building it: ' + ((e && e.message) || 'try again') + '.';
+      render(); return;
+    }
+    busy = null;
+    for (const x of p.parts) if (x.type === 'order') x.shuffle = x.items.map((_, i) => i).sort(() => Math.random() - .5);
+    st = {phase: 'doing', p, topics: tp, at: new Date().toISOString(), i: 0, ans: {}};
+    keepP(); render();
+  }
+
+  const done = x => x !== undefined && x !== null && !(Array.isArray(x) && x.some(v => v === undefined || v === null));
+  function gradePart(x, a) {
+    if (x.type === 'topology') return a === x.answer;
+    if (x.type === 'table' || x.type === 'choice') return a === x.answer;
+    if (x.type === 'config') return Array.isArray(a) && x.fields.every((f, i) => a[i] === f.answer);
+    if (x.type === 'order') return Array.isArray(a) && a.every((v, i) => v === i);
+    return false;
+  }
+  async function finish() {
+    const p = st.p; st.res = p.parts.map((x, i) => gradePart(x, st.ans[i])); st.phase = 'review'; st.i = 0; keepP(); render(); window.scrollTo(0, 0);
+    if (db) { try { await db.doc('pbq/' + st.at.replace(/[^0-9]/g, '')).set(JSON.parse(JSON.stringify({at: st.at, title: p.title, topics: st.topics, right: st.res.filter(Boolean).length, of: 4, parts: p.parts.map((x, i) => ({type: x.type, prompt: x.prompt, right: st.res[i]}))}))); } catch (e) {} }
+  }
+
+  function svg(x, a, show) {
+    const W = 800, H = 470, px = v => 50 + (Math.max(0, Math.min(100, +v || 0)) / 100) * (W - 100), py = v => 40 + (Math.max(0, Math.min(100, +v || 0)) / 100) * (H - 90);
+    const pos = {}; x.nodes.forEach((d, i) => { pos[d.id] = [px(d.x ?? (i * 100 / Math.max(1, x.nodes.length - 1))), py(d.y ?? 50)]; });
+    const links = x.links.map(l => { const [x1, y1] = pos[l.a], [x2, y2] = pos[l.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln"/>${l.label ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}" class="ll">${esc(l.label)}</text>` : ''}`; }).join('');
+    const nodes = x.nodes.map(d => { const [cx, cy] = pos[d.id]; const cls = show ? (d.id === x.answer ? ' right' : d.id === a ? ' wrong' : '') : (d.id === a ? ' sel' : ''); return `<g class="nd${cls}" data-node="${esc(d.id)}" tabindex="${show ? -1 : 0}" role="button" aria-label="${esc(d.label + (d.ip ? ' ' + d.ip : ''))}"><rect x="${cx - 62}" y="${cy - 26}" width="124" height="52" rx="10"/><text x="${cx}" y="${cy - 6}" class="ic">${esc(ICON[d.kind] || 'DEV')}</text><text x="${cx}" y="${cy + 10}" class="lb">${esc(d.label)}</text>${d.ip ? `<text x="${cx}" y="${cy + 40}" class="ip">${esc(d.ip)}</text>` : ''}</g>`; }).join('');
+    return `<div class="topo"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Network diagram">${links}${nodes}</svg></div>`;
+  }
+
+  function partHTML(x, i, show) {
+    const a = st.ans[i];
+    if (x.type === 'topology') return svg(x, a, show);
+    if (x.type === 'table') return `<div class="tool"><div class="bar">${esc(x.tool || 'Output')}</div><div class="tscroll"><table><thead><tr>${x.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${x.rows.map((r, ri) => `<tr class="${show ? (ri === x.answer ? 'right' : ri === a ? 'wrong' : '') : ri === a ? 'sel' : ''}" data-row="${ri}" tabindex="${show ? -1 : 0}" role="button">${(Array.isArray(r) ? r : [r]).map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+    if (x.type === 'config') return `<div class="tool"><div class="bar">${esc(x.window || 'Settings')}</div><div class="cfg">${x.fields.map((f, fi) => `<label>${esc(f.label)}<select data-field="${fi}" ${show ? 'disabled' : ''}><option value="">Choose&hellip;</option>${f.options.map((o, oi) => `<option value="${oi}" ${a && a[fi] === oi ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>${show ? `<span class="${a && a[fi] === f.answer ? 'okt' : 'not'}">${a && a[fi] === f.answer ? 'Right' : 'Answer: ' + esc(f.options[f.answer])}</span>` : ''}</label>`).join('')}</div></div>`;
+    if (x.type === 'order') { const ord = a || x.shuffle; if (!a) st.ans[i] = ord.slice(); return `<ol class="ord">${(st.ans[i]).map((v, k) => `<li class="${show ? (v === k ? 'right' : 'wrong') : ''}"><span>${esc(x.items[v])}</span>${show ? '' : `<span class="mv"><button class="btn small alt" data-up="${k}" ${k ? '' : 'disabled'} aria-label="Move up">&uarr;</button><button class="btn small alt" data-dn="${k}" ${k < st.ans[i].length - 1 ? '' : 'disabled'} aria-label="Move down">&darr;</button></span>`}</li>`).join('')}</ol>${show && !gradePart(x, st.ans[i]) ? `<p class="mut">Right order: ${x.items.map((t, k) => (k + 1) + '. ' + esc(t)).join(' ')}</p>` : ''}`; }
+    if (x.type === 'choice') return `<div class="opts">${x.options.map((o, oi) => `<button class="opt ${show ? (oi === x.answer ? 'right' : oi === a ? 'wrong' : '') : oi === a ? 'on' : ''}" data-opt="${oi}" ${show ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+    return '';
+  }
+
+  function render() {
+    if (tab !== 'pbq') return;
+    const v = $('view');
+    if (!topics) { v.innerHTML = '<div class="card"><p class="lead">Loading&hellip;</p></div>'; return; }
+    if (st.phase === 'idle') {
+      const objs = Object.keys(topics.objective_titles || {});
+      v.innerHTML = `<div class="card"><p class="lead">PBQ drill</p><p>Claude writes you a fresh performance-based question on topics you've already studied: one scenario, four parts, with clicks on a network diagram or tool output like the real exam. It's graded right here when you finish.</p>
+        <label class="pick">Topics <select id="pobj"><option value="mix">Mix of what you've studied</option>${objs.map(o => `<option value="${esc(o)}" ${o === obj ? 'selected' : ''}>${esc(o)} ${esc(topics.objective_titles[o])}</option>`).join('')}</select></label>
+        <div class="row"><button class="btn" id="pgo">Start a PBQ</button><span class="mut">Takes about 30 to 60 seconds to write.</span></div>${err ? `<div class="warn">${esc(err)}</div>` : ''}</div>`;
+      $('pobj').onchange = e => { obj = e.target.value; };
+      $('pgo').onclick = start; return;
+    }
+    if (st.phase === 'building') { v.innerHTML = `<div class="card"><p class="lead">Writing your PBQ&hellip;</p><p class="mut">Claude is building the scenario, the diagram and the tool output. This takes about 30 to 60 seconds.</p><div class="prog"><i class="busy"></i></div><div class="row"><button class="btn alt" id="pstop">Cancel</button></div></div>`; $('pstop').onclick = () => { busy && busy.abort(); st = {phase: 'idle'}; render(); }; return; }
+    const p = st.p, i = st.i, x = p.parts[i], show = st.phase === 'review';
+    const head = show ? `<div class="card"><p class="mut">${esc(p.title)}</p><div class="score">${st.res.filter(Boolean).length} of 4</div><p class="mut">Step through each part to see what was right.</p></div>` : '';
+    v.innerHTML = `${head}<div class="card"><div class="meta"><span>${esc(p.title)}</span><span>Part ${i + 1} of 4</span></div><div class="prog"><i style="width:${(i + 1) * 25}%"></i></div>
+      <details class="scen" ${i === 0 || show ? 'open' : ''}><summary>Scenario</summary><p class="stem">${esc(p.scenario)}</p></details>
+      <p class="lead">${esc(x.prompt)}</p>${partHTML(x, i, show)}
+      ${show ? `<div class="fb ${st.res[i] ? 'ok' : 'no'}"><b>${st.res[i] ? 'Right.' : 'Not this time.'}</b><p>${esc(x.explain || '')}</p></div>` : ''}
+      <div class="row"><button class="btn alt" id="pback" ${i ? '' : 'disabled'}>Back</button><span class="spacer"></span>${i < 3 ? '<button class="btn" id="pnext">Next</button>' : show ? '<button class="btn" id="pnew">New PBQ</button>' : '<button class="btn" id="pdone">Finish and grade</button>'}</div>
+      ${!show && i === 3 ? `<p class="mut">${p.parts.every((y, k) => done(st.ans[k])) ? 'All four parts answered.' : 'Some parts are still unanswered; they count as wrong.'}</p>` : ''}
+      ${!show ? '<div class="row"><button class="btn small alt" id="pquit">Drop this PBQ</button></div>' : ''}</div>`;
+    const set = val => { st.ans[i] = val; keepP(); render(); };
+    v.querySelectorAll('[data-node]').forEach(g => { if (!show) { g.onclick = () => set(g.dataset.node); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(g.dataset.node); } }; } });
+    v.querySelectorAll('[data-row]').forEach(r => { if (!show) { r.onclick = () => set(+r.dataset.row); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(+r.dataset.row); } }; } });
+    v.querySelectorAll('[data-field]').forEach(s => s.onchange = () => { const arr = (st.ans[i] || x.fields.map(() => null)).slice(); arr[+s.dataset.field] = s.value === '' ? null : +s.value; st.ans[i] = arr; keepP(); });
+    v.querySelectorAll('[data-opt]').forEach(b => b.onclick = () => set(+b.dataset.opt));
+    v.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const k = +b.dataset.up, o = st.ans[i].slice(); [o[k - 1], o[k]] = [o[k], o[k - 1]]; set(o); });
+    v.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { const k = +b.dataset.dn, o = st.ans[i].slice(); [o[k + 1], o[k]] = [o[k], o[k + 1]]; set(o); });
+    const go = d => { st.i = i + d; keepP(); render(); window.scrollTo(0, 0); };
+    $('pback').onclick = () => go(-1);
+    if ($('pnext')) $('pnext').onclick = () => go(1);
+    if ($('pdone')) $('pdone').onclick = finish;
+    if ($('pnew')) $('pnew').onclick = () => { st = {phase: 'idle'}; keepP(); render(); };
+    if ($('pquit')) $('pquit').onclick = () => { if ($('pquit').dataset.sure) { st = {phase: 'idle'}; keepP(); render(); } else { $('pquit').dataset.sure = '1'; $('pquit').textContent = 'Tap again to drop it'; } };
+  }
+  async function load() { try { topics = await readJSON('pbq/topics.json'); } catch (e) {} topics ||= {leaves: [], objective_titles: {}}; render(); }
+  return {render, load};
+})();
+
+// ---------- boot ----------
+async function boot() {
+  const want = location.hash.slice(1);
+  tab = ['opening', 'closing', 'drill', 'pbq'].includes(want) ? want : null;
+  if (tab) setTab(tab);
+  if (!window.claude) { $('status').textContent = 'Open this page in Claude to load your quizzes.'; return; }
+  [files, db, cm] = await Promise.all([claude.use('files'), claude.use('db'), claude.use('comments')]);
+  if (!files) { $('status').textContent = 'Could not reach your study files from here.'; $('view').innerHTML = '<div class="card"><p class="lead">Your quizzes could not load.</p><p class="mut">This page reads them from your Net+ project, so it has to be opened by you, signed in to Claude.</p></div>'; return; }
+  try { current = await readJSON('quiz/current.json'); } catch (e) {}
+  if (!current) { $('status').textContent = 'Could not load the quiz list. Reopen the page to try again.'; return; }
+  await Promise.all([loadQuiz(current.closing), loadQuiz(current.opening)]);
+  Drill.load();
+  PBQ.load();
+  if (!tab) {
+    const sc = stateOf(current.closing), so = stateOf(current.opening);
+    tab = ['new', 'started'].includes(sc) ? 'closing' : ['new', 'started'].includes(so) ? 'opening' : so === 'submitted' || so === 'graded' ? 'opening' : 'closing';
+  }
+  header(); setTab(tab, true);
+}
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['opening', 'closing', 'drill', 'pbq'].includes(h) && h !== tab) setTab(h); });
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !current || !files) return;
+  for (const t of ['opening', 'closing']) { const id = current[t]; if (id && SUB[id] && !RES[id]) { RES[id] = await readJSON('quiz/results/' + id + '-results.json').catch(() => null); } }
+  header(); if (tab !== 'drill') render();
+});
+boot();
+}
+</script>
+</body>
+</html>

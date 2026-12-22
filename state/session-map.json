@@ -1,0 +1,5 @@
+{
+ "map_version": "1.0.0",
+ "about": "Session labels. Session N = voice plan N. Each session is an opening quiz (tutor entry test), a voice teach (voice session N), and a closing test (tutor closing test). Tutor numbers are the internal tutor session numbers in ledger, report, handoff and quiz file names (sNNN).",
+ "sessions": []
+}

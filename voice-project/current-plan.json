@@ -1,0 +1,30 @@
+{
+ "builder_version": "1.12.0",
+ "cert": "CompTIA Network+ N10-009",
+ "slug": "netplus",
+ "objectives_source": "N10-009-objectives.md",
+ "session": 1,
+ "built": null,
+ "plan": {
+  "scope": "Not set yet",
+  "summary": "No quiz has been graded yet.",
+  "teach": [],
+  "queue": [],
+  "off_limits": [],
+  "remaining": {},
+  "watch": []
+ },
+ "record": {
+  "sessions_done": 0,
+  "exams": [],
+  "cursor": {
+   "objective": null,
+   "last_term": null
+  },
+  "terms": {},
+  "skipped_terms": [],
+  "fresh_requests": [],
+  "notes": [],
+  "briefs": []
+ }
+}

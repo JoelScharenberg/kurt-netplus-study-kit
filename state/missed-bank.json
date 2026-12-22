@@ -1,0 +1,4245 @@
+{
+ "bank_version": 1,
+ "learner": "the learner",
+ "cert": "CompTIA Network+ N10-009",
+ "updated": null,
+ "how_to_update": "Add a source to sources, then for each new miss either append to an existing topic's misses (same concept) or add a new topic with key, explain and 3 to 4 multiple-choice questions (answer is a 0-based index). Set status to missed once any miss exists, pending for not yet answered. The drill page reads this file live from the project, so no republish is needed.",
+ "sources": [],
+ "topics": [
+  {
+   "id": "osi-troubleshoot",
+   "obj": "1.1",
+   "title": "Placing a fault on the OSI layer",
+   "status": "pending",
+   "misses": [],
+   "key": "Work up the stack: if ping works, Layers 1 to 3 are fine. A refused connection on a port is Layer 4 (Transport).",
+   "explain": "Link light = Layer 1. Right VLAN, MAC, switching = Layer 2. IP address, gateway, routing, ping = Layer 3. Ports, TCP/UDP, a connection refused or blocked port = Layer 4. Sessions = 5. Encryption, TLS, encoding = 6. The app itself, HTTP errors, DNS answers = 7.",
+   "questions": [
+    {
+     "q": "A PC has link, a valid IP, and can ping the web server, but the server actively refuses the connection on TCP 443. Which OSI layer is most likely at fault?",
+     "options": [
+      "Layer 2, Data link",
+      "Layer 3, Network",
+      "Layer 4, Transport",
+      "Layer 7, Application"
+     ],
+     "answer": 2,
+     "why": "Ping proves Layers 1 to 3. A refused connection means nothing is accepting on that port, a Transport-layer (port/TCP) problem."
+    },
+    {
+     "q": "A user's laptop shows no link light on its wired NIC. Which layer do you start at?",
+     "options": [
+      "Layer 1, Physical",
+      "Layer 2, Data link",
+      "Layer 3, Network",
+      "Layer 4, Transport"
+     ],
+     "answer": 0,
+     "why": "No link light is a cable, port or NIC problem: Physical layer."
+    },
+    {
+     "q": "A host has link and a correct IP, but it cannot reach anything off its own subnet. Local pings work. Most likely layer?",
+     "options": [
+      "Layer 1, Physical",
+      "Layer 2, Data link",
+      "Layer 3, Network",
+      "Layer 6, Presentation"
+     ],
+     "answer": 2,
+     "why": "Local works but remote fails points at the default gateway or routing, which is Layer 3."
+    },
+    {
+     "q": "Users reach a website but the browser warns that the TLS certificate cannot be trusted. Which layer handles this encryption?",
+     "options": [
+      "Layer 4, Transport",
+      "Layer 5, Session",
+      "Layer 6, Presentation",
+      "Layer 3, Network"
+     ],
+     "answer": 2,
+     "why": "On the OSI model, encryption and translation such as TLS map to the Presentation layer."
+    }
+   ]
+  },
+  {
+   "id": "ips-vs-ids",
+   "obj": "1.2",
+   "title": "IPS vs IDS",
+   "status": "pending",
+   "misses": [],
+   "key": "IPS = inline and blocks (Prevents). IDS = off to the side and only alerts (Detects).",
+   "explain": "An intrusion prevention system sits in the traffic path, so it can drop bad packets in real time. An intrusion detection system gets a copy of traffic from a SPAN/mirror port or tap, so it can only alert. The tradeoff: an IPS false positive blocks legitimate traffic, and an inline IPS failure can take the link down. Both can be network-based or host-based (NIPS/NIDS, HIPS/HIDS).",
+   "questions": [
+    {
+     "q": "A security team wants a device inline that matches attack signatures and drops the packets immediately. What do they need?",
+     "options": [
+      "IDS",
+      "IPS",
+      "Proxy server",
+      "Load balancer"
+     ],
+     "answer": 1,
+     "why": "Inline and blocking is an intrusion prevention system."
+    },
+    {
+     "q": "A sensor is connected to a switch's SPAN port and receives a copy of all traffic. What can it do when it sees an attack?",
+     "options": [
+      "Drop the attack packets inline",
+      "Alert only, because it is not in the traffic path",
+      "Reroute the traffic to a honeypot",
+      "Rate-limit the attacker's port"
+     ],
+     "answer": 1,
+     "why": "A copy of traffic means it is out of band, which is how an IDS works: detect and alert."
+    },
+    {
+     "q": "After installing a new security device, a legitimate business app keeps getting blocked because its traffic looks like an attack. Which device is most likely causing this?",
+     "options": [
+      "An IDS producing a false negative",
+      "An IPS producing a false positive",
+      "An IDS producing a false positive",
+      "An IPS producing a false negative"
+     ],
+     "answer": 1,
+     "why": "Only an inline IPS blocks. Blocking good traffic is a false positive."
+    },
+    {
+     "q": "Which statement about an IDS is true?",
+     "options": [
+      "It must be placed inline to work",
+      "It can block traffic on its own",
+      "It detects and alerts but does not stop the traffic",
+      "It replaces the need for a firewall"
+     ],
+     "answer": 2,
+     "why": "Detection system: it watches and alerts."
+    }
+   ]
+  },
+  {
+   "id": "cloud-nat-gateway",
+   "obj": "1.3",
+   "title": "Cloud NAT gateway vs internet gateway",
+   "status": "pending",
+   "misses": [],
+   "key": "NAT gateway = outbound only for a private subnet. Internet gateway = two-way internet for a public subnet.",
+   "explain": "In a VPC, a public subnet routes to an internet gateway, so its resources can be reached from the internet and reach out. A private subnet routes to a NAT gateway, which translates the private addresses so instances can start connections out (patches, APIs), but the internet cannot start a connection in. VPN and Direct Connect are for linking your own site to the cloud, not for internet access. Security groups are stateful and attach to instances; security lists (NACLs) are stateless and apply to subnets.",
+   "questions": [
+    {
+     "q": "Cloud VMs in a private subnet must download OS updates, but nothing on the internet may initiate a connection to them. What provides this?",
+     "options": [
+      "Internet gateway",
+      "NAT gateway",
+      "Direct Connect",
+      "VPC peering"
+     ],
+     "answer": 1,
+     "why": "A NAT gateway allows outbound-initiated traffic only."
+    },
+    {
+     "q": "A public web server in a VPC must be reachable by customers on the internet. What must its subnet route to?",
+     "options": [
+      "NAT gateway",
+      "Internet gateway",
+      "Site-to-site VPN",
+      "Network security list only"
+     ],
+     "answer": 1,
+     "why": "Inbound and outbound internet access for a public subnet comes through an internet gateway."
+    },
+    {
+     "q": "A company wants a dedicated private circuit from its data center to its cloud provider that does not cross the public internet. Which option fits?",
+     "options": [
+      "NAT gateway",
+      "Internet gateway",
+      "Direct Connect",
+      "Client VPN"
+     ],
+     "answer": 2,
+     "why": "Direct Connect is a dedicated private link to the cloud provider."
+    },
+    {
+     "q": "Which cloud firewall control is stateful and applied to individual instances?",
+     "options": [
+      "Network security group",
+      "Network security list",
+      "NAT gateway",
+      "Internet gateway"
+     ],
+     "answer": 0,
+     "why": "Security groups are stateful and attach to instances; security lists are stateless and attach to subnets."
+    }
+   ]
+  },
+  {
+   "id": "monitoring-alert-ports",
+   "obj": "1.4 / 3.2",
+   "title": "Alert protocols and their fixed ports (syslog, SNMP traps)",
+   "status": "pending",
+   "misses": [],
+   "key": "Well-known ports are fixed, not chosen. Syslog = UDP 514. SNMP traps = UDP 162. SNMP polling = UDP 161.",
+   "explain": "These services listen on standard, well-known ports so devices and collectors agree without setup. Syslog sends log messages to a collector on UDP 514 (secure syslog over TLS uses TCP 6514). SNMP agents send unsolicited traps to the manager on UDP 162, while the manager polls agents with GET requests on UDP 161. Both syslog messages and SNMP traps are pushed by the device without polling, so watch the wording: log messages to a collector means syslog; traps to an SNMP manager means 162.",
+   "questions": [
+    {
+     "q": "Switches are configured to send their log messages to a central syslog collector. What do you allow on the collector's firewall?",
+     "options": [
+      "TCP 22",
+      "UDP 514",
+      "UDP 161",
+      "TCP 389"
+     ],
+     "answer": 1,
+     "why": "Standard syslog uses UDP 514."
+    },
+    {
+     "q": "An SNMP manager must receive unsolicited trap messages from network devices. Which port must be open on the manager?",
+     "options": [
+      "UDP 161",
+      "UDP 162",
+      "UDP 514",
+      "TCP 443"
+     ],
+     "answer": 1,
+     "why": "Traps go to the manager on UDP 162. UDP 161 is for the manager polling the agents."
+    },
+    {
+     "q": "A monitoring server polls switches for interface counters using SNMP GET requests. Which port do the switches listen on?",
+     "options": [
+      "UDP 161",
+      "UDP 162",
+      "UDP 514",
+      "UDP 123"
+     ],
+     "answer": 0,
+     "why": "Agents listen on UDP 161 for polls; traps go the other way on 162."
+    },
+    {
+     "q": "Why can't an admin just pick any port for syslog without extra work?",
+     "options": [
+      "Syslog is encrypted and needs a random port",
+      "Devices and collectors expect the well-known port, so changing it means changing both ends",
+      "Syslog only works over TCP",
+      "Ports above 1023 are blocked by default"
+     ],
+     "answer": 1,
+     "why": "Well-known ports are a standard both sides rely on. That is why the exam expects you to know them."
+    }
+   ]
+  },
+  {
+   "id": "fiber-smf-mmf",
+   "obj": "1.5",
+   "title": "Single-mode vs multimode fiber",
+   "status": "pending",
+   "misses": [],
+   "key": "Long distance (miles) = single-mode. Short runs inside a building or data center (a few hundred to about a thousand feet) = multimode.",
+   "explain": "Single-mode fiber has a tiny core (about 9 microns) that carries one path of laser light, so it goes far: 10GBASE-LR reaches about 6 miles and other optics go much farther. Multimode has a wider core (50 or 62.5 microns), many light paths, and cheaper short range optics, but modal dispersion limits it to roughly 1,000 to 1,300 feet at 10 Gbps (OM3/OM4). Jacket colors help in the field: yellow is usually single-mode, orange or aqua is multimode. The optics must match the fiber type. Connectors you should know: LC (small, common in SFPs), SC (square push-pull), ST (bayonet twist), MPO (many fibers, used with QSFP).",
+   "questions": [
+    {
+     "q": "You need a 10 Gbps fiber link between two buildings 5 miles apart. Which do you specify?",
+     "options": [
+      "Multimode OM4",
+      "Single-mode",
+      "Cat 6a",
+      "Twinaxial DAC"
+     ],
+     "answer": 1,
+     "why": "Miles of distance needs single-mode. Multimode tops out around a thousand feet or so at 10 Gbps."
+    },
+    {
+     "q": "Which fiber type has the larger core and is typically used for short runs inside a data center?",
+     "options": [
+      "Single-mode",
+      "Multimode",
+      "Coaxial",
+      "Plenum"
+     ],
+     "answer": 1,
+     "why": "Multimode has a 50 or 62.5 micron core and is used for short distances."
+    },
+    {
+     "q": "A technician finds a yellow-jacketed fiber patch cable. What is it most likely?",
+     "options": [
+      "Multimode OM3",
+      "Single-mode",
+      "Multimode OM1",
+      "Direct attach copper"
+     ],
+     "answer": 1,
+     "why": "Yellow jackets conventionally mark single-mode."
+    },
+    {
+     "q": "Why can multimode fiber not reach as far as single-mode?",
+     "options": [
+      "It uses copper conductors",
+      "Light takes many paths in the wide core, causing modal dispersion",
+      "It only supports 1 Gbps",
+      "It cannot use SFP transceivers"
+     ],
+     "answer": 1,
+     "why": "Multiple light paths arrive at slightly different times and smear the signal over distance."
+    }
+   ]
+  },
+  {
+   "id": "spine-leaf",
+   "obj": "1.6",
+   "title": "Spine-and-leaf vs other topologies",
+   "status": "pending",
+   "misses": [],
+   "key": "Spine-and-leaf: every leaf connects to every spine, leaves never connect to each other, any server to any server is the same hop count.",
+   "explain": "Do not confuse it with a mesh: in a full mesh every device connects to every other device, including peers on the same tier. Spine-and-leaf is a two-tier data center design built for heavy east-west (server to server) traffic: servers plug into leaf switches, each leaf uplinks to every spine, and spines never connect to each other either. The three-tier hierarchical model (core, distribution, access) suits campus networks and north-south traffic; a collapsed core merges core and distribution into one layer.",
+   "questions": [
+    {
+     "q": "Every leaf switch connects to every spine switch, leaves never connect to each other, and any server is the same number of hops from any other. What is this?",
+     "options": [
+      "Full mesh",
+      "Spine and leaf",
+      "Three-tier hierarchical",
+      "Hub and spoke"
+     ],
+     "answer": 1,
+     "why": "That exact connection rule is the definition of spine-and-leaf."
+    },
+    {
+     "q": "Which design is optimized for heavy east-west traffic between servers in a data center?",
+     "options": [
+      "Spine and leaf",
+      "Three-tier hierarchical",
+      "Point to point",
+      "Star"
+     ],
+     "answer": 0,
+     "why": "Spine-and-leaf gives predictable, low hop counts between any two servers."
+    },
+    {
+     "q": "In a full mesh topology, which is true?",
+     "options": [
+      "Devices on the same tier never connect",
+      "Every device connects directly to every other device",
+      "All devices connect to one central hub",
+      "Only two devices are connected"
+     ],
+     "answer": 1,
+     "why": "Full mesh connects every node to every node, which is what makes it different from spine-and-leaf."
+    },
+    {
+     "q": "A small campus combines the core and distribution layers into a single layer to save cost. What is this called?",
+     "options": [
+      "Spine and leaf",
+      "Collapsed core",
+      "Hybrid mesh",
+      "Point to multipoint"
+     ],
+     "answer": 1,
+     "why": "A collapsed core merges core and distribution in the three-tier model."
+    }
+   ]
+  },
+  {
+   "id": "subnet-usable-range",
+   "obj": "1.7",
+   "title": "Subnetting: usable host range",
+   "status": "pending",
+   "misses": [],
+   "key": "Block size = 256 minus the mask's interesting octet. /26 = 255.255.255.192, block of 64: .0, .64, .128, .192.",
+   "explain": "Find the block size, find which block the address falls in, then the first address is the network, the last is broadcast, and everything between is usable. Example: 172.16.45.130/26. Block size 64, so blocks start at .0, .64, .128, .192. 130 falls in .128 to .191. Network 172.16.45.128, broadcast 172.16.45.191, usable 172.16.45.129 to 172.16.45.190 (62 hosts, because 2^6 minus 2).",
+   "questions": [
+    {
+     "q": "A host is 172.16.45.130/26. What is the usable host range on its subnet?",
+     "options": [
+      "172.16.45.128 to 172.16.45.191",
+      "172.16.45.129 to 172.16.45.190",
+      "172.16.45.65 to 172.16.45.126",
+      "172.16.45.129 to 172.16.45.254"
+     ],
+     "answer": 1,
+     "why": "/26 blocks of 64: .128 is network, .191 broadcast, so .129 to .190 are usable."
+    },
+    {
+     "q": "How many usable hosts does a /27 subnet provide?",
+     "options": [
+      "30",
+      "32",
+      "62",
+      "14"
+     ],
+     "answer": 0,
+     "why": "/27 leaves 5 host bits: 2^5 = 32, minus network and broadcast = 30."
+    },
+    {
+     "q": "What is the broadcast address for 192.168.10.77/28?",
+     "options": [
+      "192.168.10.79",
+      "192.168.10.80",
+      "192.168.10.95",
+      "192.168.10.63"
+     ],
+     "answer": 0,
+     "why": "/28 blocks of 16: 64 to 79. 77 is in that block, so broadcast is .79."
+    },
+    {
+     "q": "Which subnet mask is a /26?",
+     "options": [
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.224",
+      "255.255.255.240"
+     ],
+     "answer": 1,
+     "why": "/26 = 24 bits plus 2 more: 128 + 64 = 192."
+    }
+   ]
+  },
+  {
+   "id": "ipv6-nat64",
+   "obj": "3.4",
+   "title": "IPv6-only clients reaching an IPv4 server (NAT64)",
+   "status": "pending",
+   "misses": [],
+   "key": "NAT64 (with DNS64) translates between IPv6-only clients and IPv4-only servers. Tunneling wraps one protocol inside the other; translation converts it.",
+   "explain": "Three ways to make IPv4 and IPv6 coexist: dual stack (devices run both), tunneling (IPv6 packets wrapped inside IPv4 to cross an IPv4-only network), and translation. When the clients speak only IPv6 and the server speaks only IPv4, nothing can be wrapped end to end, so the traffic must be translated. NAT64 does the translation and DNS64 hands the clients a synthesized IPv6 address for the IPv4 server. \"Wrapping inside\" describes tunneling, which is close but answers a different problem.",
+   "questions": [
+    {
+     "q": "IPv6-only clients must reach an IPv4-only legacy server. Which mechanism makes this work?",
+     "options": [
+      "Dual stack on the clients",
+      "NAT64",
+      "6to4 tunneling",
+      "SLAAC"
+     ],
+     "answer": 1,
+     "why": "The two sides share no common protocol, so traffic must be translated. That is NAT64, usually paired with DNS64."
+    },
+    {
+     "q": "Two IPv6 sites must connect across an ISP link that only carries IPv4. Which approach fits?",
+     "options": [
+      "Tunneling IPv6 inside IPv4",
+      "NAT64",
+      "DHCPv6",
+      "Router advertisement"
+     ],
+     "answer": 0,
+     "why": "Here both ends speak IPv6, so you wrap IPv6 inside IPv4 to cross the IPv4 network."
+    },
+    {
+     "q": "A host runs IPv4 and IPv6 at the same time on the same interface. What is this called?",
+     "options": [
+      "Tunneling",
+      "Translation",
+      "Dual stack",
+      "Anycast"
+     ],
+     "answer": 2,
+     "why": "Running both protocols side by side is dual stack."
+    },
+    {
+     "q": "What does DNS64 do alongside NAT64?",
+     "options": [
+      "Encrypts DNS queries",
+      "Creates an IPv6 address for an IPv4-only server so IPv6 clients can reach it",
+      "Assigns IPv6 addresses to clients",
+      "Converts MAC addresses to IPv6"
+     ],
+     "answer": 1,
+     "why": "DNS64 synthesizes an IPv6 (AAAA) answer that points at the NAT64 translator."
+    }
+   ]
+  },
+  {
+   "id": "longest-prefix",
+   "obj": "2.1",
+   "title": "Route selection: longest prefix match",
+   "status": "pending",
+   "misses": [],
+   "key": "The most specific route (longest prefix) always wins first. Administrative distance only breaks ties between routes to the exact same prefix.",
+   "explain": "A router chooses in this order: longest prefix match first, then administrative distance (which protocol it trusts more) for identical prefixes, then the metric inside one protocol. Say a router knows 10.20.30.0/24 and 10.20.0.0/16. For 10.20.30.5, the /24 matches 24 bits and the /16 matches 16, so the /24 is used no matter which protocol learned it. Common administrative distances: connected 0, static 1, EIGRP 90, OSPF 110, RIP 120.",
+   "questions": [
+    {
+     "q": "A router has 10.20.0.0/16 from OSPF and 10.20.30.0/24 from EIGRP. A packet is headed to 10.20.30.5. Which route is used?",
+     "options": [
+      "The /16, because OSPF is a link-state protocol",
+      "The /24, because it is the longest prefix match",
+      "Whichever was learned first",
+      "Both, load balanced"
+     ],
+     "answer": 1,
+     "why": "Longest prefix match beats everything else."
+    },
+    {
+     "q": "A router learns 192.168.5.0/24 from both OSPF and RIP. Which does it install?",
+     "options": [
+      "RIP, lower hop count",
+      "OSPF, lower administrative distance (110 vs 120)",
+      "Both equally",
+      "Neither, they conflict"
+     ],
+     "answer": 1,
+     "why": "Same prefix, so administrative distance decides. Lower AD is more trusted."
+    },
+    {
+     "q": "Which route is the most specific match for 172.16.8.20?",
+     "options": [
+      "0.0.0.0/0",
+      "172.16.0.0/16",
+      "172.16.8.0/24",
+      "172.16.8.0/22"
+     ],
+     "answer": 2,
+     "why": "/24 matches the most bits of these choices."
+    },
+    {
+     "q": "Which has the lowest administrative distance?",
+     "options": [
+      "Static route",
+      "OSPF",
+      "EIGRP",
+      "Directly connected"
+     ],
+     "answer": 3,
+     "why": "Connected interfaces have AD 0. Static is 1."
+    }
+   ]
+  },
+  {
+   "id": "native-vlan",
+   "obj": "2.2",
+   "title": "Trunks and the native VLAN",
+   "status": "pending",
+   "misses": [],
+   "key": "Untagged traffic on an 802.1Q trunk goes to the native VLAN. If the two ends have different native VLANs, untagged frames land in the wrong VLAN.",
+   "explain": "On an 802.1Q trunk, every VLAN's frames get a tag except the native VLAN, which travels untagged. The receiving switch puts any untagged frame into its own native VLAN. If one side's native VLAN is 1 and the other's is 99, traffic leaks between those VLANs. Fix: match the native VLAN on both ends (and change it from the default VLAN 1 as a hardening step against VLAN hopping).",
+   "questions": [
+    {
+     "q": "Untagged frames sent across a trunk arrive in the wrong VLAN. What is the most likely cause?",
+     "options": [
+      "Duplex mismatch",
+      "Native VLAN mismatch",
+      "Spanning tree blocking",
+      "Wrong subnet mask"
+     ],
+     "answer": 1,
+     "why": "Untagged frames always go to the native VLAN, so mismatched native VLANs misplace them."
+    },
+    {
+     "q": "On an 802.1Q trunk, which VLAN's traffic is sent without a tag?",
+     "options": [
+      "The management VLAN",
+      "The voice VLAN",
+      "The native VLAN",
+      "VLAN 4094"
+     ],
+     "answer": 2,
+     "why": "Only the native VLAN is untagged."
+    },
+    {
+     "q": "What standard defines VLAN tagging on trunk links?",
+     "options": [
+      "802.1X",
+      "802.1Q",
+      "802.3af",
+      "802.11ac"
+     ],
+     "answer": 1,
+     "why": "802.1Q is VLAN tagging. 802.1X is port authentication."
+    },
+    {
+     "q": "Which hardening step helps prevent VLAN hopping?",
+     "options": [
+      "Set the native VLAN to an unused VLAN on all trunks",
+      "Enable DHCP on all ports",
+      "Use VLAN 1 for user traffic",
+      "Turn off spanning tree"
+     ],
+     "answer": 0,
+     "why": "Moving the native VLAN off VLAN 1 to an unused VLAN blocks double-tagging attacks."
+    }
+   ]
+  },
+  {
+   "id": "wifi-24-channels",
+   "obj": "2.3",
+   "title": "Non-overlapping 2.4 GHz channels",
+   "status": "pending",
+   "misses": [],
+   "key": "In the 2.4 GHz band, the only non-overlapping channels (in the US) are 1, 6 and 11.",
+   "explain": "2.4 GHz channels are 5 MHz apart but each one is about 20 to 22 MHz wide, so neighboring channels overlap. Only 1, 6 and 11 stay clear of each other, so nearby APs should rotate between them. 20, 40 and 80 are channel widths in MHz, not channel numbers. The 5 GHz band has many more non-overlapping channels, which is why it handles dense deployments better.",
+   "questions": [
+    {
+     "q": "Three access points sit close together on 2.4 GHz. Which channels avoid overlap?",
+     "options": [
+      "1, 6, 11",
+      "1, 5, 9",
+      "20, 40, 60",
+      "36, 40, 44"
+     ],
+     "answer": 0,
+     "why": "1, 6 and 11 are the non-overlapping 2.4 GHz channels."
+    },
+    {
+     "q": "Why do adjacent 2.4 GHz channels such as 1 and 3 interfere?",
+     "options": [
+      "They use different encryption",
+      "Each channel is about 20 MHz wide but they are spaced only 5 MHz apart",
+      "Channel 3 is reserved",
+      "They use different antennas"
+     ],
+     "answer": 1,
+     "why": "The channels are wider than their spacing, so they overlap."
+    },
+    {
+     "q": "What do 20, 40 and 80 usually describe in Wi-Fi settings?",
+     "options": [
+      "Channel numbers",
+      "Channel widths in MHz",
+      "Transmit power in dBm",
+      "Number of clients"
+     ],
+     "answer": 1,
+     "why": "Those are channel widths."
+    },
+    {
+     "q": "Which band offers many more non-overlapping channels for a dense office?",
+     "options": [
+      "900 MHz",
+      "2.4 GHz",
+      "5 GHz",
+      "60 Hz"
+     ],
+     "answer": 2,
+     "why": "5 GHz has far more non-overlapping channels."
+    }
+   ]
+  },
+  {
+   "id": "change-management",
+   "obj": "3.1",
+   "title": "Change management",
+   "status": "pending",
+   "misses": [],
+   "key": "Change management: request, review and approval, scheduled maintenance window, rollback plan, then documentation. It exists to prevent unplanned outages.",
+   "explain": "Changes go through a formal request, are reviewed for risk and impact (often by a change advisory board), get approved, are scheduled in a maintenance window, include a backout or rollback plan, and are documented afterward. The purpose is to avoid surprise outages and keep a record of what changed and why.",
+   "questions": [
+    {
+     "q": "A team must submit a request, get approval and book a maintenance window before upgrading switch firmware. What is this process?",
+     "options": [
+      "Incident response",
+      "Change management",
+      "Asset management",
+      "Configuration drift"
+     ],
+     "answer": 1,
+     "why": "That formal request and approval flow is change management."
+    },
+    {
+     "q": "What is the main purpose of change management?",
+     "options": [
+      "To speed up all changes",
+      "To reduce the risk of unplanned outages from changes",
+      "To track hardware warranties",
+      "To replace documentation"
+     ],
+     "answer": 1,
+     "why": "It controls risk from changes."
+    },
+    {
+     "q": "Which item is a standard part of a change request?",
+     "options": [
+      "A rollback (backout) plan",
+      "The employee handbook",
+      "A packet capture",
+      "A user's password"
+     ],
+     "answer": 0,
+     "why": "Every change needs a way to undo it."
+    },
+    {
+     "q": "When is the best time to schedule a disruptive approved change?",
+     "options": [
+      "During peak hours so users notice issues quickly",
+      "During an agreed maintenance window",
+      "Whenever the tech is free",
+      "Only after an outage"
+     ],
+     "answer": 1,
+     "why": "Maintenance windows minimize impact."
+    }
+   ]
+  },
+  {
+   "id": "snmpv3",
+   "obj": "3.2",
+   "title": "SNMP versions: v3 for authentication and encryption",
+   "status": "pending",
+   "misses": [],
+   "key": "SNMPv3 adds user-based authentication and encryption. v1 and v2c use plaintext community strings.",
+   "explain": "SNMP v1 and v2c authenticate with a community string sent in plaintext, which anyone sniffing the network can read. SNMPv3 replaces that with usernames, message authentication and optional encryption (the authPriv security level gives both). Whenever a question mentions plaintext community strings and asks for security, the answer is SNMPv3.",
+   "questions": [
+    {
+     "q": "Monitoring traffic uses a plaintext community string. Which SNMP version adds authentication and encryption?",
+     "options": [
+      "SNMPv1",
+      "SNMPv2c",
+      "SNMPv3",
+      "SNMP traps"
+     ],
+     "answer": 2,
+     "why": "Only SNMPv3 has built-in authentication and encryption."
+    },
+    {
+     "q": "What is the weakness of SNMPv2c?",
+     "options": [
+      "It cannot send traps",
+      "Its community strings travel in plaintext",
+      "It only works over TCP",
+      "It needs a certificate authority"
+     ],
+     "answer": 1,
+     "why": "Community strings are readable on the wire."
+    },
+    {
+     "q": "Which SNMPv3 security level provides both authentication and encryption?",
+     "options": [
+      "noAuthNoPriv",
+      "authNoPriv",
+      "authPriv",
+      "public"
+     ],
+     "answer": 2,
+     "why": "authPriv = authentication plus privacy (encryption)."
+    },
+    {
+     "q": "What does an SNMP MIB describe?",
+     "options": [
+      "The encryption key",
+      "The set of objects a device can report or be managed through",
+      "The trap port",
+      "The syslog severity levels"
+     ],
+     "answer": 1,
+     "why": "The management information base defines the manageable objects."
+    }
+   ]
+  },
+  {
+   "id": "rpo-rto",
+   "obj": "3.3",
+   "title": "Disaster recovery metrics: RPO vs RTO",
+   "status": "pending",
+   "misses": [],
+   "key": "RPO = how much data you can afford to lose (time back to the last good copy). RTO = how long you can afford to be down.",
+   "explain": "RPO (recovery point objective) is the acceptable loss. It is measured backward from the disaster: a 15 minute RPO means backups or replication must happen at least every 15 minutes. RTO (recovery time objective) is measured forward: how fast service must be restored. Related terms: MTTR (mean time to repair) and MTBF (mean time between failures).",
+   "questions": [
+    {
+     "q": "The business can lose at most 15 minutes of order data in a disaster. Which metric is that?",
+     "options": [
+      "RTO",
+      "RPO",
+      "MTBF",
+      "MTTR"
+     ],
+     "answer": 1,
+     "why": "Data loss tolerance is the recovery point objective."
+    },
+    {
+     "q": "A system must be back online within 4 hours of an outage. Which metric is that?",
+     "options": [
+      "RPO",
+      "RTO",
+      "MTBF",
+      "SLA uptime"
+     ],
+     "answer": 1,
+     "why": "Time to restore service is the recovery time objective."
+    },
+    {
+     "q": "An RPO of 1 hour most directly drives which decision?",
+     "options": [
+      "How often backups or replication run",
+      "How many techs are on call",
+      "Which cables to buy",
+      "The firewall vendor"
+     ],
+     "answer": 0,
+     "why": "To lose at most an hour of data, you need a copy at least hourly."
+    },
+    {
+     "q": "Which metric describes the average time a device runs before it fails?",
+     "options": [
+      "MTTR",
+      "RPO",
+      "MTBF",
+      "RTO"
+     ],
+     "answer": 2,
+     "why": "Mean time between failures."
+    }
+   ]
+  },
+  {
+   "id": "dhcp-relay",
+   "obj": "3.4",
+   "title": "DHCP relay (IP helper) across subnets",
+   "status": "pending",
+   "misses": [],
+   "key": "DHCP discovers are broadcasts, which routers don't forward. A DHCP relay (ip helper-address) on the VLAN's router interface forwards them to the server.",
+   "explain": "A 169.254.x.x address is APIPA, meaning the client got no answer from any DHCP server. When the server lives on another subnet, the client's broadcast DISCOVER stops at the router. Configuring a DHCP relay agent (on Cisco, ip helper-address) on that VLAN's gateway interface turns the broadcast into a unicast to the DHCP server, and the server picks the right scope from the relay's address.",
+   "questions": [
+    {
+     "q": "Clients on a new VLAN get 169.254.x.x addresses. The DHCP server is on another subnet with a correct scope. What is missing?",
+     "options": [
+      "A DNS forwarder",
+      "A DHCP relay (IP helper) on the VLAN's router interface",
+      "A static route to the internet",
+      "Port security"
+     ],
+     "answer": 1,
+     "why": "Routers drop broadcasts, so the relay must forward DHCP to the server."
+    },
+    {
+     "q": "What does a 169.254.x.x address on a Windows client tell you?",
+     "options": [
+      "It got a lease from DHCP",
+      "It could not reach a DHCP server and self-assigned (APIPA)",
+      "It is using IPv6",
+      "It is a static address"
+     ],
+     "answer": 1,
+     "why": "That range is APIPA."
+    },
+    {
+     "q": "Why can't a DHCP DISCOVER reach a server on another subnet by itself?",
+     "options": [
+      "It is encrypted",
+      "It is a broadcast, and routers don't forward broadcasts",
+      "It uses TCP",
+      "It needs NAT"
+     ],
+     "answer": 1,
+     "why": "Broadcasts stay in their own subnet."
+    },
+    {
+     "q": "Which ports does DHCP use?",
+     "options": [
+      "UDP 67 and 68",
+      "TCP 53",
+      "UDP 161 and 162",
+      "TCP 22"
+     ],
+     "answer": 0,
+     "why": "Server listens on UDP 67, client on UDP 68."
+    }
+   ]
+  },
+  {
+   "id": "out-of-band-mgmt",
+   "obj": "3.5",
+   "title": "Out-of-band management",
+   "status": "pending",
+   "misses": [],
+   "key": "Out-of-band management uses a separate path (console server, dedicated management network, or cellular modem) so you can reach devices when the production network is down.",
+   "explain": "In-band management uses the same network you're managing (SSH over the production LAN), so it fails when that network fails. Out-of-band uses an independent path, such as a console server wired to every device's console port, a separate management network, or a cellular or dial-up modem. Jump boxes and SSH are in-band unless they sit on that separate path.",
+   "questions": [
+    {
+     "q": "Admins must reach switch CLIs even when the production network is completely down. What provides that?",
+     "options": [
+      "In-band SSH",
+      "Out-of-band management through a console server",
+      "A VPN over the production LAN",
+      "SNMP polling"
+     ],
+     "answer": 1,
+     "why": "Only an independent management path works when production is down."
+    },
+    {
+     "q": "Which is an example of in-band management?",
+     "options": [
+      "A cellular modem on the console port",
+      "SSH to the switch over the production network",
+      "A serial console cable",
+      "A separate management network"
+     ],
+     "answer": 1,
+     "why": "In-band shares the production network."
+    },
+    {
+     "q": "A console server connects to many devices' console ports and has its own cellular link. What is this?",
+     "options": [
+      "Out-of-band management",
+      "Port mirroring",
+      "A jump box on the LAN",
+      "Link aggregation"
+     ],
+     "answer": 0,
+     "why": "Separate path, so out-of-band."
+    },
+    {
+     "q": "What is the biggest weakness of in-band management?",
+     "options": [
+      "It needs special cables",
+      "It is lost when the network it rides on fails",
+      "It cannot be encrypted",
+      "It only works on routers"
+     ],
+     "answer": 1,
+     "why": "If the network is down, so is your access."
+    }
+   ]
+  },
+  {
+   "id": "tacacs-radius",
+   "obj": "4.1",
+   "title": "TACACS+ vs RADIUS",
+   "status": "pending",
+   "misses": [],
+   "key": "TACACS+ for device administration: TCP 49, encrypts the whole payload, and separates authentication, authorization and accounting so each command can be authorized. RADIUS is for network access (VPN, Wi-Fi, 802.1X).",
+   "explain": "Both are AAA protocols that check logins against a central server. TACACS+ (Cisco origin) uses TCP 49, encrypts the entire packet body, and splits authentication, authorization and accounting, which allows per-command authorization and logging for admins on routers and switches. RADIUS uses UDP 1812 (authentication) and 1813 (accounting), encrypts only the password, and combines authentication and authorization, so it is the usual choice for users joining Wi-Fi, VPN or 802.1X.",
+   "questions": [
+    {
+     "q": "Admin logins to network devices must be centrally checked, with every command authorized and logged. Which protocol fits best?",
+     "options": [
+      "RADIUS",
+      "TACACS+",
+      "LDAP",
+      "Kerberos"
+     ],
+     "answer": 1,
+     "why": "TACACS+ separates authorization so each command can be approved and logged."
+    },
+    {
+     "q": "Which statement about RADIUS is true?",
+     "options": [
+      "It encrypts the entire packet",
+      "It uses TCP 49",
+      "It encrypts only the password and uses UDP",
+      "It cannot be used for Wi-Fi"
+     ],
+     "answer": 2,
+     "why": "RADIUS encrypts just the password and runs over UDP 1812/1813."
+    },
+    {
+     "q": "Which port does TACACS+ use?",
+     "options": [
+      "UDP 1812",
+      "TCP 49",
+      "TCP 389",
+      "UDP 514"
+     ],
+     "answer": 1,
+     "why": "TACACS+ is TCP 49."
+    },
+    {
+     "q": "A company wants employees to authenticate to Wi-Fi with 802.1X against a central server. Which is typical?",
+     "options": [
+      "TACACS+",
+      "RADIUS",
+      "SNMPv3",
+      "Syslog"
+     ],
+     "answer": 1,
+     "why": "RADIUS is the standard back end for 802.1X network access."
+    }
+   ]
+  },
+  {
+   "id": "mac-flooding",
+   "obj": "4.2",
+   "title": "MAC flooding attack",
+   "status": "pending",
+   "misses": [],
+   "key": "MAC flooding fills the switch's MAC address (CAM) table with fake entries, so the switch floods frames out every port like a hub and the attacker can sniff them. Port security stops it.",
+   "explain": "A switch learns which MAC address lives on which port and stores it in a limited-size table. MAC flooding sends huge numbers of frames with random source MACs until that table is full. With no room to learn real addresses, the switch floods unknown-destination frames out every port, so the attacker sees other users' traffic. Defense: port security limiting MAC addresses per port, or 802.1X. Don't confuse it with ARP spoofing (fake IP to MAC mappings) or MAC spoofing (pretending to be one specific MAC).",
+   "questions": [
+    {
+     "q": "An attacker sends thousands of frames with fake source MACs until the switch floods all traffic out every port. What is this?",
+     "options": [
+      "ARP spoofing",
+      "MAC flooding",
+      "VLAN hopping",
+      "DNS poisoning"
+     ],
+     "answer": 1,
+     "why": "Overflowing the MAC table is MAC flooding."
+    },
+    {
+     "q": "Which switch feature best prevents MAC flooding?",
+     "options": [
+      "Port security limiting MAC addresses per port",
+      "Spanning tree",
+      "Jumbo frames",
+      "QoS"
+     ],
+     "answer": 0,
+     "why": "Capping MACs per port stops the table from filling."
+    },
+    {
+     "q": "What does a switch do when its MAC address table is full and a frame arrives for an unknown destination?",
+     "options": [
+      "Drops it",
+      "Floods it out all ports in the VLAN",
+      "Sends it to the router",
+      "Encrypts it"
+     ],
+     "answer": 1,
+     "why": "Unknown destinations are flooded, which is what the attacker wants."
+    },
+    {
+     "q": "An attacker sends fake ARP replies so traffic for the gateway goes to the attacker. What is this?",
+     "options": [
+      "MAC flooding",
+      "ARP spoofing",
+      "Rogue DHCP",
+      "Deauthentication"
+     ],
+     "answer": 1,
+     "why": "Fake IP to MAC mappings is ARP spoofing."
+    }
+   ]
+  },
+  {
+   "id": "screened-subnet",
+   "obj": "4.3",
+   "title": "Screened subnet (DMZ)",
+   "status": "pending",
+   "misses": [],
+   "key": "Put public-facing servers in a screened subnet (DMZ), a separate zone between the internet and the internal LAN with firewall rules on both sides.",
+   "explain": "A screened subnet (the older name is DMZ) is a network segment that the internet can reach on specific ports, but that cannot freely start connections into the trusted internal network. If the web server is compromised, the attacker is still stuck behind another firewall rule set. The objectives call this zones: trusted (internal), untrusted (internet), and screened subnet in between.",
+   "questions": [
+    {
+     "q": "A public web server must be reachable from the internet without giving attackers a direct path to the LAN. Where do you place it?",
+     "options": [
+      "On the internal LAN",
+      "In a screened subnet (DMZ)",
+      "On a guest Wi-Fi VLAN",
+      "Behind a NAT gateway with no inbound rules"
+     ],
+     "answer": 1,
+     "why": "The screened subnet isolates public servers from the trusted network."
+    },
+    {
+     "q": "What is another name for a screened subnet?",
+     "options": [
+      "VLAN 1",
+      "DMZ",
+      "Honeynet",
+      "Intranet"
+     ],
+     "answer": 1,
+     "why": "Screened subnet is CompTIA's current term for a DMZ."
+    },
+    {
+     "q": "In a zone model, the internet is usually classified as which zone?",
+     "options": [
+      "Trusted",
+      "Untrusted",
+      "Screened",
+      "Management"
+     ],
+     "answer": 1,
+     "why": "The internet is untrusted."
+    },
+    {
+     "q": "Which traffic should normally be allowed from the screened subnet to the internal LAN?",
+     "options": [
+      "All traffic",
+      "Only specific, required connections, if any",
+      "Only ICMP",
+      "Only broadcast traffic"
+     ],
+     "answer": 1,
+     "why": "Keep that path as narrow as possible."
+    }
+   ]
+  },
+  {
+   "id": "emi-cabling",
+   "obj": "5.2",
+   "title": "Interference on copper cabling (EMI) and CRC errors",
+   "status": "pending",
+   "misses": [],
+   "key": "Fluorescent lights, motors and power lines cause EMI (electromagnetic interference), which corrupts frames on unshielded copper and shows up as CRC errors. Reroute the cable, use shielded cable, or use fiber.",
+   "explain": "Electrical noise from lights, motors and power cables induces errors in copper pairs, so frames fail their CRC check and get discarded. Fixes: reroute away from the source and cross power at 90 degrees, use shielded twisted pair (STP), or switch to fiber, which is immune to EMI. Other causes of CRC errors to remember: bad cable or connector, and duplex mismatch. STP vs UTP: unshielded twisted pair is the everyday office cable; shielded twisted pair has a foil or braid shield around the pairs and is used near motors, welders and heavy electrical gear, and the shield must be grounded to work.",
+   "questions": [
+    {
+     "q": "CRC errors keep climbing on a port whose copper cable runs next to fluorescent lights and an elevator motor. Likely cause?",
+     "options": [
+      "Duplex mismatch",
+      "EMI (electromagnetic interference)",
+      "DNS failure",
+      "Wrong VLAN"
+     ],
+     "answer": 1,
+     "why": "Electrical noise sources next to copper point to EMI."
+    },
+    {
+     "q": "Which cable type is immune to EMI?",
+     "options": [
+      "Cat 6 UTP",
+      "Coaxial",
+      "Fiber optic",
+      "Cat 5e STP"
+     ],
+     "answer": 2,
+     "why": "Fiber carries light, not electrical signals."
+    },
+    {
+     "q": "What does a rising CRC error count on an interface tell you?",
+     "options": [
+      "Frames are arriving corrupted",
+      "The switch is out of power",
+      "DHCP is failing",
+      "The port is shut down"
+     ],
+     "answer": 0,
+     "why": "CRC failures mean damaged frames."
+    },
+    {
+     "q": "You cannot move a copper run away from heavy machinery. What cable choice reduces interference?",
+     "options": [
+      "Plenum UTP",
+      "Shielded twisted pair (STP)",
+      "A longer patch cable",
+      "Crossover cable"
+     ],
+     "answer": 1,
+     "why": "Shielding reduces induced noise."
+    },
+    {
+     "q": "A new copper run must pass right beside a welding shop. Which cable is the better pick?",
+     "options": [
+      "Unshielded twisted pair (UTP)",
+      "Shielded twisted pair (STP), properly grounded",
+      "Cat 5e UTP patch cable",
+      "Crossover cable"
+     ],
+     "answer": 1,
+     "why": "The shield blocks outside electrical noise, but only when it is grounded."
+    }
+   ]
+  },
+  {
+   "id": "default-gateway",
+   "obj": "5.3",
+   "title": "Wrong default gateway",
+   "status": "pending",
+   "misses": [],
+   "key": "Local works, remote fails, IP and mask correct = wrong or missing default gateway.",
+   "explain": "The default gateway is the router address a host sends traffic to when the destination is not on its own subnet. If it is wrong or blank, everything local still works (same subnet traffic never needs the router) but the internet and every other network fail. That is exactly how other networks are reachable: through the router.",
+   "questions": [
+    {
+     "q": "Users can reach PCs on their own floor but nothing on other networks. IP addresses and subnet masks are correct. Most likely cause?",
+     "options": [
+      "Wrong DNS server",
+      "Wrong or missing default gateway",
+      "Bad cable",
+      "Duplex mismatch"
+     ],
+     "answer": 1,
+     "why": "Only off-subnet traffic uses the gateway."
+    },
+    {
+     "q": "What is the default gateway's job?",
+     "options": [
+      "Resolving names to IPs",
+      "Forwarding traffic to destinations outside the local subnet",
+      "Assigning IP addresses",
+      "Encrypting traffic"
+     ],
+     "answer": 1,
+     "why": "It's the exit to other networks."
+    },
+    {
+     "q": "A host can ping 8.8.8.8 but cannot browse to websites by name. Most likely cause?",
+     "options": [
+      "Wrong default gateway",
+      "DNS problem",
+      "Bad NIC",
+      "Wrong subnet mask"
+     ],
+     "answer": 1,
+     "why": "Reaching an internet IP proves the gateway works. Names failing points at DNS."
+    },
+    {
+     "q": "Which command shows a Windows host's default gateway?",
+     "options": [
+      "ipconfig",
+      "nslookup",
+      "tracert",
+      "arp -d"
+     ],
+     "answer": 0,
+     "why": "ipconfig lists IP, mask and default gateway."
+    }
+   ]
+  },
+  {
+   "id": "jitter",
+   "obj": "5.4",
+   "title": "Jitter vs latency vs packet loss",
+   "status": "pending",
+   "misses": [],
+   "key": "Jitter is variation in delay between packets. It makes voice and video choppy even when average latency is low and nothing is lost. Fix with QoS and jitter buffers.",
+   "explain": "Latency is how long a packet takes; packet loss is packets that never arrive; jitter is how much that delay varies from packet to packet. Voice needs packets to arrive at a steady pace, so uneven arrival makes speech choppy and out of rhythm. Fixes: QoS to prioritize voice traffic, enough bandwidth, and jitter buffers on the phones.",
+   "questions": [
+    {
+     "q": "VoIP audio is choppy and out of rhythm, but average latency is low and no packets are lost. What is the problem?",
+     "options": [
+      "Jitter",
+      "Packet loss",
+      "High latency",
+      "Low bandwidth only"
+     ],
+     "answer": 0,
+     "why": "Variation in delay is jitter."
+    },
+    {
+     "q": "What is jitter?",
+     "options": [
+      "The total time for a packet to arrive",
+      "The variation in delay between packets",
+      "Packets that never arrive",
+      "The maximum throughput of a link"
+     ],
+     "answer": 1,
+     "why": "Jitter is inconsistency in delay."
+    },
+    {
+     "q": "Which feature helps protect voice traffic from jitter on a busy network?",
+     "options": [
+      "QoS prioritization",
+      "Port mirroring",
+      "Jumbo frames",
+      "NAT"
+     ],
+     "answer": 0,
+     "why": "QoS sends voice first so its timing stays steady."
+    },
+    {
+     "q": "Calls have a noticeable delay before the other person hears you, but audio is smooth. Which measure is high?",
+     "options": [
+      "Jitter",
+      "Latency",
+      "CRC errors",
+      "Packet loss"
+     ],
+     "answer": 1,
+     "why": "Steady but slow arrival is latency."
+    }
+   ]
+  },
+  {
+   "id": "dns-tools",
+   "obj": "5.5",
+   "title": "DNS query tools: nslookup and dig",
+   "status": "pending",
+   "misses": [],
+   "key": "nslookup (Windows and others) and dig (Linux and macOS) send a query straight to a DNS server and show its answer.",
+   "explain": "netstat shows connections and listening ports, not DNS. To test name resolution, use nslookup or dig: you can query the configured DNS server or name a different one (nslookup example.com 8.8.8.8) to see whether the problem is the server or the client. Other tool roles: ping (reachability), tracert/traceroute (path), ipconfig/ip (local settings), arp (IP to MAC table).",
+   "questions": [
+    {
+     "q": "A PC reaches sites by IP but not by name. Which tool queries a DNS server directly?",
+     "options": [
+      "netstat",
+      "nslookup",
+      "ipconfig",
+      "arp"
+     ],
+     "answer": 1,
+     "why": "nslookup sends a DNS query and shows the answer."
+    },
+    {
+     "q": "On a Linux server, which command is the usual choice to query DNS records?",
+     "options": [
+      "dig",
+      "tracert",
+      "netstat",
+      "route"
+     ],
+     "answer": 0,
+     "why": "dig is the standard DNS lookup tool on Linux and macOS."
+    },
+    {
+     "q": "What does netstat show?",
+     "options": [
+      "DNS records",
+      "Active connections and listening ports",
+      "The path packets take",
+      "The MAC address table"
+     ],
+     "answer": 1,
+     "why": "netstat lists connections and ports."
+    },
+    {
+     "q": "Which tool shows each router hop on the way to a destination?",
+     "options": [
+      "nslookup",
+      "tracert/traceroute",
+      "ipconfig",
+      "dig"
+     ],
+     "answer": 1,
+     "why": "traceroute maps the path."
+    }
+   ]
+  },
+  {
+   "id": "ts-seven-steps",
+   "obj": "5.1",
+   "title": "Troubleshooting methodology: the seven steps in order",
+   "status": "pending",
+   "misses": [],
+   "key": "I Eat Tacos Every Inning, Very Delicious: Identify, Establish theory, Test, Establish plan, Implement or escalate, Verify and prevent, Document.",
+   "explain": "1 Identify the problem. 2 Establish a theory of probable cause. 3 Test the theory to determine the cause (confirmed: plan next; not confirmed: new theory or escalate). 4 Establish a plan of action to resolve the problem and identify potential effects (impact, downtime, approval, maintenance window, rollback). 5 Implement the solution or escalate as necessary. 6 Verify full system functionality and implement preventive measures (alerts, patches, replacing a bad cable run). 7 Document findings, actions, outcomes and lessons learned. Step 5 fixes this outage; step 6 proves it is fixed and stops the next one.",
+   "questions": [
+    {
+     "q": "A tech confirms the cause and applies the fix. What is the next step before documentation?",
+     "options": [
+      "Establish a plan of action",
+      "Verify full system functionality and implement preventive measures",
+      "Test the theory",
+      "Question users"
+     ],
+     "answer": 1,
+     "why": "After implementing comes step 6, verify and prevent, then step 7, document."
+    },
+    {
+     "q": "Before rebooting a client's firewall, a tech works out who loses access, how long it will take, the rollback, and books a 7 PM window. Which step?",
+     "options": [
+      "Step 3, test the theory",
+      "Step 4, establish a plan of action and identify potential effects",
+      "Step 5, implement or escalate",
+      "Step 6, verify"
+     ],
+     "answer": 1,
+     "why": "Planning and impact analysis before touching anything is step 4."
+    },
+    {
+     "q": "After fixing an outage caused by a UPS battery, the tech sets a monitoring threshold on that battery. Which step is that?",
+     "options": [
+      "Step 5, implement the solution",
+      "Step 6, verify full system functionality and implement preventive measures",
+      "Step 7, document",
+      "Step 2, establish a theory"
+     ],
+     "answer": 1,
+     "why": "Preventive measures belong to step 6."
+    },
+    {
+     "q": "A tech knows the fix but only the security team is authorized to make it, so the tech hands it over with notes. Which step?",
+     "options": [
+      "Step 3, test the theory",
+      "Step 4, plan",
+      "Step 5, implement the solution or escalate",
+      "Step 7, document"
+     ],
+     "answer": 2,
+     "why": "Escalating a known fix you can't apply is step 5. Escalating because you can't find the cause is step 3."
+    }
+   ]
+  },
+  {
+   "id": "ts-step1-activities",
+   "obj": "5.1",
+   "title": "Troubleshooting step 1: the six identify-the-problem activities",
+   "status": "pending",
+   "misses": [],
+   "key": "Step 1 has six named activities: gather information, question users, identify symptoms, determine if anything has changed, duplicate the problem, approach multiple problems individually.",
+   "explain": "In plain words: get the facts (gather information: error codes, logs, model, when it started), hear the user out (question users: open questions, their own words), write down what is observable (identify symptoms, not the user's diagnosis), ask what is different (determine if anything has changed), make it happen again (duplicate the problem), and keep separate issues separate (approach multiple problems individually). The exam describes a tech doing one of these and asks for its name.",
+   "questions": [
+    {
+     "q": "A tech remotes in and has the user repeat exactly what they did while the same error appears. Which step-one activity?",
+     "options": [
+      "Gather information",
+      "Duplicate the problem",
+      "Question users",
+      "Identify symptoms"
+     ],
+     "answer": 1,
+     "why": "Making it happen again is duplicating the problem."
+    },
+    {
+     "q": "The user insists 'the server is down.' The tech writes down only what can be observed: a timeout error on one PC since this morning. Which activity?",
+     "options": [
+      "Identify symptoms",
+      "Determine if anything has changed",
+      "Approach multiple problems individually",
+      "Establish a theory"
+     ],
+     "answer": 0,
+     "why": "Recording observable facts instead of the user's diagnosis is identifying symptoms."
+    },
+    {
+     "q": "During a call, the user mentions their headset also crackles. The tech logs it on its own ticket for later. Which activity?",
+     "options": [
+      "Question users",
+      "Approach multiple problems individually",
+      "Duplicate the problem",
+      "Escalate"
+     ],
+     "answer": 1,
+     "why": "Keeping separate issues separate."
+    },
+    {
+     "q": "The tech lets the user explain what happened in their own words, using open-ended questions. Which activity?",
+     "options": [
+      "Gather information",
+      "Question users",
+      "Identify symptoms",
+      "Question the obvious"
+     ],
+     "answer": 1,
+     "why": "Getting the user's first-hand account is questioning users."
+    }
+   ]
+  },
+  {
+   "id": "ts-step2-approaches",
+   "obj": "5.1",
+   "title": "Troubleshooting step 2: question the obvious, top-down/bottom-up, divide and conquer",
+   "status": "pending",
+   "misses": [],
+   "key": "Question the obvious = check the simple physical stuff first. Bottom-to-top = start at the cable (nothing works). Top-to-bottom = start at the app (one app broken). Divide and conquer = start in the middle, like pinging the gateway.",
+   "explain": "These are the three ways to establish a theory of probable cause. Question the obvious: power, cables, input selector, Caps Lock, locked account. Top-to-bottom or bottom-to-top: walk the OSI model one layer at a time, and the direction is what gets tested. Bottom-to-top suits total loss of connectivity; top-to-bottom suits one broken application on an otherwise working network. Divide and conquer: start mid-stack (a ping to the default gateway) and use the result to rule out half the causes.",
+   "questions": [
+    {
+     "q": "A PC has no network access at all. The tech starts with the cable and link light, then IP settings, then DNS. Which approach?",
+     "options": [
+      "Top-to-bottom",
+      "Bottom-to-top",
+      "Divide and conquer",
+      "Question users"
+     ],
+     "answer": 1,
+     "why": "Starting at Layer 1 and moving up is bottom-to-top."
+    },
+    {
+     "q": "The tech's first test is pinging the default gateway, ruling out about half the possible causes. Which approach?",
+     "options": [
+      "Divide and conquer",
+      "Bottom-to-top",
+      "Question the obvious",
+      "Duplicate the problem"
+     ],
+     "answer": 0,
+     "why": "Starting in the middle to split the problem is divide and conquer."
+    },
+    {
+     "q": "A monitor 'shows nothing.' Before diagnostics, the tech checks the power button and input selection. Which approach?",
+     "options": [
+      "Question the obvious",
+      "Identify symptoms",
+      "Top-to-bottom",
+      "Escalate"
+     ],
+     "answer": 0,
+     "why": "Checking the simple physical things first is questioning the obvious."
+    },
+    {
+     "q": "Web and file shares work, but one business app throws a login error. The tech starts with the app's settings and works down. Which approach fits?",
+     "options": [
+      "Bottom-to-top",
+      "Top-to-bottom",
+      "Divide and conquer",
+      "Question the obvious"
+     ],
+     "answer": 1,
+     "why": "When the network is clearly fine and one app fails, start at the top."
+    }
+   ]
+  },
+  {
+   "id": "router-vs-switch",
+   "obj": "1.2",
+   "title": "Router vs switch",
+   "status": "pending",
+   "misses": [],
+   "key": "Router = Layer 3, forwards packets between networks by IP address using a routing table. Switch = Layer 2, forwards frames inside one LAN by MAC address.",
+   "explain": "The firewall or edge device that connects the office LAN to the ISP is doing routing: it decides where packets go between networks using IP addresses. The switch in the closet connects devices inside the same LAN and forwards frames by MAC address using its MAC address table. A layer 3 switch can do both, but on the exam a plain switch is Layer 2 and a router is Layer 3. Each router interface is its own broadcast domain.",
+   "questions": [
+    {
+     "q": "Which device forwards packets between different networks using a routing table?",
+     "options": [
+      "Switch",
+      "Router",
+      "Access point",
+      "Hub"
+     ],
+     "answer": 1,
+     "why": "Routing between networks by IP address is the router's job, at Layer 3."
+    },
+    {
+     "q": "A switch decides where to send a frame using which address?",
+     "options": [
+      "IP address",
+      "Port number",
+      "MAC address",
+      "Default gateway"
+     ],
+     "answer": 2,
+     "why": "Switches work at Layer 2 and use their MAC address table."
+    },
+    {
+     "q": "Two VLANs need to talk to each other. Which kind of device is required?",
+     "options": [
+      "An unmanaged switch",
+      "A Layer 2 switch",
+      "A router or Layer 3 switch",
+      "A patch panel"
+     ],
+     "answer": 2,
+     "why": "Traffic between different networks or VLANs must be routed, which takes Layer 3."
+    },
+    {
+     "q": "At which OSI layer does a router operate?",
+     "options": [
+      "Layer 1",
+      "Layer 2",
+      "Layer 3",
+      "Layer 4"
+     ],
+     "answer": 2,
+     "why": "Routers forward packets by IP address, the Network layer."
+    }
+   ]
+  },
+  {
+   "id": "ts-step3-branches",
+   "obj": "5.1",
+   "title": "Troubleshooting step 3: confirmed vs not confirmed, and how it differs from step 4",
+   "status": "pending",
+   "misses": [],
+   "key": "Step 3 is test the theory to determine the cause. Confirmed: determine next steps to resolve the problem. Not confirmed: establish a new theory or escalate. Planning the fix with downtime, rollback and impact is step 4.",
+   "explain": "The exam tell: wording about the theory being confirmed or not confirmed is the step 3 branch. Wording about downtime, rollback, maintenance windows, approvals or who is affected is step 4, establish a plan of action and identify potential effects. Escalate shows up twice: in step 3 when you cannot find the cause, and in step 5 when you know the fix but are not the one allowed or able to apply it.",
+   "questions": [
+    {
+     "q": "A tech swaps the patch cable and the link light comes on, proving the cable was the cause. Which part of the methodology is the tech in right now?",
+     "options": [
+      "Step 3, theory confirmed: determine next steps to resolve the problem",
+      "Step 2, question the obvious",
+      "Step 4, establish a plan of action",
+      "Step 6, verify full system functionality"
+     ],
+     "answer": 0,
+     "why": "The test proved the theory, so this is the confirmed branch of step 3. Planning the fix comes next, in step 4."
+    },
+    {
+     "q": "A tech's theory was a bad DHCP scope, but the scope checks out fine and the tech has no other ideas. What does the methodology say to do?",
+     "options": [
+      "Implement the solution",
+      "Establish a new theory or escalate",
+      "Document findings",
+      "Question users again"
+     ],
+     "answer": 1,
+     "why": "Theory not confirmed is the other branch of step 3: build a new theory, or escalate."
+    },
+    {
+     "q": "The cause is confirmed. Before touching the core switch, the tech schedules a maintenance window and writes a rollback plan. Which step is this?",
+     "options": [
+      "Step 3, test the theory",
+      "Step 4, establish a plan of action and identify potential effects",
+      "Step 5, implement the solution or escalate",
+      "Step 7, document"
+     ],
+     "answer": 1,
+     "why": "Downtime, rollback and impact wording means step 4."
+    },
+    {
+     "q": "A tech knows the firewall rule that will fix the problem but only the security team may change it. Which step covers handing it to them?",
+     "options": [
+      "Step 3, if theory is not confirmed, escalate",
+      "Step 5, implement the solution or escalate as necessary",
+      "Step 1, approach multiple problems individually",
+      "Step 2, question the obvious"
+     ],
+     "answer": 1,
+     "why": "The cause is known, so this is not step 3's escalate. Passing a known fix to someone authorized is step 5."
+    }
+   ]
+  },
+  {
+   "id": "osi-layer-names",
+   "obj": "1.1",
+   "title": "OSI layers: name, number and job",
+   "status": "pending",
+   "misses": [],
+   "key": "1 Physical (cable, signal, bits). 2 Data link (frames, MAC addresses, switches). 3 Network (packets, IP addresses, routers). 4 Transport (segments, TCP and UDP, ports). 5 Session (sets up, keeps and ends the dialog). 6 Presentation (format, encoding, encryption, compression). 7 Application (protocols programs call: HTTP, DNS, SMTP, FTP).",
+   "explain": "Learn each layer as name plus number plus one thing you touch at work. A protocol like SMTP or FTP is not transport just because it is called a protocol: ask what it is for. If it delivers a service a program uses (mail, files, web, names) it is layer 7. Transport is only TCP and UDP and their ports.",
+   "questions": [
+    {
+     "q": "Which OSI layer uses MAC addresses to forward frames?",
+     "options": [
+      "Layer 1, Physical",
+      "Layer 2, Data link",
+      "Layer 3, Network",
+      "Layer 4, Transport"
+     ],
+     "answer": 1,
+     "why": "Switches forward frames by MAC address at layer 2, Data link."
+    },
+    {
+     "q": "At which OSI layer do SMTP and FTP operate?",
+     "options": [
+      "Layer 4, Transport",
+      "Layer 5, Session",
+      "Layer 6, Presentation",
+      "Layer 7, Application"
+     ],
+     "answer": 3,
+     "why": "They are application protocols. They ride on TCP at layer 4 but live at layer 7."
+    },
+    {
+     "q": "Which layer handles encryption, encoding and compression of data?",
+     "options": [
+      "Layer 7, Application",
+      "Layer 6, Presentation",
+      "Layer 5, Session",
+      "Layer 3, Network"
+     ],
+     "answer": 1,
+     "why": "Presentation is about how the data is represented."
+    },
+    {
+     "q": "Which layer sets up, keeps and tears down the dialog between two applications?",
+     "options": [
+      "Session",
+      "Transport",
+      "Presentation",
+      "Network"
+     ],
+     "answer": 0,
+     "why": "Session manages the conversation; Transport delivers and resends the data."
+    }
+   ]
+  },
+  {
+   "id": "load-balancer",
+   "obj": "1.2",
+   "title": "Load balancer",
+   "status": "pending",
+   "misses": [],
+   "key": "Spreads incoming client requests across several servers and stops sending to a server that fails its health check.",
+   "explain": "Think of a web app behind one public address with three servers behind it. The load balancer decides which server takes each request, keeps any one from being overloaded, and pulls a dead server out of rotation by health checks. A proxy acts for clients; a load balancer spreads load across servers.",
+   "questions": [
+    {
+     "q": "Which device spreads incoming requests across a pool of web servers?",
+     "options": [
+      "Proxy",
+      "Load balancer",
+      "Router",
+      "IDS"
+     ],
+     "answer": 1,
+     "why": "Spreading load across servers is the load balancer's job."
+    },
+    {
+     "q": "A web server fails its health check. What does the load balancer do?",
+     "options": [
+      "Reboots it",
+      "Stops sending it traffic",
+      "Sends it more traffic",
+      "Blocks the client"
+     ],
+     "answer": 1,
+     "why": "Health checks let it pull a failed server out of rotation."
+    },
+    {
+     "q": "Which best describes the difference between a forward proxy and a load balancer?",
+     "options": [
+      "Proxy acts for clients; load balancer spreads load across servers",
+      "They are the same device",
+      "Proxy works at layer 1",
+      "Load balancer filters content"
+     ],
+     "answer": 0,
+     "why": "A forward proxy makes requests for clients; a load balancer fronts servers."
+    }
+   ]
+  },
+  {
+   "id": "tcp-vs-udp-apps",
+   "obj": "1.4",
+   "title": "TCP vs UDP: which one an application uses",
+   "status": "pending",
+   "misses": [],
+   "key": "TCP is connection-oriented: handshake, ordered delivery, acknowledgments, retransmits. UDP is connectionless with no handshake. HTTP, HTTPS and WebSockets ride on TCP.",
+   "explain": "A WebSocket starts as an HTTP or HTTPS request that is upgraded, so it stays on that same TCP connection. If an app needs every message in order, it is on TCP. UDP fits things like DNS lookups, syslog, SNMP and live voice, where speed matters more than resending.",
+   "questions": [
+    {
+     "q": "A browser game uses WebSockets. Which transport protocol carries them?",
+     "options": [
+      "UDP",
+      "TCP",
+      "ICMP",
+      "GRE"
+     ],
+     "answer": 1,
+     "why": "WebSockets are an upgraded HTTP or HTTPS connection, which is TCP."
+    },
+    {
+     "q": "Which protocol uses a three-way handshake?",
+     "options": [
+      "UDP",
+      "TCP",
+      "ICMP",
+      "ARP"
+     ],
+     "answer": 1,
+     "why": "SYN, SYN-ACK, ACK is TCP."
+    },
+    {
+     "q": "Which is connectionless and does not resend lost data?",
+     "options": [
+      "TCP",
+      "UDP",
+      "HTTPS",
+      "SSH"
+     ],
+     "answer": 1,
+     "why": "UDP has no handshake and no retransmission."
+    }
+   ]
+  },
+  {
+   "id": "ap-vs-wlc",
+   "obj": "1.2",
+   "title": "Access point vs wireless LAN controller",
+   "status": "pending",
+   "misses": [],
+   "key": "An access point broadcasts the SSID and bridges Wi-Fi clients onto the wired LAN. A wireless LAN controller centrally manages many access points: SSIDs, security, channels, power and roaming.",
+   "explain": "The AP is the thing on the ceiling that clients connect to; it hands their traffic to the wired switch, not straight to the router. The controller is the one place that configures all the APs at once, physical, virtual or cloud managed, like the Meraki or UniFi dashboard. A VPN is unrelated: it is an encrypted tunnel over another network.",
+   "questions": [
+    {
+     "q": "Which device bridges wireless clients onto the wired LAN?",
+     "options": [
+      "Wireless LAN controller",
+      "Access point",
+      "VPN concentrator",
+      "Router"
+     ],
+     "answer": 1,
+     "why": "The access point is the bridge between Wi-Fi and the wired network."
+    },
+    {
+     "q": "An office has 40 access points that need the same SSID, security settings and channel plan. What manages them from one place?",
+     "options": [
+      "A proxy",
+      "A load balancer",
+      "A wireless LAN controller",
+      "A NAS"
+     ],
+     "answer": 2,
+     "why": "A wireless LAN controller centrally manages many APs."
+    },
+    {
+     "q": "A wireless client's traffic leaves the access point. Where does it go next on a typical office network?",
+     "options": [
+      "Straight to the internet",
+      "The wired switch",
+      "The VPN",
+      "The controller only"
+     ],
+     "answer": 1,
+     "why": "The AP bridges onto the wired LAN, usually a switch port."
+    }
+   ]
+  },
+  {
+   "id": "subnet-mask-block",
+   "obj": "1.7",
+   "title": "Subnetting: mask from block size",
+   "status": "pending",
+   "misses": [],
+   "key": "Block size = 256 minus the interesting octet of the mask. /26 = 255.255.255.192, block 64, 62 usable. /27 = .224, block 32, 30 usable. /29 = .248, block 8, 6 usable.",
+   "explain": "Usable hosts are the block size minus two, one for the network address and one for broadcast. To get the mask, subtract the block size from 256: a /26 has a block of 64, so the last octet of the mask is 256 minus 64, which is 192. Halving the block adds one bit to the prefix.",
+   "questions": [
+    {
+     "q": "What is the subnet mask for a /26?",
+     "options": [
+      "255.255.255.64",
+      "255.255.255.192",
+      "255.255.255.224",
+      "255.255.255.128"
+     ],
+     "answer": 1,
+     "why": "Block 64, and 256 minus 64 is 192."
+    },
+    {
+     "q": "How many usable hosts are in a /27?",
+     "options": [
+      "32",
+      "30",
+      "62",
+      "14"
+     ],
+     "answer": 1,
+     "why": "Block 32 minus network and broadcast is 30."
+    },
+    {
+     "q": "How many usable hosts are in a /26?",
+     "options": [
+      "64",
+      "62",
+      "30",
+      "126"
+     ],
+     "answer": 1,
+     "why": "Block 64 minus 2 is 62."
+    },
+    {
+     "q": "A mask of 255.255.255.248 gives what block size?",
+     "options": [
+      "4",
+      "8",
+      "16",
+      "248"
+     ],
+     "answer": 1,
+     "why": "256 minus 248 is 8, so 6 usable hosts."
+    }
+   ]
+  },
+  {
+   "id": "firewall",
+   "obj": "1.2",
+   "title": "Firewall: what it does and the reason to give",
+   "status": "pending",
+   "misses": [],
+   "key": "Firewall = allows or denies traffic by rules on source/destination IP, port and protocol, at a boundary. Modern firewalls are stateful (track connections).",
+   "explain": "The reason to say: it enforces allow and deny rules at a boundary. It works down its rule list top to bottom and the first match wins, with an implicit deny at the end. It does not look inside traffic for attack signatures (that is the IPS) and does not choose paths between networks (that is the router).",
+   "questions": [
+    {
+     "q": "An appliance has a rule list: allow TCP 443 to 203.0.113.10, allow DNS out, deny all. What is it?",
+     "options": [
+      "Web server",
+      "Firewall",
+      "Load balancer",
+      "IDS"
+     ],
+     "answer": 1,
+     "why": "Allow and deny rules on IP, port and protocol are a firewall's job."
+    },
+    {
+     "q": "What does a stateful firewall do that a stateless one does not?",
+     "options": [
+      "Matches attack signatures",
+      "Tracks connections and allows return traffic automatically",
+      "Caches web content",
+      "Assigns IP addresses"
+     ],
+     "answer": 1,
+     "why": "Stateful means it keeps a connection table, so replies to allowed outbound traffic get back in."
+    },
+    {
+     "q": "Which reason best separates a firewall from an IPS?",
+     "options": [
+      "A firewall sits inline and an IPS does not",
+      "A firewall filters by rules on addresses and ports; an IPS inspects traffic for attack signatures",
+      "A firewall only alerts",
+      "An IPS assigns VLANs"
+     ],
+     "answer": 1,
+     "why": "Both can be inline; the firewall's job is the rule list, the IPS looks for attacks inside the traffic."
+    },
+    {
+     "q": "A rule list ends with no match for a packet. What usually happens?",
+     "options": [
+      "It is allowed",
+      "It is dropped by the implicit deny",
+      "It is sent to the IDS",
+      "It is routed to the default gateway"
+     ],
+     "answer": 1,
+     "why": "Firewalls end with an implicit deny any."
+    }
+   ]
+  },
+  {
+   "id": "proxy",
+   "obj": "1.2",
+   "title": "Proxy server",
+   "status": "pending",
+   "misses": [],
+   "key": "A proxy makes requests on behalf of clients, so the destination sees the proxy, not the client. Forward proxy = acts for internal users (filtering, caching). Reverse proxy = sits in front of servers.",
+   "explain": "The reason to say: the server sees the proxy's address instead of the client's because the proxy makes the request for it. Forward proxies are used for content filtering, caching and hiding internal clients. A reverse proxy fronts web servers. It is not NAT-like at the packet level; it terminates the connection and opens a new one.",
+   "questions": [
+    {
+     "q": "Web servers log only one source address for every employee's request. Which appliance is in between?",
+     "options": [
+      "Switch",
+      "Proxy server",
+      "Access point",
+      "SAN"
+     ],
+     "answer": 1,
+     "why": "A proxy makes requests on clients' behalf, so servers see the proxy."
+    },
+    {
+     "q": "A company wants to block certain websites and cache common pages for its users. Which fits?",
+     "options": [
+      "Forward proxy",
+      "Load balancer",
+      "IDS",
+      "Wireless LAN controller"
+     ],
+     "answer": 0,
+     "why": "A forward proxy acts for internal users and can filter and cache."
+    },
+    {
+     "q": "Which device sits in front of web servers and accepts client connections for them?",
+     "options": [
+      "Forward proxy",
+      "Reverse proxy",
+      "NAS",
+      "Hub"
+     ],
+     "answer": 1,
+     "why": "A reverse proxy fronts the servers."
+    }
+   ]
+  },
+  {
+   "id": "nas-vs-san",
+   "obj": "1.2",
+   "title": "NAS vs SAN",
+   "status": "pending",
+   "misses": [],
+   "key": "NAS = file-level storage on the LAN, shared over SMB or NFS (mapped drives). SAN = block-level storage on its own network (Fibre Channel or iSCSI); the server sees a LUN as a local disk.",
+   "explain": "A mapped drive is how users reach a NAS, not the appliance's name. The tell for a SAN: the host formats and uses the storage as if it were its own disk, and it usually rides a separate storage network.",
+   "questions": [
+    {
+     "q": "Users map a drive to a device on the LAN that shares folders over SMB. What is the device?",
+     "options": [
+      "SAN",
+      "NAS",
+      "Proxy",
+      "CDN"
+     ],
+     "answer": 1,
+     "why": "File-level sharing over SMB/NFS is a NAS."
+    },
+    {
+     "q": "A database server sees a LUN as its own local disk over iSCSI. What provides it?",
+     "options": [
+      "NAS",
+      "SAN",
+      "Load balancer",
+      "Access point"
+     ],
+     "answer": 1,
+     "why": "Block-level storage presented as a disk is a SAN."
+    },
+    {
+     "q": "Which pair is correct?",
+     "options": [
+      "NAS = block, SAN = file",
+      "NAS = file, SAN = block",
+      "Both are block",
+      "Both are file"
+     ],
+     "answer": 1,
+     "why": "NAS is file-level, SAN is block-level."
+    },
+    {
+     "q": "Which protocol is typical for a SAN?",
+     "options": [
+      "SMB",
+      "Fibre Channel",
+      "SNMP",
+      "DHCP"
+     ],
+     "answer": 1,
+     "why": "Fibre Channel (or iSCSI) carries SAN traffic."
+    }
+   ]
+  },
+  {
+   "id": "qos",
+   "obj": "1.2",
+   "title": "Quality of service (QoS)",
+   "status": "pending",
+   "misses": [],
+   "key": "QoS classifies and prioritizes traffic so time-sensitive traffic like VoIP and video goes first and gets guaranteed bandwidth.",
+   "explain": "The reason to say: it prioritizes some traffic over others when the link is busy. It cuts jitter and latency for voice. Traffic is marked (for example DSCP) and queued by class.",
+   "questions": [
+    {
+     "q": "VoIP calls get choppy whenever someone runs a large backup. What should be configured?",
+     "options": [
+      "QoS",
+      "TTL",
+      "NAT",
+      "A SAN"
+     ],
+     "answer": 0,
+     "why": "QoS prioritizes voice over bulk traffic."
+    },
+    {
+     "q": "Which problem does QoS mainly reduce for voice?",
+     "options": [
+      "DNS failures",
+      "Jitter and latency",
+      "IP conflicts",
+      "Cable crosstalk"
+     ],
+     "answer": 1,
+     "why": "Prioritizing voice keeps delay and jitter low."
+    },
+    {
+     "q": "What does QoS do when a link is congested?",
+     "options": [
+      "Drops all traffic equally",
+      "Sends higher-priority traffic first",
+      "Encrypts traffic",
+      "Assigns new IPs"
+     ],
+     "answer": 1,
+     "why": "It queues by priority."
+    }
+   ]
+  },
+  {
+   "id": "ttl",
+   "obj": "1.2",
+   "title": "Time to live (TTL)",
+   "status": "pending",
+   "misses": [],
+   "key": "IP TTL = hop counter in the packet header; each router subtracts 1 and the packet is dropped at 0, stopping endless loops. tracert uses it to find each hop. DNS records also have a TTL (how long to cache).",
+   "explain": "tracert sends packets with TTL 1, 2, 3 and so on; each router that drops one sends back an ICMP time exceeded, which reveals the path. In DNS, TTL is how long a resolver may cache the answer.",
+   "questions": [
+    {
+     "q": "What stops a packet from looping between routers forever?",
+     "options": [
+      "QoS",
+      "TTL",
+      "MTU",
+      "ARP"
+     ],
+     "answer": 1,
+     "why": "TTL drops by one per hop and the packet dies at zero."
+    },
+    {
+     "q": "How does tracert discover each hop?",
+     "options": [
+      "By raising TTL one at a time and reading the time exceeded replies",
+      "By querying DNS",
+      "By reading the MAC table",
+      "By using SNMP"
+     ],
+     "answer": 0,
+     "why": "Each router that drops the packet at TTL 0 reports back."
+    },
+    {
+     "q": "In DNS, what does a record's TTL control?",
+     "options": [
+      "Hop count",
+      "How long the answer may be cached",
+      "Record priority",
+      "Port number"
+     ],
+     "answer": 1,
+     "why": "DNS TTL is cache lifetime."
+    }
+   ]
+  },
+  {
+   "id": "routing-protocols",
+   "obj": "2.1",
+   "title": "Dynamic routing protocols: OSPF vs EIGRP vs BGP",
+   "status": "pending",
+   "misses": [],
+   "key": "OSPF: open standard link-state protocol for routing inside one organization, works across vendors. EIGRP: Cisco-developed advanced distance-vector protocol for inside one organization. BGP: the exterior protocol that routes between separate networks (autonomous systems), such as ISPs.",
+   "explain": "Interior means inside your own network, border means between networks. An organization with mixed-vendor sites that needs dynamic routing inside it wants OSPF, because it is an open standard every vendor speaks. An all-Cisco shop could use EIGRP. BGP is for talking to ISPs or other organizations. Dynamic routing is the protocol; redundancy is having a second path for it to use.",
+   "questions": [
+    {
+     "q": "A company with Cisco and non-Cisco routers needs dynamic routing inside its own network. Which protocol fits best?",
+     "options": [
+      "BGP",
+      "OSPF",
+      "EIGRP",
+      "Static routing"
+     ],
+     "answer": 1,
+     "why": "OSPF is an open standard interior protocol that works across vendors."
+    },
+    {
+     "q": "Which protocol routes traffic between separate autonomous systems, such as two ISPs?",
+     "options": [
+      "OSPF",
+      "EIGRP",
+      "BGP",
+      "RIP"
+     ],
+     "answer": 2,
+     "why": "BGP is the exterior gateway protocol of the internet."
+    },
+    {
+     "q": "Which routing protocol was developed by Cisco?",
+     "options": [
+      "OSPF",
+      "BGP",
+      "EIGRP",
+      "IS-IS"
+     ],
+     "answer": 2,
+     "why": "EIGRP is Cisco-developed."
+    },
+    {
+     "q": "What does OSPF stand for?",
+     "options": [
+      "Open Shortest Path First",
+      "Optimal Static Path Forwarding",
+      "Open Switch Port Function",
+      "Outbound Shortest Path Filter"
+     ],
+     "answer": 0,
+     "why": "Open Shortest Path First, a link-state protocol."
+    }
+   ]
+  },
+  {
+   "id": "vlan-trunking",
+   "obj": "2.2",
+   "title": "VLAN trunking: 802.1Q, trunk vs access ports, native VLAN",
+   "status": "pending",
+   "misses": [],
+   "key": "An access port carries one VLAN to an end device. A trunk port carries many VLANs between switches, tagging each frame with 802.1Q. The native VLAN is the one untagged VLAN on a trunk, VLAN 1 by default; change it to block VLAN hopping.",
+   "explain": "Think of the uplink between two closet switches: it carries the data, voice and guest VLANs together, so each frame gets an 802.1Q tag saying which VLAN it belongs to. That uplink is a trunk. The port a desk PC plugs into is an access port on one VLAN. A trunk does not let VLANs talk to each other; that still takes a router or layer 3 switch.",
+   "questions": [
+    {
+     "q": "What standard tags frames with their VLAN on a trunk link?",
+     "options": [
+      "802.11",
+      "802.1Q",
+      "802.3af",
+      "802.1X"
+     ],
+     "answer": 1,
+     "why": "802.1Q is VLAN tagging."
+    },
+    {
+     "q": "A switch port connects to a single desktop PC on the data VLAN. What kind of port is it?",
+     "options": [
+      "Trunk port",
+      "Access port",
+      "Native port",
+      "Uplink tag"
+     ],
+     "answer": 1,
+     "why": "An access port carries one VLAN to one end device."
+    },
+    {
+     "q": "Which VLAN on a trunk carries untagged traffic?",
+     "options": [
+      "The voice VLAN",
+      "The native VLAN",
+      "The management VLAN",
+      "Every VLAN"
+     ],
+     "answer": 1,
+     "why": "Only the native VLAN is untagged, VLAN 1 by default."
+    },
+    {
+     "q": "Why change the native VLAN off VLAN 1?",
+     "options": [
+      "To speed up the trunk",
+      "To prevent VLAN hopping",
+      "To allow PoE",
+      "To enable DHCP"
+     ],
+     "answer": 1,
+     "why": "Attackers abuse the default untagged native VLAN to hop into other VLANs."
+    }
+   ]
+  },
+  {
+   "id": "route-selection",
+   "obj": "2.1",
+   "title": "Route selection: prefix length, then administrative distance, then metric",
+   "status": "pending",
+   "misses": [],
+   "key": "A router picks the longest prefix match first. Among routes with the same prefix from different sources, the lowest administrative distance wins (trust in the source: connected 0, static 1 by default (can be raised for a floating static), EIGRP 90, OSPF 110). Among routes from the same protocol, the lowest metric wins (the protocol's score for each path).",
+   "explain": "Think of it as three tie-breakers in order. Most specific route first, so a /24 beats a /16. Then which source do I trust more: a static route at AD 1 beats OSPF at 110 because lower AD is more trusted, not because a person typed it. Then, inside one protocol, the cheaper path by metric, like a GPS picking the shortest drive. Metrics from different protocols cannot be compared, which is why AD exists.",
+   "questions": [
+    {
+     "q": "A router has a /16 route and a /24 route that both match the destination. Which does it use?",
+     "options": [
+      "The /16, it covers more",
+      "The /24, the longest prefix",
+      "Whichever has lower AD",
+      "Whichever has lower metric"
+     ],
+     "answer": 1,
+     "why": "Longest prefix match is checked first."
+    },
+    {
+     "q": "The same /24 is learned from a static route (AD 1) and from OSPF (AD 110). Which is installed?",
+     "options": [
+      "OSPF, it is dynamic",
+      "The static route, lower AD",
+      "Both, load balanced",
+      "Whichever has the lower metric"
+     ],
+     "answer": 1,
+     "why": "Lower administrative distance means more trusted."
+    },
+    {
+     "q": "What does a routing metric measure?",
+     "options": [
+      "Trust in the route source",
+      "The cost of a path within one protocol",
+      "The prefix length",
+      "The number of VLANs"
+     ],
+     "answer": 1,
+     "why": "Metric scores paths inside one protocol; lowest wins."
+    },
+    {
+     "q": "What is the default administrative distance of OSPF?",
+     "options": [
+      "1",
+      "90",
+      "110",
+      "120"
+     ],
+     "answer": 2,
+     "why": "OSPF is 110; EIGRP internal is 90; static is 1."
+    }
+   ]
+  },
+  {
+   "id": "fhrp-vip",
+   "obj": "2.1",
+   "title": "FHRP and the virtual IP",
+   "status": "pending",
+   "misses": [],
+   "key": "First Hop Redundancy Protocol is the family (HSRP, VRRP, GLBP) that lets two or more routers share one virtual IP as the clients' default gateway, so the gateway survives a router failure. Each router keeps its own real IP too.",
+   "explain": "Clients point at one gateway address. With FHRP, that address is a virtual IP that belongs to whichever router is active. If it dies, the standby router takes over the same virtual IP and clients never notice. FHRP is the protocol; the virtual IP is the shared address it protects.",
+   "questions": [
+    {
+     "q": "Two routers share one default gateway address so users keep working if one fails. What protocol family does this?",
+     "options": [
+      "OSPF",
+      "FHRP",
+      "BGP",
+      "NAT"
+     ],
+     "answer": 1,
+     "why": "First hop redundancy protocols such as HSRP and VRRP share a gateway."
+    },
+    {
+     "q": "In an FHRP pair, what address do clients use as their default gateway?",
+     "options": [
+      "The active router's real IP",
+      "A virtual IP shared by the routers",
+      "The standby router's MAC",
+      "The ISP's address"
+     ],
+     "answer": 1,
+     "why": "The shared virtual IP moves to whichever router is active."
+    },
+    {
+     "q": "Which is an example of an FHRP?",
+     "options": [
+      "VRRP",
+      "EIGRP",
+      "SNMP",
+      "PAT"
+     ],
+     "answer": 0,
+     "why": "VRRP and HSRP are first hop redundancy protocols."
+    }
+   ]
+  },
+  {
+   "id": "subinterfaces",
+   "obj": "2.1",
+   "title": "Subinterfaces and router on a stick",
+   "status": "pending",
+   "misses": [],
+   "key": "Subinterfaces split one physical router interface into several logical interfaces, one per VLAN, each with its own IP and 802.1Q tag. This is router on a stick, used for inter-VLAN routing over one trunk link.",
+   "explain": "Picture one cable from the switch trunk to the router. On the router, that port gets subinterfaces like g0/0.10 and g0/0.20, one per VLAN, each acting as that VLAN's gateway. The router routes between them, so VLANs can talk without a separate cable for each.",
+   "questions": [
+    {
+     "q": "A router uses one physical port to route between three VLANs on a trunk. What makes this possible?",
+     "options": [
+      "Subinterfaces",
+      "FHRP",
+      "PAT",
+      "Port mirroring"
+     ],
+     "answer": 0,
+     "why": "Each VLAN gets its own logical subinterface on the one port."
+    },
+    {
+     "q": "What is the setup of one router trunk link with a subinterface per VLAN commonly called?",
+     "options": [
+      "Hub and spoke",
+      "Router on a stick",
+      "Spine and leaf",
+      "Daisy chain"
+     ],
+     "answer": 1,
+     "why": "Router on a stick is inter-VLAN routing over one link."
+    },
+    {
+     "q": "Each subinterface for a VLAN needs which tag on the trunk?",
+     "options": [
+      "802.11",
+      "802.1Q",
+      "802.3af",
+      "802.1X"
+     ],
+     "answer": 1,
+     "why": "802.1Q tags frames with their VLAN."
+    }
+   ]
+  },
+  {
+   "id": "nat-pat",
+   "obj": "2.1",
+   "title": "Address translation: NAT vs PAT",
+   "status": "pending",
+   "misses": [],
+   "key": "NAT translates one IP address to another. Static NAT maps one public IP to one private IP, one to one, so a server can be reached from the internet. PAT (NAT overload) lets many private hosts share one public IP by tracking each connection with a unique source port.",
+   "explain": "A DHCP reservation only keeps a host's private address fixed inside the LAN; it does not make the host reachable from the internet. To publish a server, the firewall needs static NAT (one public IP mapped to that one private IP), usually plus a rule allowing the traffic in. For a whole office browsing out through the firewall's single public address, the firewall uses PAT: it rewrites each outgoing source address and port, keeps a table of those ports, and uses the port on each reply to send it back to the right PC. Routing picks a path; NAT and PAT change addresses.",
+   "questions": [
+    {
+     "q": "Fifty PCs browse the internet through one public IP on the firewall, and each reply reaches the PC that asked. What is the firewall doing?",
+     "options": [
+      "Static NAT",
+      "PAT",
+      "DHCP reservation",
+      "Static routing"
+     ],
+     "answer": 1,
+     "why": "PAT shares one public IP among many hosts by tracking source ports."
+    },
+    {
+     "q": "A web server at 192.168.10.20 must be reachable from the internet at its own dedicated public IP. What should be configured on the firewall?",
+     "options": [
+      "A DHCP reservation for the server",
+      "PAT for the LAN",
+      "Static NAT mapping the public IP to 192.168.10.20",
+      "A default route to the ISP"
+     ],
+     "answer": 2,
+     "why": "Static NAT is a one to one mapping of a public address to a private one."
+    },
+    {
+     "q": "How does PAT tell apart replies headed to different inside hosts that share one public IP?",
+     "options": [
+      "By MAC address",
+      "By unique source port numbers in its translation table",
+      "By VLAN tag",
+      "By TTL value"
+     ],
+     "answer": 1,
+     "why": "Each translated connection gets its own port, and the port identifies the inside host."
+    },
+    {
+     "q": "What does a DHCP reservation do?",
+     "options": [
+      "Maps a public IP to a private IP",
+      "Always hands the same IP to a device's MAC address inside the LAN",
+      "Shares one public IP among many hosts",
+      "Picks the best route"
+     ],
+     "answer": 1,
+     "why": "A reservation fixes the lease for a MAC address; it does no address translation."
+    }
+   ]
+  },
+  {
+   "id": "static-routing",
+   "obj": "2.1",
+   "title": "Static routing",
+   "status": "pending",
+   "misses": [],
+   "key": "A static route is entered by hand by an admin. No routing protocol learns or updates it, so it never changes unless someone edits the config. Its default administrative distance is 1, and it can be raised to make a floating static backup route.",
+   "explain": "Static routes fit small, simple networks, like a branch with one internet link that only needs a default route (0.0.0.0/0) to the ISP. They use no bandwidth or CPU for routing updates, but they do not adapt: if the path fails, the route stays until someone fixes it. Dynamic routing (OSPF, EIGRP, BGP) learns routes and reacts to changes on its own. Because static has AD 1, it beats OSPF (110) or EIGRP (90) for the same prefix.",
+   "questions": [
+    {
+     "q": "A branch router has one route toward its ISP that an admin typed in, and it never changes on its own. What is this?",
+     "options": [
+      "A static route",
+      "An OSPF route",
+      "A BGP route",
+      "A connected route"
+     ],
+     "answer": 0,
+     "why": "A static route is configured by hand with no routing protocol."
+    },
+    {
+     "q": "What is a main drawback of static routes in a large network?",
+     "options": [
+      "They use a lot of bandwidth for updates",
+      "They do not adapt when a link fails",
+      "They cannot be used for a default route",
+      "They only work with IPv6"
+     ],
+     "answer": 1,
+     "why": "Nothing updates a static route; an admin must change it."
+    },
+    {
+     "q": "What is the default administrative distance of a static route?",
+     "options": [
+      "0",
+      "1",
+      "90",
+      "110"
+     ],
+     "answer": 1,
+     "why": "Connected is 0 and static is 1, so static beats any dynamic protocol for the same prefix."
+    },
+    {
+     "q": "Which route would a small office most likely configure statically?",
+     "options": [
+      "Routes exchanged with two ISPs",
+      "A default route 0.0.0.0/0 to its single ISP",
+      "Every route in a large enterprise core",
+      "Routes between autonomous systems"
+     ],
+     "answer": 1,
+     "why": "One exit path with no alternative is the classic static default route."
+    }
+   ]
+  },
+  {
+   "id": "interface-counters",
+   "obj": "5.2",
+   "title": "Interface counters: giants, runts, CRC errors, drops",
+   "status": "pending",
+   "misses": [],
+   "key": "Giants: frames bigger than the allowed size (1518 bytes, which is 1500 bytes of data plus header and checksum), often an MTU or jumbo frame mismatch. Runts: frames smaller than 64 bytes, often collisions from a duplex mismatch. CRC errors: frames that fail the checksum, usually a physical layer problem such as a bad cable or interference. Drops: frames the port discards because its buffer is full.",
+   "explain": "Every switch port keeps a running tally of what it saw. Giant is too big, runt is too small. Runts climbing together with CRC errors points to a duplex mismatch, one side talking walkie-talkie style while the other talks phone-call style. CRC errors alone send you to the cable first. Drops mean the port was too busy to keep up.",
+   "questions": [
+    {
+     "q": "A switch port shows frames larger than 1518 bytes arriving. What counter is rising?",
+     "options": [
+      "Runts",
+      "Giants",
+      "Drops",
+      "CRC errors"
+     ],
+     "answer": 1,
+     "why": "Giants are oversized frames, often an MTU mismatch."
+    },
+    {
+     "q": "Runts and CRC errors are both climbing on one port. What is the most likely cause?",
+     "options": [
+      "PoE budget exceeded",
+      "Duplex mismatch",
+      "Wrong VLAN",
+      "DNS failure"
+     ],
+     "answer": 1,
+     "why": "A duplex mismatch causes collisions that leave runts and bad checksums."
+    },
+    {
+     "q": "CRC errors are rising on a port. What should you check first?",
+     "options": [
+      "The DHCP scope",
+      "The physical layer, cable and connectors",
+      "The routing table",
+      "The firewall rules"
+     ],
+     "answer": 1,
+     "why": "Failed checksums usually come from damaged frames on the wire."
+    },
+    {
+     "q": "Which counter shows frames discarded because the port's buffer was full?",
+     "options": [
+      "Giants",
+      "Runts",
+      "Drops",
+      "Collisions"
+     ],
+     "answer": 2,
+     "why": "Drops are frames thrown away when the port cannot keep up."
+    }
+   ]
+  },
+  {
+   "id": "port-status",
+   "obj": "5.2",
+   "title": "Port status: error disabled, administratively down, suspended",
+   "status": "pending",
+   "misses": [],
+   "key": "Error disabled: the switch shut the port itself because a protection tripped, such as port security or BPDU guard. Administratively down: a person shut the port in the config. Suspended: a port in a link aggregation bundle that the switch pulled out because its settings do not match the others.",
+   "explain": "Ask who turned it off. The switch did it to protect itself: error disabled. An admin did it on purpose: administratively down. It is one cable in a bundle of cables between switches and it does not match its partners: suspended. Use the full names, not just disabled or off.",
+   "questions": [
+    {
+     "q": "Port security tripped and the switch shut the port on its own. What status shows?",
+     "options": [
+      "Administratively down",
+      "Error disabled",
+      "Suspended",
+      "Up/up"
+     ],
+     "answer": 1,
+     "why": "The switch disabled it because of an error condition."
+    },
+    {
+     "q": "An engineer typed shutdown on a port. What status shows?",
+     "options": [
+      "Error disabled",
+      "Suspended",
+      "Administratively down",
+      "Blocking"
+     ],
+     "answer": 2,
+     "why": "A manual shutdown is administratively down."
+    },
+    {
+     "q": "One member of a link aggregation bundle has a different speed from the rest and is pulled out. What status shows?",
+     "options": [
+      "Suspended",
+      "Error disabled",
+      "Administratively down",
+      "Runts"
+     ],
+     "answer": 0,
+     "why": "Mismatched bundle members are suspended."
+    }
+   ]
+  },
+  {
+   "id": "poe-issues",
+   "obj": "5.2",
+   "title": "PoE: power budget exceeded and incorrect standard",
+   "status": "pending",
+   "misses": [],
+   "key": "Power budget exceeded: the switch's total PoE watts are used up, so new devices do not get power even though ports are free. Incorrect standard: the device needs more power than the port's PoE standard gives, such as a PoE+ camera on a plain PoE port.",
+   "explain": "Think in total watts, not number of devices. A switch with a 370 watt budget can run out with ports still empty if the devices draw a lot. If one device never powers up fully on a port that works for phones, check whether it needs PoE+ or PoE++. Rough per port power: 802.3af PoE about 15 watts, 802.3at PoE+ about 30 watts, 802.3bt PoE++ about 60 to 90 watts.",
+   "questions": [
+    {
+     "q": "A new access point gets no power, though the switch has free PoE ports and other devices work. What is likely?",
+     "options": [
+      "Power budget exceeded",
+      "Duplex mismatch",
+      "Crosstalk",
+      "Wrong VLAN"
+     ],
+     "answer": 0,
+     "why": "The switch's total PoE wattage is used up."
+    },
+    {
+     "q": "A camera that needs PoE+ is plugged into an 802.3af port and keeps rebooting. What is the issue?",
+     "options": [
+      "Attenuation",
+      "Incorrect standard",
+      "Giants",
+      "Suspended port"
+     ],
+     "answer": 1,
+     "why": "The port's PoE standard cannot supply enough power."
+    },
+    {
+     "q": "An access point needs about 40 watts. Which is the lowest PoE standard that can power it fully?",
+     "options": [
+      "802.3af (PoE)",
+      "802.3at (PoE+)",
+      "802.3bt (PoE++)",
+      "802.1Q"
+     ],
+     "answer": 2,
+     "why": "PoE gives about 15 watts and PoE+ about 30 watts per port; 802.3bt gives about 60 to 90 watts."
+    }
+   ]
+  },
+  {
+   "id": "cable-categories",
+   "obj": "5.2",
+   "title": "Copper cable categories: Cat 5e, 6, 6a, 7, 8",
+   "status": "pending",
+   "misses": [],
+   "key": "Cat 5e: 1 Gbps to about 328 feet. Cat 6: 10 Gbps only to about 180 feet. Cat 6a and Cat 7: 10 Gbps to the full 328 feet. Cat 8: 25 to 40 Gbps but only about 100 feet, for data centers.",
+   "explain": "Category sets how fast and how far a copper run can go. The trap is Cat 6: it can carry 10 Gbps, but only for about 180 feet. For 10 Gbps across a normal 300 foot office run you need Cat 6a. Cat 8 is fast but short, so it lives between racks in a data center, not out to desks.",
+   "questions": [
+    {
+     "q": "You need 10 Gbps over a 300 foot copper run to a desk. Which is the lowest category that works?",
+     "options": [
+      "Cat 5e",
+      "Cat 6",
+      "Cat 6a",
+      "Cat 3"
+     ],
+     "answer": 2,
+     "why": "Cat 6 only holds 10 Gbps to about 180 feet; Cat 6a holds it to the full 328 feet."
+    },
+    {
+     "q": "Which category supports 25 or 40 Gbps but only to about 100 feet?",
+     "options": [
+      "Cat 5e",
+      "Cat 6",
+      "Cat 6a",
+      "Cat 8"
+     ],
+     "answer": 3,
+     "why": "Cat 8 is built for short, very fast data center links."
+    },
+    {
+     "q": "A 10 Gbps link on a 250 foot Cat 6 run keeps dropping errors and falls back to a lower speed. Why?",
+     "options": [
+      "Cat 6 only carries 10 Gbps to about 180 feet",
+      "Cat 6 cannot carry 10 Gbps at all",
+      "The run needs a crossover cable",
+      "Cat 6 is fiber, not copper"
+     ],
+     "answer": 0,
+     "why": "Past about 180 feet, Cat 6 cannot hold 10 Gbps reliably."
+    },
+    {
+     "q": "What is the standard maximum length for a copper Ethernet run on Cat 5e, 6a or 7?",
+     "options": [
+      "About 100 feet",
+      "About 180 feet",
+      "About 328 feet",
+      "About 1 mile"
+     ],
+     "answer": 2,
+     "why": "Twisted pair Ethernet is rated to about 328 feet per run."
+    }
+   ]
+  },
+  {
+   "id": "crosstalk-attenuation",
+   "obj": "5.2",
+   "title": "Signal degradation: crosstalk and attenuation",
+   "status": "pending",
+   "misses": [],
+   "key": "Crosstalk: signal from one wire pair bleeds into a neighboring pair, usually because the pairs were untwisted too far at a jack or the cable is damaged. Attenuation: the signal gets weaker over distance; copper Ethernet is rated to about 328 feet.",
+   "explain": "The twists in each pair cancel noise from the pair next to it. Untwist too much at the punch down and the pairs start talking over each other: crosstalk (testers call it NEXT or FEXT). Attenuation is just fade over distance. A copper run past about 328 feet flaps or fails; shorten it, add a switch in the middle, or use fiber. Interference (EMI) is the third kind: noise from outside sources like motors.",
+   "questions": [
+    {
+     "q": "Pairs were untwisted several inches at the jack. The tester flags NEXT. What is the problem?",
+     "options": [
+      "Attenuation",
+      "Crosstalk",
+      "TX/RX transposed",
+      "Giants"
+     ],
+     "answer": 1,
+     "why": "Untwisted pairs bleed signal into each other, which is crosstalk."
+    },
+    {
+     "q": "A copper run is about 450 feet long and the link keeps flapping. What is the problem?",
+     "options": [
+      "Crosstalk",
+      "Attenuation",
+      "Incorrect PoE standard",
+      "Administratively down"
+     ],
+     "answer": 1,
+     "why": "The signal fades past the roughly 328 foot limit."
+    },
+    {
+     "q": "What keeps crosstalk low in a twisted pair cable?",
+     "options": [
+      "The jacket color",
+      "The twists in each pair",
+      "The PoE standard",
+      "The VLAN tag"
+     ],
+     "answer": 1,
+     "why": "The twists cancel the signal leaking from neighboring pairs."
+    },
+    {
+     "q": "A 500 foot copper run to an outbuilding fails. Which fix addresses attenuation?",
+     "options": [
+      "Re-crimp with T568A",
+      "Use fiber or put a switch midway",
+      "Turn on jumbo frames",
+      "Change the native VLAN"
+     ],
+     "answer": 1,
+     "why": "Fiber goes much farther, and a switch midway splits the run into two legal lengths."
+    }
+   ]
+  },
+  {
+   "id": "termination-txrx",
+   "obj": "5.2",
+   "title": "Improper termination and TX/RX transposed",
+   "status": "pending",
+   "misses": [],
+   "key": "TX/RX transposed: one side's transmit must land on the other side's receive. If the fiber strands are crossed wrong, transmit hits transmit and neither end gets link; swap the two connectors at one end. Improper termination: the connector was put on wrong (wires out of T568A/B order, pairs untwisted too far, jacket not inside the plug); the wiremap fails; cut it off and re-terminate.",
+   "explain": "A duplex fiber patch with good glass and good optics but no light on either side is almost always flipped strands, the classic fix being to swap the pair at one end. On copper, auto-MDIX on modern ports usually handles crossed pairs for you. A bad crimp is a physical connector problem: the tester's wiremap shows opens, shorts, or swapped pins, and the only fix is to re-terminate.",
+   "questions": [
+    {
+     "q": "A new fiber patch between two switches shows no link on either end. The optics match and both strands test clean. What is the most likely fix?",
+     "options": [
+      "Replace both optics with long range ones",
+      "Swap the TX and RX connectors at one end",
+      "Change the cable to Cat 6a",
+      "Re-enable the port with no shutdown"
+     ],
+     "answer": 1,
+     "why": "Transmit has to reach receive; crossed strands give no link on either side."
+    },
+    {
+     "q": "A cable tester's wiremap shows pins 3 and 6 swapped on a freshly crimped patch cable. What is the problem?",
+     "options": [
+      "Attenuation",
+      "Improper termination",
+      "Power budget exceeded",
+      "Suspended port"
+     ],
+     "answer": 1,
+     "why": "The wires were put in the plug in the wrong order."
+    },
+    {
+     "q": "Which detail points to improper termination on a copper patch cable?",
+     "options": [
+      "The outer jacket stops short of the plug",
+      "The link shows suspended",
+      "The switch logs giants",
+      "The run is 400 feet long"
+     ],
+     "answer": 0,
+     "why": "The jacket should be clamped inside the plug; this is a bad crimp."
+    }
+   ]
+  },
+  {
+   "id": "optic-signal-strength",
+   "obj": "5.2",
+   "title": "Transceiver mismatch: signal strength",
+   "status": "pending",
+   "misses": [],
+   "key": "Optics must match each other and the length of the run. A long range optic on a short patch blasts too much light and overloads the receiver. A short range optic on a long run arrives too weak. The optic's readings show receive power out of range. Fix: the right optics, or an attenuator on the short run.",
+   "explain": "What matters is receive signal strength. Long range lasers are made to survive miles of fiber, so over a few feet they hit the far receiver far too hard and it saturates. The opposite mismatch, short range optics on a long run, gives too little light. Check the transceiver's receive power readings (DOM) and compare to its rated range.",
+   "questions": [
+    {
+     "q": "Two switches 10 feet apart use long range optics rated for many miles. The link flaps. Why?",
+     "options": [
+      "Too much light overloads the receiver",
+      "The fiber is too short to carry light",
+      "Crosstalk between strands",
+      "The port is administratively down"
+     ],
+     "answer": 0,
+     "why": "A long range laser saturates the receiver on a very short run."
+    },
+    {
+     "q": "Short range multimode optics are used on a run of several miles. What happens?",
+     "options": [
+      "The signal arrives too weak",
+      "The receiver is overloaded",
+      "Giants climb",
+      "Nothing, optics work at any distance"
+     ],
+     "answer": 0,
+     "why": "Short range optics cannot push enough usable light over that distance."
+    },
+    {
+     "q": "Besides swapping optics, what can fix a long range optic overloading the receiver on a short run?",
+     "options": [
+      "An inline attenuator",
+      "A crossover cable",
+      "A PoE injector",
+      "Turning on jumbo frames"
+     ],
+     "answer": 0,
+     "why": "An attenuator cuts the light down to the receiver's range."
+    }
+   ]
+  },
+  {
+   "id": "stp-utp",
+   "obj": "5.2",
+   "title": "Shielded vs unshielded twisted pair",
+   "status": "pending",
+   "misses": [],
+   "key": "Shielded twisted pair (STP) has a foil or braided shield around the pairs that blocks electrical noise; it is used near motors, welders and heavy electrical gear, and the shield must be grounded at the end. Unshielded twisted pair (UTP) is the cheaper everyday office cable.",
+   "explain": "The shield catches electrical noise and drains it to ground. If the shield is not grounded it can act like an antenna and make the noise worse. Use STP on a shop floor or next to big motors; UTP everywhere else.",
+   "questions": [
+    {
+     "q": "A run passes next to large motors on a factory floor and keeps logging CRC errors. Which cable fits?",
+     "options": [
+      "UTP Cat 5e",
+      "Shielded twisted pair",
+      "Coax",
+      "Multimode fiber patch"
+     ],
+     "answer": 1,
+     "why": "The shield blocks the motors' electrical noise."
+    },
+    {
+     "q": "What must be done with the shield on a shielded twisted pair run?",
+     "options": [
+      "Cut it at both ends",
+      "Ground it",
+      "Leave it floating",
+      "Tie it to the PoE pair"
+     ],
+     "answer": 1,
+     "why": "An ungrounded shield can pick up noise instead of draining it."
+    },
+    {
+     "q": "Which cable is the cheap everyday choice for office desks?",
+     "options": [
+      "STP",
+      "UTP",
+      "Single mode fiber",
+      "Twinax"
+     ],
+     "answer": 1,
+     "why": "Unshielded twisted pair is standard where there is little electrical noise."
+    }
+   ]
+  },
+  {
+   "id": "apipa",
+   "obj": "1.7",
+   "title": "APIPA: the 169.254 self-assigned address",
+   "status": "pending",
+   "misses": [],
+   "key": "Automatic Private IP Addressing (APIPA): when no DHCP server answers, a host gives itself an address in 169.254.0.0/16. It can only talk to other APIPA hosts on the same link, never past a router.",
+   "explain": "A 169.254 address tells you DHCP failed. Two machines cabled straight together, like a printer plugged into a desktop with no network, will both land on 169.254 and talk only to each other.",
+   "questions": [
+    {
+     "q": "A laptop shows 169.254.12.40. What does that tell you?",
+     "options": [
+      "It got a DHCP lease",
+      "No DHCP server answered",
+      "It has a static public IP",
+      "DNS failed"
+     ],
+     "answer": 1,
+     "why": "APIPA kicks in when DHCP gets no answer."
+    },
+    {
+     "q": "What does APIPA stand for?",
+     "options": [
+      "Automatic Private IP Addressing",
+      "Assigned Public IP Allocation",
+      "Automatic Protocol for IP Access",
+      "Advanced Private IP Assignment"
+     ],
+     "answer": 0,
+     "why": "It is the self-assigned address range."
+    },
+    {
+     "q": "Which range does APIPA use?",
+     "options": [
+      "10.0.0.0/8",
+      "172.16.0.0/12",
+      "169.254.0.0/16",
+      "192.168.0.0/16"
+     ],
+     "answer": 2,
+     "why": "APIPA is always 169.254.x.x."
+    }
+   ]
+  },
+  {
+   "id": "arp-poisoning",
+   "obj": "4.2",
+   "title": "ARP poisoning vs rogue DHCP",
+   "status": "pending",
+   "misses": [],
+   "key": "ARP poisoning: the attacker sends fake ARP replies claiming the gateway's IP belongs to his MAC, so traffic flows through him, an on-path attack. Rogue DHCP is different: a fake DHCP server hands out bad settings. DHCP snooping stops rogue DHCP; dynamic ARP inspection stops ARP poisoning.",
+   "explain": "ARP maps an IP to a MAC. Poison that map and every machine sends its gateway traffic to the attacker. Rogue DHCP hands out a bad gateway in the first place. Both end on-path, but the trick is different: ARP lies about a MAC, rogue DHCP lies in the lease.",
+   "questions": [
+    {
+     "q": "An attacker sends replies saying the gateway's IP belongs to his MAC address. What attack is this?",
+     "options": [
+      "Rogue DHCP",
+      "ARP poisoning",
+      "VLAN hopping",
+      "DNS poisoning"
+     ],
+     "answer": 1,
+     "why": "Fake ARP replies redirect traffic through the attacker."
+    },
+    {
+     "q": "Which switch feature lets only trusted ports answer DHCP?",
+     "options": [
+      "Port mirroring",
+      "DHCP snooping",
+      "Spanning tree",
+      "LACP"
+     ],
+     "answer": 1,
+     "why": "DHCP snooping blocks rogue DHCP servers."
+    },
+    {
+     "q": "ARP poisoning usually leads to which kind of attack?",
+     "options": [
+      "On-path",
+      "DDoS",
+      "Evil twin",
+      "Tailgating"
+     ],
+     "answer": 0,
+     "why": "Traffic flows through the attacker, who sits on the path."
+    }
+   ]
+  },
+  {
+   "id": "vlan-hopping",
+   "obj": "4.2",
+   "title": "VLAN hopping and how to stop it",
+   "status": "pending",
+   "misses": [],
+   "key": "VLAN hopping lets an attacker reach a VLAN he is not on, by double tagging frames or by spoofing a switch to form a trunk. Prevent it by setting user ports to access mode with trunk negotiation off, and by using an unused VLAN as the native VLAN.",
+   "explain": "Double tagging hides a second VLAN tag behind the native VLAN tag. Switch spoofing tricks the port into becoming a trunk. Hard-set user ports to access and move the native VLAN off VLAN 1 and both tricks fail.",
+   "questions": [
+    {
+     "q": "An attacker sends frames with two VLAN tags to reach another VLAN. What is this?",
+     "options": [
+      "MAC flooding",
+      "VLAN hopping by double tagging",
+      "ARP spoofing",
+      "Evil twin"
+     ],
+     "answer": 1,
+     "why": "The outer tag is stripped and the inner tag lands him in another VLAN."
+    },
+    {
+     "q": "Which setting best prevents switch spoofing on user ports?",
+     "options": [
+      "Enable trunk negotiation",
+      "Set ports to access mode with negotiation off",
+      "Enable PoE",
+      "Raise the port speed"
+     ],
+     "answer": 1,
+     "why": "A hard access port cannot be talked into a trunk."
+    },
+    {
+     "q": "Which native VLAN choice helps stop double tagging?",
+     "options": [
+      "VLAN 1",
+      "An unused VLAN",
+      "The voice VLAN",
+      "The user VLAN"
+     ],
+     "answer": 1,
+     "why": "An unused native VLAN gives double tagged frames nowhere to go."
+    }
+   ]
+  },
+  {
+   "id": "port-auth",
+   "obj": "4.3",
+   "title": "802.1X vs MAC filtering",
+   "status": "pending",
+   "misses": [],
+   "key": "802.1X is port based authentication: a device must log in with a certificate or credentials, checked against a RADIUS server, before the port lets traffic through. MAC filtering only allows listed MAC addresses and is weak, because a MAC is easy to change in software.",
+   "explain": "MAC filtering trusts a label that anyone can rewrite. 802.1X makes the device prove who it is before the switch or access point opens the port. The switch is the authenticator, the RADIUS server decides.",
+   "questions": [
+    {
+     "q": "Which control makes a device authenticate against RADIUS before its switch port passes traffic?",
+     "options": [
+      "MAC filtering",
+      "802.1X",
+      "Port mirroring",
+      "VLAN trunking"
+     ],
+     "answer": 1,
+     "why": "802.1X is port based network access control."
+    },
+    {
+     "q": "Why is MAC filtering weak?",
+     "options": [
+      "It needs a RADIUS server",
+      "A MAC address is easy to spoof",
+      "It only works on fiber",
+      "It blocks DHCP"
+     ],
+     "answer": 1,
+     "why": "The MAC can be changed in software."
+    },
+    {
+     "q": "In 802.1X, which server usually checks the credentials?",
+     "options": [
+      "DHCP",
+      "RADIUS",
+      "DNS",
+      "NTP"
+     ],
+     "answer": 1,
+     "why": "The switch passes the login to RADIUS."
+    }
+   ]
+  },
+  {
+   "id": "dns-poisoning",
+   "obj": "4.2",
+   "title": "DNS poisoning vs DNSSEC and DoH/DoT",
+   "status": "pending",
+   "misses": [],
+   "key": "DNS poisoning puts a fake record into a DNS server's cache so users are sent to the attacker's address. DNSSEC signs DNS answers so fakes can be caught. DoH and DoT encrypt lookups so others cannot see them, but do not sign the answers.",
+   "explain": "Poisoning is a lie stored in the cache. DNSSEC is the signature that proves an answer is real. DoH and DoT are the envelope that hides the lookup. Privacy and authenticity are different jobs.",
+   "questions": [
+    {
+     "q": "Users typing the bank's name land on a fake site, and the DNS server's cache holds a bad record. What attack is this?",
+     "options": [
+      "ARP poisoning",
+      "DNS poisoning",
+      "VLAN hopping",
+      "Evil twin"
+     ],
+     "answer": 1,
+     "why": "A fake record was inserted into the cache."
+    },
+    {
+     "q": "Which protects DNS answers with digital signatures?",
+     "options": [
+      "DoH",
+      "DoT",
+      "DNSSEC",
+      "DHCP snooping"
+     ],
+     "answer": 2,
+     "why": "DNSSEC signs records so forged answers fail validation."
+    },
+    {
+     "q": "What do DoH and DoT mainly add?",
+     "options": [
+      "Signed records",
+      "Encrypted, private lookups",
+      "Faster caching",
+      "Zone transfers"
+     ],
+     "answer": 1,
+     "why": "They hide lookups in an encrypted channel."
+    }
+   ]
+  },
+  {
+   "id": "wifi-interference",
+   "obj": "5.4",
+   "title": "Wi-Fi interference: non-Wi-Fi sources vs co-channel",
+   "status": "pending",
+   "misses": [],
+   "key": "Non-Wi-Fi interference comes from devices that are not access points, such as microwave ovens, cordless phones and Bluetooth, which mostly hit the 2.4 GHz band. Co-channel interference comes from other access points on the same channel.",
+   "explain": "If it starts and stops with an appliance and only 2.4 GHz suffers, blame the appliance. If it tracks neighboring APs on your channel all day, it is co-channel.",
+   "questions": [
+    {
+     "q": "Wi-Fi on 2.4 GHz fails only while the break room microwave runs. 5 GHz is fine. What is the cause?",
+     "options": [
+      "Co-channel interference",
+      "Non-Wi-Fi interference",
+      "Roaming misconfiguration",
+      "Insufficient coverage"
+     ],
+     "answer": 1,
+     "why": "A microwave works near 2.4 GHz and is not an AP."
+    },
+    {
+     "q": "A Wi-Fi analyzer shows four nearby APs all on channel 6, and throughput is low all day. What is this?",
+     "options": [
+      "Non-Wi-Fi interference",
+      "Attenuation",
+      "Co-channel interference",
+      "Jitter"
+     ],
+     "answer": 2,
+     "why": "Other APs sharing your channel cause co-channel interference."
+    },
+    {
+     "q": "Which band is most affected by microwave ovens and many cordless devices?",
+     "options": [
+      "2.4 GHz",
+      "5 GHz",
+      "6 GHz",
+      "All bands equally"
+     ],
+     "answer": 0,
+     "why": "Those devices share the 2.4 GHz range."
+    },
+    {
+     "q": "Best fix for clients hit by microwave interference?",
+     "options": [
+      "Raise AP power on 2.4 GHz",
+      "Move clients to 5 GHz",
+      "Add more APs on channel 1",
+      "Lower the DHCP lease time"
+     ],
+     "answer": 1,
+     "why": "5 GHz avoids the microwave's band."
+    }
+   ]
+  },
+  {
+   "id": "golden-config",
+   "obj": "3.1",
+   "title": "Golden (baseline) configuration vs default, backup, production",
+   "status": "pending",
+   "misses": [],
+   "key": "A golden or baseline configuration is the approved standard every device of that role is built from. Default is the factory setting. A backup is a saved copy of one device. Production is what is running now.",
+   "explain": "Golden is the company template. Default is out of the box with none of your standards.",
+   "questions": [
+    {
+     "q": "Every new access switch must be built from the approved standard config. What is that config called?",
+     "options": [
+      "Default configuration",
+      "Golden configuration",
+      "Running configuration",
+      "Backup configuration"
+     ],
+     "answer": 1,
+     "why": "The approved standard template is the golden (baseline) config."
+    },
+    {
+     "q": "What is a device's default configuration?",
+     "options": [
+      "The company's approved template",
+      "The factory settings",
+      "A saved copy from last night",
+      "The config being tested in a lab"
+     ],
+     "answer": 1,
+     "why": "Default means factory, none of your standards applied."
+    },
+    {
+     "q": "A router failed and its replacement must match the old router exactly, including its unique addresses. What do you restore?",
+     "options": [
+      "Golden configuration",
+      "Default configuration",
+      "That router's backup configuration",
+      "A baseline performance report"
+     ],
+     "answer": 2,
+     "why": "A backup holds that one device's own settings."
+    },
+    {
+     "q": "An audit compares each switch to the approved standard to find drift. What is it compared to?",
+     "options": [
+      "The baseline configuration",
+      "The factory default",
+      "The syslog server",
+      "The SNMP MIB"
+     ],
+     "answer": 0,
+     "why": "Baseline (golden) is the standard to compare against."
+    }
+   ]
+  },
+  {
+   "id": "ntp-ptp",
+   "obj": "3.4",
+   "title": "Time sync: NTP vs PTP vs NTS",
+   "status": "pending",
+   "misses": [],
+   "key": "NTP (UDP 123) keeps clocks in sync to about milliseconds and is the normal office and server choice. PTP (IEEE 1588) uses hardware timestamping on network interfaces to reach microsecond accuracy or better. NTS adds security to NTP; it does not make it more precise.",
+   "explain": "Microseconds or hardware timestamps means PTP. Everyday time sync is NTP. Secured NTP is NTS.",
+   "questions": [
+    {
+     "q": "A trading floor needs clocks within microseconds using hardware timestamps on the NICs. Which protocol?",
+     "options": [
+      "NTP",
+      "SNTP",
+      "PTP",
+      "NTS"
+     ],
+     "answer": 2,
+     "why": "PTP is built for microsecond accuracy with hardware timestamps."
+    },
+    {
+     "q": "Which protocol is the normal choice to keep office PCs and servers on the right time?",
+     "options": [
+      "PTP",
+      "NTP",
+      "SNMP",
+      "LLDP"
+     ],
+     "answer": 1,
+     "why": "NTP gives millisecond accuracy, plenty for normal use."
+    },
+    {
+     "q": "What does NTS add to NTP?",
+     "options": [
+      "Microsecond accuracy",
+      "Authentication and protection of time packets",
+      "Hardware timestamping",
+      "Multicast discovery"
+     ],
+     "answer": 1,
+     "why": "NTS secures NTP; it does not add precision."
+    },
+    {
+     "q": "Which port does NTP use?",
+     "options": [
+      "TCP 123",
+      "UDP 123",
+      "UDP 161",
+      "UDP 514"
+     ],
+     "answer": 1,
+     "why": "NTP runs on UDP 123."
+    }
+   ]
+  },
+  {
+   "id": "wrong-vlan",
+   "obj": "5.3",
+   "title": "Incorrect VLAN assignment",
+   "status": "pending",
+   "misses": [],
+   "key": "When one device gets an address from another department's subnet, its switch port is in the wrong VLAN. DHCP hands out addresses for the VLAN the port is actually in.",
+   "explain": "Wrong subnet on one machine after a port or switch change: check the port's access VLAN first.",
+   "questions": [
+    {
+     "q": "After a switch replacement, one finance PC gets a 10.30.0.x marketing address. Other finance PCs are fine. Likely cause?",
+     "options": [
+      "Rogue DHCP server",
+      "Incorrect VLAN on the access port",
+      "ACL blocking finance",
+      "Wrong subnet mask on the PC"
+     ],
+     "answer": 1,
+     "why": "DHCP gave it an address from the VLAN its port is really in."
+    },
+    {
+     "q": "Which command quickly shows which VLAN a switch port is assigned to?",
+     "options": [
+      "show vlan",
+      "show arp",
+      "show route",
+      "show power"
+     ],
+     "answer": 0,
+     "why": "show vlan lists ports per VLAN."
+    },
+    {
+     "q": "Why does a wrong-VLAN PC get an address from the other subnet?",
+     "options": [
+      "Its mask is wrong",
+      "DHCP answers for the VLAN the port is in",
+      "DNS points it there",
+      "Spanning tree moved it"
+     ],
+     "answer": 1,
+     "why": "The port's VLAN decides which scope serves it."
+    },
+    {
+     "q": "A whole floor gets odd 192.168.1.x addresses from an unknown device. Is this a wrong VLAN?",
+     "options": [
+      "Yes, always",
+      "No, more likely a rogue DHCP server",
+      "No, it is a duplex mismatch",
+      "No, it is a native VLAN mismatch"
+     ],
+     "answer": 1,
+     "why": "Many clients with an unexpected scope points to a rogue DHCP server, not one port's VLAN."
+    }
+   ]
+  },
+  {
+   "id": "spanning-tree",
+   "obj": "2.2 / 5.3",
+   "title": "Spanning tree: loops and the root bridge",
+   "status": "pending",
+   "misses": [],
+   "key": "Spanning tree (802.1D) blocks redundant switch paths so frames cannot loop. Without it, a second cable makes a layer 2 loop: broadcast storms, maxed CPUs, MAC table flapping. The root bridge is the switch with the lowest bridge ID (priority, default 32768, then MAC), so lower the priority to make a switch root.",
+   "explain": "Endless broadcasts right after a new cable with STP off is a loop. Lowest number wins the root election.",
+   "questions": [
+    {
+     "q": "STP is disabled and a tech adds a second cable between two switches. The network floods with broadcasts. What happened?",
+     "options": [
+      "Native VLAN mismatch",
+      "Layer 2 loop",
+      "DHCP exhaustion",
+      "Duplex mismatch"
+     ],
+     "answer": 1,
+     "why": "Redundant path with no STP makes a loop."
+    },
+    {
+     "q": "How do you make a specific switch the root bridge?",
+     "options": [
+      "Raise its priority",
+      "Lower its priority",
+      "Enable PortFast on it",
+      "Give it the highest MAC"
+     ],
+     "answer": 1,
+     "why": "Lowest bridge ID wins, so lower the priority."
+    },
+    {
+     "q": "What is the default bridge priority on most switches?",
+     "options": [
+      "0",
+      "4096",
+      "32768",
+      "65535"
+     ],
+     "answer": 2,
+     "why": "Default is 32768."
+    },
+    {
+     "q": "If all priorities are equal, which switch becomes root?",
+     "options": [
+      "Highest MAC address",
+      "Lowest MAC address",
+      "The one with the most ports",
+      "The newest switch"
+     ],
+     "answer": 1,
+     "why": "Ties break on lowest MAC."
+    }
+   ]
+  },
+  {
+   "id": "link-aggregation",
+   "obj": "2.2",
+   "title": "Link aggregation (LACP)",
+   "status": "pending",
+   "misses": [],
+   "key": "Link aggregation (802.3ad, negotiated with LACP) bundles several physical links into one logical link. Spanning tree sees one link, so none get blocked, bandwidth adds up, and losing one cable keeps the rest running.",
+   "explain": "Parallel links acting as one bigger, fault-tolerant link is link aggregation. PortFast only speeds up edge ports to end devices.",
+   "questions": [
+    {
+     "q": "Two 10 Gbps links join two switches, but STP blocks one. What lets both carry traffic as one link?",
+     "options": [
+      "PortFast",
+      "Link aggregation with LACP",
+      "Jumbo frames",
+      "A second native VLAN"
+     ],
+     "answer": 1,
+     "why": "Bundling makes both links one logical link."
+    },
+    {
+     "q": "Which protocol negotiates a link aggregation bundle?",
+     "options": [
+      "LLDP",
+      "LACP",
+      "STP",
+      "VRRP"
+     ],
+     "answer": 1,
+     "why": "LACP is the negotiation protocol for 802.3ad."
+    },
+    {
+     "q": "Four 1 Gbps links are aggregated and one fails. What happens?",
+     "options": [
+      "The whole bundle goes down",
+      "Traffic keeps flowing on the other three",
+      "STP reconverges for 50 seconds",
+      "The port goes error disabled"
+     ],
+     "answer": 1,
+     "why": "Aggregation survives a member failure."
+    },
+    {
+     "q": "What is PortFast for?",
+     "options": [
+      "Bundling links",
+      "Letting edge ports to end devices skip STP listening and learning",
+      "Encrypting trunks",
+      "Raising root priority"
+     ],
+     "answer": 1,
+     "why": "PortFast speeds up edge ports only."
+    }
+   ]
+  },
+  {
+   "id": "dns-record-types",
+   "obj": "3.4",
+   "title": "DNS record types: A, AAAA, CNAME, MX, NS, PTR, TXT",
+   "status": "pending",
+   "misses": [],
+   "key": "A maps a name to an IPv4 address. AAAA maps a name to an IPv6 address. CNAME points one name at another name (alias). MX names the mail server. NS names the zone's authoritative servers. PTR maps an IP back to a name (reverse lookup). TXT holds free text such as verification strings and SPF.",
+   "explain": "Four A's is IPv6. PTR is backwards (IP to name). CNAME is a nickname pointing at another name. NS says who owns the zone.",
+   "questions": [
+    {
+     "q": "Which record returns the IPv6 address of www.example.com?",
+     "options": [
+      "A",
+      "AAAA",
+      "CNAME",
+      "PTR"
+     ],
+     "answer": 1,
+     "why": "AAAA holds IPv6 addresses."
+    },
+    {
+     "q": "Looking up 203.0.113.25 should return app1.example.com. Which record?",
+     "options": [
+      "NS",
+      "A",
+      "PTR",
+      "MX"
+     ],
+     "answer": 2,
+     "why": "PTR answers reverse lookups."
+    },
+    {
+     "q": "support.example.com should always follow whatever helpdesk.example.com points to. Which record for support?",
+     "options": [
+      "A",
+      "CNAME",
+      "TXT",
+      "NS"
+     ],
+     "answer": 1,
+     "why": "A CNAME aliases one name to another."
+    },
+    {
+     "q": "Which record names the servers authoritative for a zone?",
+     "options": [
+      "NS",
+      "MX",
+      "AAAA",
+      "SOA only"
+     ],
+     "answer": 0,
+     "why": "NS records list the authoritative name servers."
+    }
+   ]
+  },
+  {
+   "id": "net-tools-commands",
+   "obj": "5.5",
+   "title": "Software tools and commands: Nmap, show vlan, packet capture",
+   "status": "pending",
+   "misses": [],
+   "key": "Nmap actively scans hosts for open ports and the services behind them. tcpdump and protocol analyzers only capture traffic passing by. show vlan lists VLANs and their ports. show arp maps IP to MAC. show route shows the routing table.",
+   "explain": "Finding open ports means scanning (Nmap). Watching traffic means capture (tcpdump, Wireshark). Ports per VLAN means show vlan.",
+   "questions": [
+    {
+     "q": "Which tool finds open ports and running services on every host in a subnet?",
+     "options": [
+      "tcpdump",
+      "Nmap",
+      "Protocol analyzer",
+      "Speed tester"
+     ],
+     "answer": 1,
+     "why": "Nmap actively scans ports and services."
+    },
+    {
+     "q": "Which switch command lists every VLAN and the ports in it?",
+     "options": [
+      "show vlan",
+      "show arp",
+      "show route",
+      "show interface counters"
+     ],
+     "answer": 0,
+     "why": "show vlan maps ports to VLANs."
+    },
+    {
+     "q": "What does show arp display?",
+     "options": [
+      "Ports per VLAN",
+      "IP to MAC mappings",
+      "Routing table",
+      "PoE draw"
+     ],
+     "answer": 1,
+     "why": "ARP ties IP addresses to MAC addresses."
+    },
+    {
+     "q": "Why can't tcpdump list open ports on all servers?",
+     "options": [
+      "It only runs on Windows",
+      "It only sees traffic that passes it; it does not probe hosts",
+      "It needs SNMP",
+      "It only reads syslog"
+     ],
+     "answer": 1,
+     "why": "Capture is passive; scanning is active."
+    }
+   ]
+  },
+  {
+   "id": "dr-sites",
+   "obj": "3.3",
+   "title": "DR sites and tests: cold, warm, hot, tabletop",
+   "status": "pending",
+   "misses": [],
+   "key": "A cold site has space and power but little or no equipment, so recovery takes days or weeks. A warm site has hardware and connectivity ready but data must be restored, so hours to a day. A hot site is a running mirror, minutes. A tabletop exercise talks through the plan around a table without touching systems; validation testing actually restores or fails over.",
+   "explain": "Cold is empty, warm has gear but needs your data, hot is ready now. Talking only is tabletop.",
+   "questions": [
+    {
+     "q": "Hardware is installed and ready, but data must be restored from backups first. Which site?",
+     "options": [
+      "Cold",
+      "Warm",
+      "Hot",
+      "Active-active"
+     ],
+     "answer": 1,
+     "why": "Warm has gear, not current data."
+    },
+    {
+     "q": "Which site is only space, power and cooling with little equipment?",
+     "options": [
+      "Cold site",
+      "Warm site",
+      "Hot site",
+      "Colocation mirror"
+     ],
+     "answer": 0,
+     "why": "Cold sites take the longest to bring up."
+    },
+    {
+     "q": "Managers walk through how each team would respond to an outage without touching any systems. What is this?",
+     "options": [
+      "Failover test",
+      "Tabletop exercise",
+      "Validation test",
+      "Site activation"
+     ],
+     "answer": 1,
+     "why": "Talk-through only is a tabletop."
+    },
+    {
+     "q": "Which site lets operations resume in minutes because it mirrors production?",
+     "options": [
+      "Cold",
+      "Warm",
+      "Hot",
+      "Tabletop"
+     ],
+     "answer": 2,
+     "why": "A hot site is already running."
+    }
+   ]
+  },
+  {
+   "id": "monitoring-methods",
+   "obj": "3.2",
+   "title": "Monitoring methods: port mirroring, flow data, SIEM, syslog",
+   "status": "pending",
+   "misses": [],
+   "key": "Port mirroring (SPAN) copies a switch port's traffic to another port for capture, no extra hardware. A tap is a physical inline device. Flow data (NetFlow, IPFIX) records who talked to whom, how much and which app, without payloads. Syslog carries device event messages. A SIEM collects those events from many sources and correlates them into alerts.",
+   "explain": "Copy traffic in software on the switch: SPAN. Conversations and volume, no payload: flow data. Connect the dots across sources into an alert: SIEM.",
+   "questions": [
+    {
+     "q": "Copy all of a server's switch port traffic to a capture laptop with no added hardware. What do you configure?",
+     "options": [
+      "Inline tap",
+      "Port mirroring (SPAN)",
+      "Syslog forwarding",
+      "SNMP traps"
+     ],
+     "answer": 1,
+     "why": "SPAN is done on the switch itself."
+    },
+    {
+     "q": "Which shows top talkers and apps over a month without storing packet payloads?",
+     "options": [
+      "Full packet capture",
+      "Flow data (NetFlow/IPFIX)",
+      "Syslog",
+      "Ping monitor"
+     ],
+     "answer": 1,
+     "why": "Flow records summarize conversations."
+    },
+    {
+     "q": "Which correlates events from firewalls, servers and switches into a single alert?",
+     "options": [
+      "Syslog collector",
+      "SIEM",
+      "Discovery scanner",
+      "Port mirror"
+     ],
+     "answer": 1,
+     "why": "Correlation is the SIEM's job."
+    },
+    {
+     "q": "What is a network tap?",
+     "options": [
+      "A switch config that copies a port",
+      "A physical device placed inline that copies traffic",
+      "A log format",
+      "A flow collector"
+     ],
+     "answer": 1,
+     "why": "A tap is hardware in the cable path."
+    }
+   ]
+  },
+  {
+   "id": "ipsec-esp-ah",
+   "obj": "1.4",
+   "title": "IPSec: ESP vs AH vs IKE",
+   "status": "pending",
+   "misses": [],
+   "key": "In IPSec, ESP (IP protocol 50) encrypts the payload and can also authenticate it. AH (IP protocol 51) authenticates and integrity checks but does not encrypt. IKE (UDP 500) negotiates the keys and security associations and carries no user data.",
+   "explain": "ESP is the one that Encrypts. AH only Authenticates. IKE sets up the keys.",
+   "questions": [
+    {
+     "q": "Which IPSec protocol encrypts the payload?",
+     "options": [
+      "AH",
+      "ESP",
+      "IKE",
+      "GRE"
+     ],
+     "answer": 1,
+     "why": "ESP provides encryption."
+    },
+    {
+     "q": "Which IPSec protocol gives integrity and authentication but no encryption?",
+     "options": [
+      "AH",
+      "ESP",
+      "IKE",
+      "TLS"
+     ],
+     "answer": 0,
+     "why": "AH does not encrypt."
+    },
+    {
+     "q": "What does IKE do in IPSec?",
+     "options": [
+      "Encrypts the data",
+      "Negotiates keys and security associations",
+      "Tunnels multicast",
+      "Assigns addresses"
+     ],
+     "answer": 1,
+     "why": "IKE builds the security associations."
+    },
+    {
+     "q": "Which port does IKE use?",
+     "options": [
+      "UDP 500",
+      "TCP 443",
+      "UDP 53",
+      "TCP 22"
+     ],
+     "answer": 0,
+     "why": "IKE runs on UDP 500 (4500 with NAT traversal)."
+    }
+   ]
+  },
+  {
+   "id": "sdwan",
+   "obj": "1.8",
+   "title": "SD-WAN vs VXLAN and static VPNs",
+   "status": "pending",
+   "misses": [],
+   "key": "SD-WAN uses centrally managed edge devices with zero-touch provisioning that pick the best WAN link (broadband, LTE, MPLS) per application in real time. VXLAN stretches layer 2 networks over layer 3, mostly in and between data centers.",
+   "explain": "Many branches, best link per app, one console, zero touch: SD-WAN. Stretching layer 2 in the data center: VXLAN.",
+   "questions": [
+    {
+     "q": "Branch routers set themselves up when plugged in and send voice over whichever WAN link is best. Which technology?",
+     "options": [
+      "SD-WAN",
+      "VXLAN",
+      "Static VPN",
+      "OSPF"
+     ],
+     "answer": 0,
+     "why": "That is SD-WAN's application-aware routing and zero-touch provisioning."
+    },
+    {
+     "q": "What does VXLAN mainly do?",
+     "options": [
+      "Pick the best WAN link",
+      "Extend layer 2 segments over a layer 3 network",
+      "Encrypt email",
+      "Assign IPv6 addresses"
+     ],
+     "answer": 1,
+     "why": "VXLAN is a layer 2 overlay."
+    },
+    {
+     "q": "Which feature means a new site device configures itself from a central controller?",
+     "options": [
+      "Zero-touch provisioning",
+      "PortFast",
+      "Split horizon",
+      "DHCP snooping"
+     ],
+     "answer": 0,
+     "why": "Zero-touch is an SD-WAN hallmark."
+    },
+    {
+     "q": "A static site-to-site VPN differs from SD-WAN because it:",
+     "options": [
+      "Picks links per app",
+      "Is one fixed tunnel without central app-aware policy",
+      "Uses no encryption",
+      "Only works on LTE"
+     ],
+     "answer": 1,
+     "why": "Static VPNs do not steer traffic per application."
+    }
+   ]
+  },
+  {
+   "id": "traffic-types",
+   "obj": "1.4",
+   "title": "Traffic types: unicast, multicast, anycast, broadcast",
+   "status": "pending",
+   "misses": [],
+   "key": "Unicast is one sender to one receiver. Broadcast is one to all on the local segment. Multicast is one to every member of a group. Anycast is one address advertised from many places, and routing delivers each client to the nearest one.",
+   "explain": "Many sites, same address, nearest one answers: anycast. Many receivers at once: multicast.",
+   "questions": [
+    {
+     "q": "A DNS provider advertises one IP from many data centers and clients reach the closest. Which type?",
+     "options": [
+      "Multicast",
+      "Broadcast",
+      "Anycast",
+      "Unicast"
+     ],
+     "answer": 2,
+     "why": "Nearest of many with the same address is anycast."
+    },
+    {
+     "q": "One video stream goes to every subscribed receiver at once. Which type?",
+     "options": [
+      "Anycast",
+      "Multicast",
+      "Broadcast",
+      "Unicast"
+     ],
+     "answer": 1,
+     "why": "Group delivery is multicast."
+    },
+    {
+     "q": "Which type does IPv6 not use at all?",
+     "options": [
+      "Unicast",
+      "Multicast",
+      "Anycast",
+      "Broadcast"
+     ],
+     "answer": 3,
+     "why": "IPv6 replaces broadcast with multicast."
+    },
+    {
+     "q": "A PC sends to every host on its local subnet. Which type?",
+     "options": [
+      "Broadcast",
+      "Anycast",
+      "Multicast",
+      "Unicast"
+     ],
+     "answer": 0,
+     "why": "All local hosts is broadcast."
+    }
+   ]
+  },
+  {
+   "id": "collapsed-core",
+   "obj": "1.6",
+   "title": "Three-tier vs collapsed core",
+   "status": "pending",
+   "misses": [],
+   "key": "A three-tier design has separate core, distribution and access layers. A collapsed core merges core and distribution into one layer, which fits small sites that cannot justify separate core switches.",
+   "explain": "Two layers because core and distribution are folded together: collapsed core.",
+   "questions": [
+    {
+     "q": "A one-building firm has distribution switches that also do the core role. What design is this?",
+     "options": [
+      "Spine and leaf",
+      "Collapsed core",
+      "Three-tier",
+      "Point to point"
+     ],
+     "answer": 1,
+     "why": "Core and distribution merged is a collapsed core."
+    },
+    {
+     "q": "Which design keeps core, distribution and access as separate layers?",
+     "options": [
+      "Collapsed core",
+      "Three-tier hierarchical",
+      "Mesh",
+      "Hub and spoke"
+     ],
+     "answer": 1,
+     "why": "Three-tier has all three."
+    },
+    {
+     "q": "Why choose a collapsed core?",
+     "options": [
+      "To add a fourth layer",
+      "To save cost at a small site",
+      "To stretch layer 2 between data centers",
+      "To replace spanning tree"
+     ],
+     "answer": 1,
+     "why": "It removes separate core hardware."
+    },
+    {
+     "q": "Which design is typical in data centers, where every leaf connects to every spine?",
+     "options": [
+      "Collapsed core",
+      "Spine and leaf",
+      "Star",
+      "Bus"
+     ],
+     "answer": 1,
+     "why": "That is spine and leaf."
+    }
+   ]
+  },
+  {
+   "id": "rack-airflow",
+   "obj": "2.4",
+   "title": "Rack airflow: port-side intake vs exhaust",
+   "status": "pending",
+   "misses": [],
+   "key": "Hot aisle and cold aisle layouts need every device to pull air from the cold aisle and push it into the hot aisle. Name the airflow after the port side: port-side intake pulls air in at the ports, port-side exhaust blows air out at the ports.",
+   "explain": "Whichever side faces the cold aisle must be the intake. Ports toward the cold aisle means port-side intake.",
+   "questions": [
+    {
+     "q": "A switch mounts with its ports facing the cold aisle. Which airflow should it have?",
+     "options": [
+      "Port-side exhaust",
+      "Port-side intake",
+      "Side-to-side",
+      "Fanless"
+     ],
+     "answer": 1,
+     "why": "The cold aisle side must be the intake."
+    },
+    {
+     "q": "A switch mounts with its ports facing the hot aisle. Which airflow?",
+     "options": [
+      "Port-side intake",
+      "Port-side exhaust",
+      "Side-to-side",
+      "Top-to-bottom"
+     ],
+     "answer": 1,
+     "why": "Ports toward hot aisle means air leaves at the ports."
+    },
+    {
+     "q": "What is the goal of hot and cold aisles?",
+     "options": [
+      "Keep cool intake air separate from hot exhaust air",
+      "Reduce cable length",
+      "Group devices by VLAN",
+      "Lower PoE draw"
+     ],
+     "answer": 0,
+     "why": "Separating the air streams makes cooling work."
+    },
+    {
+     "q": "Ordering the wrong airflow direction causes:",
+     "options": [
+      "Faster spanning tree",
+      "Devices pulling in hot exhaust and overheating",
+      "Duplex mismatches",
+      "DNS failures"
+     ],
+     "answer": 1,
+     "why": "Reversed airflow recirculates hot air."
+    }
+   ]
+  },
+  {
+   "id": "rfc1918-private",
+   "obj": "1.7",
+   "title": "RFC1918 private ranges vs public, APIPA and loopback",
+   "status": "pending",
+   "misses": [],
+   "key": "RFC1918 private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. 169.254.x.x is APIPA and 127.x.x.x is loopback, neither is RFC1918.",
+   "explain": "For 172, check the second octet: 16 to 31 is private, anything else is public. 192.168 only, not 192.169.",
+   "questions": [
+    {
+     "q": "Which address is RFC1918 private?",
+     "options": [
+      "172.32.0.5",
+      "172.20.14.9",
+      "192.169.4.1",
+      "169.254.10.20"
+     ],
+     "answer": 1,
+     "why": "172.16 to 172.31 is private."
+    },
+    {
+     "q": "Which range is the 172 private block?",
+     "options": [
+      "172.0.0.0/8",
+      "172.16.0.0/12",
+      "172.16.0.0/16",
+      "172.31.0.0/12"
+     ],
+     "answer": 1,
+     "why": "172.16.0.0/12 runs to 172.31.255.255."
+    },
+    {
+     "q": "169.254.10.20 is:",
+     "options": [
+      "RFC1918 private",
+      "APIPA self-assigned",
+      "Loopback",
+      "Public"
+     ],
+     "answer": 1,
+     "why": "169.254 is APIPA."
+    },
+    {
+     "q": "Which address is public?",
+     "options": [
+      "10.200.1.1",
+      "192.168.0.9",
+      "172.31.5.5",
+      "192.169.4.1"
+     ],
+     "answer": 3,
+     "why": "192.169 is outside 192.168.0.0/16."
+    }
+   ]
+  },
+  {
+   "id": "svi-intervlan",
+   "obj": "2.2",
+   "title": "SVIs and inter-VLAN routing on a layer 3 switch",
+   "status": "pending",
+   "misses": [],
+   "key": "A switch virtual interface (SVI) is a virtual routed interface for a VLAN on a layer 3 switch. To route a VLAN, create an SVI with an address in that VLAN's subnet and have the VLAN's hosts use that address as their default gateway.",
+   "explain": "No SVI, no routing for that VLAN. Two pieces: the SVI with an address, and hosts pointing at it.",
+   "questions": [
+    {
+     "q": "A layer 3 switch routes VLANs 10 and 30. What must be added so VLAN 20 is routed too?",
+     "options": [
+      "PortFast on the uplink",
+      "An SVI for VLAN 20 with an address in its subnet",
+      "Jumbo frames",
+      "A new native VLAN"
+     ],
+     "answer": 1,
+     "why": "Each routed VLAN needs its own SVI."
+    },
+    {
+     "q": "What default gateway should VLAN 20 hosts use on a layer 3 switch?",
+     "options": [
+      "The switch's management IP",
+      "The VLAN 20 SVI address",
+      "The DNS server",
+      "The trunk port"
+     ],
+     "answer": 1,
+     "why": "The SVI is the VLAN's gateway."
+    },
+    {
+     "q": "What is an SVI?",
+     "options": [
+      "A physical trunk port",
+      "A virtual routed interface for a VLAN",
+      "A type of fiber optic",
+      "A DHCP option"
+     ],
+     "answer": 1,
+     "why": "It is a logical layer 3 interface per VLAN."
+    },
+    {
+     "q": "Routing VLANs with subinterfaces on one router port is called:",
+     "options": [
+      "SVI",
+      "Router on a stick",
+      "Collapsed core",
+      "Port mirroring"
+     ],
+     "answer": 1,
+     "why": "SVIs do the same job inside a layer 3 switch."
+    }
+   ]
+  },
+  {
+   "id": "dhcp-scope",
+   "obj": "3.4",
+   "title": "DHCP: scope, scope options, reservation, exclusion",
+   "status": "pending",
+   "misses": [],
+   "key": "A scope is the range of addresses offered on a subnet. Scope options deliver settings with the lease, such as default gateway, DNS servers and domain name. A reservation ties one address to one client's MAC. An exclusion keeps addresses inside the scope from being offered. Relay (IP helper) only forwards DHCP across subnets.",
+   "explain": "Settings the client gets with its address are scope options. Relay is just the messenger between subnets.",
+   "questions": [
+    {
+     "q": "Clients must receive the DNS server and domain name with their lease. Which setting?",
+     "options": [
+      "Relay/IP helper",
+      "Scope options",
+      "Exclusion",
+      "Lease time"
+     ],
+     "answer": 1,
+     "why": "Options deliver extra settings."
+    },
+    {
+     "q": "A printer must always get 10.1.5.20. Which setting?",
+     "options": [
+      "Exclusion",
+      "Reservation",
+      "Scope",
+      "Relay"
+     ],
+     "answer": 1,
+     "why": "A reservation binds an address to a MAC."
+    },
+    {
+     "q": "10.1.5.1 to 10.1.5.15 belong to servers and must never be offered. Which setting?",
+     "options": [
+      "Exclusion",
+      "Reservation",
+      "Scope options",
+      "Lease time"
+     ],
+     "answer": 0,
+     "why": "Exclusions keep a range out of the pool."
+    },
+    {
+     "q": "When is a DHCP relay needed?",
+     "options": [
+      "Always",
+      "When the DHCP server is on a different subnet",
+      "When using reservations",
+      "When IPv6 is off"
+     ],
+     "answer": 1,
+     "why": "Relay forwards broadcasts across a router."
+    }
+   ]
+  },
+  {
+   "id": "acl-rule-order",
+   "obj": "4.3",
+   "title": "Firewall and ACL rule order: first match, deny-all last",
+   "status": "pending",
+   "misses": [],
+   "key": "Firewalls and ACLs check rules top down and act on the first match. Put specific rules first, a block on a bad range above any broad allow it would otherwise slip through, and the deny-all (implicit deny) last.",
+   "explain": "Run each flow down the list and stop at the first match. A deny-all anywhere but the bottom blocks every rule under it.",
+   "questions": [
+    {
+     "q": "Where does a deny any any rule belong in a first-match rule list?",
+     "options": [
+      "At the top",
+      "At the bottom",
+      "Right after the first allow",
+      "Anywhere, order does not matter"
+     ],
+     "answer": 1,
+     "why": "Anything below a deny-all never runs."
+    },
+    {
+     "q": "Why must 'deny 203.0.113.0/24' sit above 'allow any to web server TCP 443'?",
+     "options": [
+      "Denies always run first anyway",
+      "Otherwise traffic from the bad range matches the allow first",
+      "Allows are checked last",
+      "It does not matter"
+     ],
+     "answer": 1,
+     "why": "First match wins."
+    },
+    {
+     "q": "Rules: deny bad range, allow any to web 443, allow 10.0.0.0/8 to DNS UDP 53, deny all. What happens to 10.4.4.4 to the web server on TCP 22?",
+     "options": [
+      "Allowed by the web rule",
+      "Allowed by the DNS rule",
+      "Denied by deny all",
+      "Denied by the bad range rule"
+     ],
+     "answer": 2,
+     "why": "No allow matches SSH, so it falls to deny all."
+    },
+    {
+     "q": "Same rules. What happens to 10.4.4.4 to the DNS server on UDP 53?",
+     "options": [
+      "Denied by deny all",
+      "Allowed by the DNS rule",
+      "Denied by the bad range rule",
+      "Dropped as a runt"
+     ],
+     "answer": 1,
+     "why": "It matches the DNS allow before deny all."
+    }
+   ]
+  },
+  {
+   "id": "hardware-tools",
+   "obj": "5.5",
+   "title": "Hardware tools: toner, cable tester, VFL, Wi-Fi analyzer, tap",
+   "status": "pending",
+   "misses": [],
+   "key": "A toner traces a cable to its far end. A cable tester checks wire map and pairs. A visual fault locator shines visible light down fiber to show breaks and tight bends. A Wi-Fi analyzer shows nearby SSIDs, channels and signal. A tap copies traffic on a wired link.",
+   "explain": "Radio channels and SSIDs: Wi-Fi analyzer. Copying wired traffic: tap. Finding the other end of a cable: toner.",
+   "questions": [
+    {
+     "q": "Which tool shows which channels nearby wireless networks use?",
+     "options": [
+      "Tap",
+      "Wi-Fi analyzer",
+      "Toner",
+      "Cable tester"
+     ],
+     "answer": 1,
+     "why": "Analyzers read the radio environment."
+    },
+    {
+     "q": "Which tool finds which patch panel port a wall jack goes to?",
+     "options": [
+      "Toner",
+      "Visual fault locator",
+      "Speed tester",
+      "Tap"
+     ],
+     "answer": 0,
+     "why": "A toner and probe trace the cable."
+    },
+    {
+     "q": "Which tool finds a break or tight bend in a short fiber patch cable?",
+     "options": [
+      "Cable tester",
+      "Visual fault locator",
+      "Wi-Fi analyzer",
+      "Toner"
+     ],
+     "answer": 1,
+     "why": "A VFL shows light leaking at the fault."
+    },
+    {
+     "q": "What does a network tap do?",
+     "options": [
+      "Scans for open ports",
+      "Copies traffic on a wired link for capture",
+      "Measures Wi-Fi signal",
+      "Tests wire map"
+     ],
+     "answer": 1,
+     "why": "A tap is a passive inline copy point."
+    }
+   ]
+  },
+  {
+   "id": "sftp-port",
+   "obj": "1.4",
+   "title": "SFTP and its port",
+   "status": "pending",
+   "misses": [],
+   "key": "SFTP is file transfer over SSH, on port 22. FTPS is FTP wrapped in TLS, on ports 989 and 990. Plain FTP uses 20 and 21.",
+   "explain": "If it rides SSH it uses SSH's port, 22. The S in front (SFTP) means SSH; the S on the end (FTPS) means TLS.",
+   "questions": [
+    {
+     "q": "Which port does SFTP use?",
+     "options": [
+      "21",
+      "22",
+      "443",
+      "990"
+     ],
+     "answer": 1,
+     "why": "SFTP runs over SSH, port 22."
+    },
+    {
+     "q": "SFTP secures file transfer by running over which protocol?",
+     "options": [
+      "TLS",
+      "SSH",
+      "IPsec",
+      "SNMPv3"
+     ],
+     "answer": 1,
+     "why": "SFTP is a subsystem of SSH."
+    },
+    {
+     "q": "Which pair is plain FTP?",
+     "options": [
+      "20 and 21",
+      "22 and 23",
+      "989 and 990",
+      "67 and 68"
+     ],
+     "answer": 0,
+     "why": "FTP data and control use 20 and 21."
+    }
+   ]
+  },
+  {
+   "id": "content-filtering",
+   "obj": "4.3",
+   "title": "Content filtering vs ACL",
+   "status": "pending",
+   "misses": [],
+   "key": "Content filtering (URL filtering) blocks web traffic by category or site, regardless of IP. An ACL permits or denies traffic by address, port and protocol, read top down, first match wins, deny all last.",
+   "explain": "Block gambling sites everywhere: content filtering. Block one subnet from reaching the server on port 3389: ACL. Categories versus addresses.",
+   "questions": [
+    {
+     "q": "Management wants all gambling websites blocked, even as their IPs change. What fits?",
+     "options": [
+      "An ACL",
+      "Content filtering",
+      "Port security",
+      "NAC"
+     ],
+     "answer": 1,
+     "why": "Category-based URL filtering ignores IPs."
+    },
+    {
+     "q": "A rule must stop 10.1.5.0/24 reaching a server on TCP 3389. What fits?",
+     "options": [
+      "Content filtering",
+      "An ACL",
+      "DNSSEC",
+      "A captive portal"
+     ],
+     "answer": 1,
+     "why": "Address and port rules are an ACL."
+    },
+    {
+     "q": "An allow rule sits below deny all in an ACL. What happens?",
+     "options": [
+      "The allow still works",
+      "The allow never matches",
+      "The ACL is rejected",
+      "Traffic is logged only"
+     ],
+     "answer": 1,
+     "why": "ACLs stop at the first match, so deny all catches it first."
+    }
+   ]
+  },
+  {
+   "id": "network-diagrams",
+   "obj": "3.1",
+   "title": "Physical vs logical diagrams, rack diagrams",
+   "status": "pending",
+   "misses": [],
+   "key": "A physical diagram shows real devices, cables and where they sit. A logical diagram shows subnets, VLANs, routing and traffic flow. A rack diagram shows each device's position in the rack by rack unit.",
+   "explain": "Physical: what you can touch and trace. Logical: how traffic and addressing relate. Rack: front view of the rack, device by U position.",
+   "questions": [
+    {
+     "q": "Which diagram shows subnets, VLANs and routers between them?",
+     "options": [
+      "Physical",
+      "Logical",
+      "Rack",
+      "Cable map"
+     ],
+     "answer": 1,
+     "why": "Addressing and flow are logical."
+    },
+    {
+     "q": "Which shows which device sits in which rack unit?",
+     "options": [
+      "Logical diagram",
+      "Rack diagram",
+      "Heat map",
+      "Layer 3 diagram"
+     ],
+     "answer": 1,
+     "why": "Rack diagrams map devices to U positions."
+    },
+    {
+     "q": "Which shows the actual cable runs between devices?",
+     "options": [
+      "Physical diagram",
+      "Logical diagram",
+      "IPAM report",
+      "SLA"
+     ],
+     "answer": 0,
+     "why": "Physical diagrams show real cabling."
+    }
+   ]
+  }
+ ]
+}
