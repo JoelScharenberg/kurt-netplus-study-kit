@@ -47,7 +47,14 @@ You end up with two Claude projects that talk to each other through your own pri
 
 ### 1. Make your own private copy of this repo
 
-At the top of this page on GitHub, click **Use this template**, then **Create a new repository**. Name it anything, such as `netplus-study`, and choose **Private**. It will hold your scores and answers, so keep it private.
+Sign in to GitHub and open the [import page](https://github.com/new/import).
+
+1. For the source URL, paste `https://github.com/JoelScharenberg/kurt-netplus-study-kit`. It's public, so leave the username and password boxes empty.
+2. Name it anything, such as `netplus-study`.
+3. Choose **Private**. It will hold your scores and answers.
+4. Click **Begin import** and wait a minute for it to finish.
+
+Don't use the Fork button. A fork of a public repo can't be made private.
 
 ### 2. Connect GitHub to Claude
 
