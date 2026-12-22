@@ -1,6 +1,6 @@
-# Kurt Net+ study kit
+# Kurt cert study kit
 
-A study setup for CompTIA Network+ (N10-009) that runs inside Claude. You take short quizzes on a page, a tutor named Kurt teaches you what you missed by voice, and a second quiz checks that it stuck. Everything you get wrong is tracked, so nothing slips and you don't re-study what you already know.
+A study setup for any IT certification that runs inside Claude. You tell it which cert and give it the official exam objectives, and it does the rest. You take short quizzes on a page, a tutor named Kurt teaches you what you missed by voice, and a second quiz checks that it stuck. Everything you get wrong is tracked, so nothing slips and you don't re-study what you already know.
 
 This page has two parts: **[For you](#for-you)** and **[For your Claude](#for-your-claude)**.
 
@@ -14,7 +14,7 @@ You end up with two Claude projects that talk to each other through your own pri
 
 | Where | What happens there |
 |---|---|
-| **Study project** (the new style project, with threads) | Builds and grades your quizzes, keeps your record, builds practice exams, plans what Kurt teaches next. Your Net+ Quiz page lives here. |
+| **Study project** (the new style project, with threads) | Builds and grades your quizzes, keeps your record, builds practice exams, plans what Kurt teaches next. Your quiz page lives here. |
 | **Kurt voice project** (a regular chat project) | Where you talk to Kurt out loud. He reads the plan, teaches it, drills you, and saves a report when you say "done." |
 | **Your private GitHub repo** | The mailbox between them. Plans go one way, Kurt's reports come back the other way. You never need to open it. |
 
@@ -25,14 +25,14 @@ You end up with two Claude projects that talk to each other through your own pri
 
 **Your routine, once it's running:**
 
-1. Take the **opening quiz** on your Net+ Quiz page. It's new material, so "don't know" is a fine answer. Press Submit.
+1. Take the **opening quiz** on your quiz page. It's new material, so "don't know" is a fine answer. Press Submit.
 2. Wait for the page to say **Kurt is ready**.
 3. Open a new chat in the Kurt voice project and type `go`. He tells you to start voice. Start it and say anything.
 4. Talk it through. Interrupt, argue, ask why. Say **"done"** whenever you want to stop, even after two questions. He saves his report.
 5. Take the **closing quiz** when it shows up on the page. Claude looks for Kurt's report about once an hour. If you don't want to wait, tell the Study desk thread "Kurt's done." The closing quiz checks what he just taught plus older topics.
 6. The next opening quiz follows. Do as many or as few rounds as you like.
 
-**Whenever you want:** the **Quick drill** tab has 304 multiple choice questions on 81 topics, and the **PBQ drill** tab writes you a fresh performance-based question on things you've already studied.
+**Whenever you want:** the **Quick drill** tab asks multiple choice questions on what you've missed. It starts empty and fills up as you study. The **PBQ drill** tab writes you a fresh performance-based question on things you've already studied.
 
 **About once a week:** tell the study project "build me a practice exam." You get a full timed form, and your misses go to the top of Kurt's list.
 
@@ -40,7 +40,7 @@ You end up with two Claude projects that talk to each other through your own pri
 
 - **A paid Claude plan with the new Projects.** Projects are in beta on Pro, Max, Team and Enterprise. Look for **Projects** in the sidebar at [claude.ai/code](https://claude.ai/code). If it isn't there, [join the waitlist](https://claude.com/form/projects). This setup runs scheduled checks, so it uses more of your plan than ordinary chatting, most noticeably on Pro.
 - **A free GitHub account.** Kurt saves his reports there, so the setup doesn't work properly without one.
-- **The N10-009 exam objectives PDF**, free from CompTIA: [download it here](https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652). It isn't included in this repo because CompTIA doesn't allow copies to be passed around.
+- **The official exam objectives for your cert**, usually a free PDF on the vendor's site. Some vendors call it an exam guide, a blueprint, or a skills outline. Make sure it matches the exact exam code you're taking. It isn't included here because vendors generally don't allow copies to be passed around.
 - **The Claude app on your phone**, for voice.
 
 ## Setting it up
@@ -50,7 +50,7 @@ You end up with two Claude projects that talk to each other through your own pri
 Sign in to GitHub and open the [import page](https://github.com/new/import).
 
 1. For the source URL, paste `https://github.com/JoelScharenberg/kurt-netplus-study-kit`. It's public, so leave the username and password boxes empty.
-2. Name it anything, such as `netplus-study`.
+2. Name it anything, such as `cert-study`.
 3. Choose **Private**. It will hold your scores and answers.
 4. Click **Begin import** and wait a minute for it to finish.
 
@@ -62,16 +62,18 @@ Go to [claude.ai/connect-github](https://claude.ai/connect-github), sign in, and
 
 ### 3. Create the study project
 
-At [claude.ai/code](https://claude.ai/code), open **Projects** and click **New project**. Name it something like "Studying for Net+", add your new repo under **Context**, and leave **Project coordinator** on if you see that switch.
+At [claude.ai/code](https://claude.ai/code), open **Projects** and click **New project**. Name it after your cert, add your new repo under **Context**, and leave **Project coordinator** on if you see that switch.
 
-Then attach the objectives PDF to your first message and paste this:
+Then attach the objectives to your first message, fill in the first line, and paste this:
 
 ```
-Set up my CompTIA Network+ study project. Everything you need is in the GitHub
-repo attached to this project, which is my own private copy of the Kurt Net+
-study kit. The PDF attached here is the official N10-009 exam objectives.
+I'm studying for: [CERT NAME AND EXAM CODE]
 
-Start one thread named "Study desk", give it the PDF, and have it read
+Set up my certification study project. Everything you need is in the GitHub
+repo attached to this project, which is my own private copy of the Kurt cert
+study kit. The file attached here is the official exam objectives.
+
+Start one thread named "Study desk", give it the file, and have it read
 README.md and then follow SETUP.md in the repo from top to bottom. Keep that
 thread open afterward, because it grades my quizzes from then on.
 
@@ -85,7 +87,7 @@ give me the link to my quiz page and the exact text to paste into my Kurt voice
 project.
 ```
 
-That's the only upload. Claude turns the PDF into the file everything else reads and puts it where both projects can find it.
+That's the only upload. Claude turns it into the file everything else reads and puts it where both projects can find it.
 
 ### 4. Create the Kurt voice project
 
@@ -105,6 +107,7 @@ After your first opening quiz, do a short voice chat and say "done." You want to
 | Kurt didn't save | Type `brief` and paste what he gives you into the Study desk thread. |
 | The quiz page says grading didn't start | Press **Start grading now**. If that fails, the hourly check picks it up. |
 | A quiz verdict or something Kurt said is wrong | Tell him, or say "note that." It gets reported to you as a suggested fix, and nothing changes until you say yes. |
+| You passed and want to study for another cert | Make a fresh copy of this repo and set it up again. Each copy is for one cert. |
 | You want something to work differently | Tell the Study desk thread. It's your copy, so change whatever you like. |
 
 ---
@@ -121,9 +124,9 @@ After your first opening quiz, do a short voice chat and say "done." You want to
 | Voice builder | `voice/voice-drill-builder-v1_12_0.md` | Runs between sessions in the study project. Turns quiz and exam misses into Kurt's next plan, and turns Kurt's brief into record updates. |
 | Voice coach, Kurt edition | `voice/voice-drill-prompt-v2_13_0-kurt.md` | Runs live in the voice project. Teaches the plan, drills, writes the brief. Never writes state. |
 | Practice exam engine | `practice-engine/universal-practice-engine-v1_5_1.md` | Builds and grades full practice exams. Standalone, and not in Kurt's voice on purpose. |
-| Quiz page | `quiz-page/index.html` | The Net+ Quiz artifact: Opening quiz, Closing quiz, Quick drill, PBQ drill. |
+| Quiz page | `quiz-page/index.html` | The quiz page artifact: Opening quiz, Closing quiz, Quick drill, PBQ drill. |
 | Voice project folder | `voice-project/` | What the voice project reads, under file names that never change. |
-| State | `state/` | Empty starting state, plus the drill question bank. Becomes the history of the study record. |
+| State | `state/` | Empty starting state. `study.json` says which cert this copy is for. Becomes the history of the study record. |
 | Schedules | `setup/scheduled-tasks.md` | The two scheduled task prompts. |
 
 ## How data moves
@@ -131,7 +134,7 @@ After your first opening quiz, do a short voice chat and say "done." You want to
 1. The learner submits a quiz. The page saves it in its own database and wakes the thread that published it.
 2. That thread grades under tutor section 14 and writes the ledger, report, handoff file and results.
 3. The builder turns the handoff into plan N and pushes it to `voice-project/current-plan.json` on main.
-4. Kurt reads that plan from main, teaches it, and saves `state/voice/briefs/drill-session-N-netplus-brief.md`.
+4. Kurt reads that plan from main, teaches it, and saves `state/voice/briefs/drill-session-N-brief.md`.
 5. The hourly check finds the brief, runs the builder, and builds the closing quiz once every miss from the opening quiz has been taught.
 6. A graded closing quiz leads straight to the next opening quiz.
 
@@ -139,4 +142,4 @@ The working copies of all study state are in the project's shared files (`/mnt/p
 
 ---
 
-CompTIA and Network+ are trademarks of CompTIA, Inc. This kit is not affiliated with or endorsed by CompTIA. Its questions are original and are not real exam questions.
+This kit is not affiliated with or endorsed by any certification vendor. Its questions are original and are not real exam questions.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Net+ Quiz</title>
-<meta name="claude:search" content="A study page for CompTIA Network+ with three tabs: an opening quiz, a closing quiz and a quick multiple choice drill. Quiz questions are open-ended with typed answer boxes, one question per screen, submitted for grading at the end. The drill tab asks multiple choice questions on the topics missed most.">
+<title>Cert Quiz</title>
+<meta name="claude:search" content="A certification study page with four tabs: an opening quiz, a closing quiz, a quick multiple choice drill and a performance-based question drill. Quiz questions are open-ended with typed answer boxes, one question per screen, submitted for grading at the end. The drill tab asks multiple choice questions on the topics missed most.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,7 @@ ol.rank{padding-left:22px}ol.rank li{margin:4px 0}ol.rank small{color:var(--mut)
 <body>
 <header>
   <div class="wrap">
-    <h1>Net+ Quiz</h1>
+    <h1 id="title">Cert Quiz</h1>
     <p id="status">Loading your next quiz&hellip;</p>
     <nav role="tablist">
       <button role="tab" id="t-opening" data-tab="opening" aria-selected="false">Opening quiz</button>
@@ -93,8 +93,9 @@ ol.rank{padding-left:22px}ol.rank li{margin:4px 0}ol.rank small{color:var(--mut)
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS = 'netplus-quiz-v1';
+const LS = 'cert-quiz-v1';
 let files = null, db = null, cm = null;
+let study = {};                      // study.json: which cert this copy is for
 let current = null;                  // quiz/current.json
 const Q = {}, RES = {}, ANS = {}, SUB = {}, STAT = {}, LES = {};
 let tab = null, pos = {opening: -1, closing: -1}, saveT = {}, subscribed = {};
@@ -317,13 +318,13 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => setTab(b.
 // ---------- quick drill (multiple choice) ----------
 const Drill = (() => {
   let bank = {topics: []}, prog = {topics: {}, imported: [], answered: 0, right: 0}, doc = null, cur = null, lastId = null, done = false, shown = {}, saving = false, pend = false, t = null, loaded = false;
-  try { const s = localStorage.getItem('netplus-drill-v1'); if (s) prog = Object.assign(prog, JSON.parse(s)); } catch (e) {}
+  try { const s = localStorage.getItem('cert-drill-v1'); if (s) prog = Object.assign(prog, JSON.parse(s)); } catch (e) {}
   const P = id => (prog.topics[id] ||= {right: 0, wrong: 0, streak: 0, seen: {}});
   const misses = x => (x.misses || []).length + P(x.id).wrong;
   const score = x => { const p = P(x.id), base = (x.misses || []).length * 2 + p.wrong * 1.5; if (x.status === 'pending' && !base) return .6 - p.streak * .2; return base - p.streak * 1.2 + (p.streak >= 3 ? -5 : 0); };
   const topics = () => (bank.topics || []).filter(x => x.questions && x.questions.length);
   function pick() { const ts = topics(); let best = null, bs = -1e9; for (const x of ts) { if (ts.length > 1 && x.id === lastId) continue; const s = score(x) - (shown[x.id] || 0) * 1.6 + Math.random() * .9; if (s > bs) { bs = s; best = x; } } return best; }
-  function save() { try { localStorage.setItem('netplus-drill-v1', JSON.stringify(prog)); } catch (e) {} if (!doc) return; clearTimeout(t); t = setTimeout(flush, 800); }
+  function save() { try { localStorage.setItem('cert-drill-v1', JSON.stringify(prog)); } catch (e) {} if (!doc) return; clearTimeout(t); t = setTimeout(flush, 800); }
   async function flush() { if (saving) { pend = true; return; } saving = true; try { await doc.set(JSON.parse(JSON.stringify(Object.assign({}, prog, {saved: new Date().toISOString()})))); } catch (e) {} saving = false; if (pend) { pend = false; flush(); } }
   function next() {
     done = false; const x = pick(); if (!x) { cur = null; return; }
@@ -347,7 +348,7 @@ const Drill = (() => {
     const ts = topics().slice().sort((a, b) => score(b) - score(a));
     const toFix = ts.filter(x => P(x.id).streak < 3).length;
     const v = $('view');
-    if (!cur) { v.innerHTML = '<div class="card"><p class="lead">No drill questions yet.</p></div>'; return; }
+    if (!cur) { v.innerHTML = '<div class="card"><p class="lead">No drill questions yet.</p><p class="mut">Topics you miss on quizzes, practice exams and with Kurt show up here as multiple choice questions.</p></div>'; return; }
     const {x, q, order} = cur, last = (x.misses || []).filter(m => m.said).slice(-1)[0];
     v.innerHTML = `<div class="stats"><div><b>${toFix}</b><span>topics to fix</span></div><div><b>${prog.answered}</b><span>answered</span></div><div><b>${prog.answered ? Math.round(prog.right / prog.answered * 100) + '%' : '–'}</b><span>accuracy</span></div></div>
       <div class="card"><div class="meta"><span>${esc(x.title)}</span><span>Objective ${esc(x.obj)} · missed ${misses(x)} ${misses(x) === 1 ? 'time' : 'times'}</span></div>
@@ -379,11 +380,11 @@ const Drill = (() => {
 // ---------- PBQ drill (fresh performance-based questions, made by Claude on request) ----------
 const PBQ = (() => {
   let topics = null, sample = null, sampleTried = false, st = {phase: 'idle'}, obj = 'mix', busy = null, err = '';
-  try { const s = localStorage.getItem('netplus-pbq-v1'); if (s) st = JSON.parse(s); } catch (e) {}
+  try { const s = localStorage.getItem('cert-pbq-v1'); if (s) st = JSON.parse(s); } catch (e) {}
   if (st.phase === 'building') st = {phase: 'idle'};
-  const keepP = () => { try { localStorage.setItem('netplus-pbq-v1', JSON.stringify(st)); } catch (e) {} };
-  const KINDS = ['router', 'switch', 'l3switch', 'firewall', 'server', 'pc', 'laptop', 'ap', 'cloud', 'phone', 'printer', 'camera', 'nas', 'modem', 'lb'];
-  const ICON = {router: 'R', switch: 'SW', l3switch: 'L3', firewall: 'FW', server: 'SRV', pc: 'PC', laptop: 'LT', ap: 'AP', cloud: 'NET', phone: 'TEL', printer: 'PRN', camera: 'CAM', nas: 'NAS', modem: 'MDM', lb: 'LB'};
+  const keepP = () => { try { localStorage.setItem('cert-pbq-v1', JSON.stringify(st)); } catch (e) {} };
+  const KINDS = ['router', 'switch', 'l3switch', 'firewall', 'server', 'pc', 'laptop', 'ap', 'cloud', 'phone', 'printer', 'camera', 'nas', 'modem', 'lb', 'user', 'database', 'storage', 'vm', 'container', 'app', 'identity', 'step', 'other'];
+  const ICON = {router: 'R', switch: 'SW', l3switch: 'L3', firewall: 'FW', server: 'SRV', pc: 'PC', laptop: 'LT', ap: 'AP', cloud: 'NET', phone: 'TEL', printer: 'PRN', camera: 'CAM', nas: 'NAS', modem: 'MDM', lb: 'LB', user: 'USER', database: 'DB', storage: 'STO', vm: 'VM', container: 'CTR', app: 'APP', identity: 'ID', step: 'STEP', other: '•'};
 
   function pickTopics() {
     let ls = (topics && topics.leaves) || [];
@@ -401,16 +402,16 @@ const PBQ = (() => {
   }
 
   function prompt(tp, fix) {
-    return `You write one CompTIA Network+ (N10-009) performance-based question (PBQ) for a learner drilling at home.${topics.learner ? ' About them: ' + topics.learner : ''}
+    return `You write one performance-based question (PBQ) for a learner drilling at home for this certification: ${study.cert || 'the one the objectives below belong to'}.${study.learner ? ' About them: ' + study.learner : ''} Use that vendor's own terms and tools.
 
 Build it on these topics they have already studied (use at least three; the ones marked missed_before matter most):
 ${JSON.stringify(tp, null, 1)}
 
 Make it feel like a real exam PBQ, not multiple choice in disguise:
-- One storyline: a named company, named people and machines, real-looking IP addresses, a short history of what changed, and one detail that does not matter. 2 or 3 short paragraphs.
+- One storyline: a named company, named people and systems, realistic details for the subject (addresses, account names, settings, figures), a short history of what changed, and one detail that does not matter. 2 or 3 short paragraphs.
 - Exactly 4 parts, all on that one storyline, each a different step of working the problem.
-- At least 2 parts must be clicks on a rendered interface: type "topology" (click a device on a network diagram) or type "table" (click a row of tool output laid out like the real tool: show interfaces status, show mac address-table, show vlan, show ip route, ipconfig /all, netstat, arp -a, a Wi-Fi analyzer list, a firewall log, a DHCP lease list).
-- The other parts may be "config" (a mock settings window with dropdown fields, such as a firewall rule editor, switch port settings, DHCP scope options or an AP config page), "order" (put steps in order, such as the troubleshooting methodology using CompTIA's full step names), or "choice" (one best answer, use at most once).
+- At least 2 parts must be clicks on a rendered interface: type "topology" (click one item on a diagram: a network, a system or cloud architecture, a data flow, a process) or type "table" (click a row of output laid out like a real tool this exam covers: command output, a log viewer, an admin console list, a monitoring or task manager view). Pick whichever fits these topics.
+- The other parts may be "config" (a mock settings window with dropdown fields, from a tool or console this exam covers), "order" (put the steps of a procedure in order, using the vendor's full official step names where it has them), or "choice" (one best answer, use at most once).
 - Every answer must be decided by what is shown on screen or in the scenario, with exactly one correct answer. Distractors must be plausible to someone who half knows the topic.
 - Distances in feet and miles only, never meters or kilometers. Never call a device a "box".
 - "explain": 1 to 3 plain sentences: why the answer is right and what the tempting wrong pick actually is.
@@ -419,8 +420,8 @@ Return only JSON in this shape:
 {"title": "short title",
  "scenario": "paragraphs separated by \\n\\n",
  "parts": [
-  {"type": "topology", "prompt": "question ending in ?", "nodes": [{"id": "n1", "label": "CORE-SW1", "kind": "one of ${KINDS.join('|')}", "ip": "10.0.0.2 or empty", "x": 0-100, "y": 0-100}], "links": [{"a": "n1", "b": "n2", "label": "Gi0/1 or empty"}], "answer": "node id", "explain": "..."},
-  {"type": "table", "prompt": "...?", "tool": "the command or window name", "columns": ["Port", "Status"], "rows": [["Gi0/1", "connected"]], "answer": row index from 0, "explain": "..."},
+  {"type": "topology", "prompt": "question ending in ?", "nodes": [{"id": "n1", "label": "short name", "kind": "one of ${KINDS.join('|')}", "ip": "address or other short detail, or empty", "x": 0-100, "y": 0-100}], "links": [{"a": "n1", "b": "n2", "label": "short link label or empty"}], "answer": "node id", "explain": "..."},
+  {"type": "table", "prompt": "...?", "tool": "the command or window name", "columns": ["Name", "Status"], "rows": [["item 1", "value"]], "answer": row index from 0, "explain": "..."},
   {"type": "config", "prompt": "...?", "window": "window title", "fields": [{"label": "Action", "options": ["Allow", "Deny"], "answer": option index from 0}], "explain": "..."},
   {"type": "order", "prompt": "...?", "items": ["in the CORRECT order, 3 to 7 items"], "explain": "..."},
   {"type": "choice", "prompt": "...?", "options": ["4 options"], "answer": index from 0, "explain": "..."}
@@ -489,8 +490,8 @@ Topology: 5 to 10 nodes laid out left to right or top to bottom so labels do not
     const W = 800, H = 470, px = v => 50 + (Math.max(0, Math.min(100, +v || 0)) / 100) * (W - 100), py = v => 40 + (Math.max(0, Math.min(100, +v || 0)) / 100) * (H - 90);
     const pos = {}; x.nodes.forEach((d, i) => { pos[d.id] = [px(d.x ?? (i * 100 / Math.max(1, x.nodes.length - 1))), py(d.y ?? 50)]; });
     const links = x.links.map(l => { const [x1, y1] = pos[l.a], [x2, y2] = pos[l.b]; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln"/>${l.label ? `<text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 - 6}" class="ll">${esc(l.label)}</text>` : ''}`; }).join('');
-    const nodes = x.nodes.map(d => { const [cx, cy] = pos[d.id]; const cls = show ? (d.id === x.answer ? ' right' : d.id === a ? ' wrong' : '') : (d.id === a ? ' sel' : ''); return `<g class="nd${cls}" data-node="${esc(d.id)}" tabindex="${show ? -1 : 0}" role="button" aria-label="${esc(d.label + (d.ip ? ' ' + d.ip : ''))}"><rect x="${cx - 62}" y="${cy - 26}" width="124" height="52" rx="10"/><text x="${cx}" y="${cy - 6}" class="ic">${esc(ICON[d.kind] || 'DEV')}</text><text x="${cx}" y="${cy + 10}" class="lb">${esc(d.label)}</text>${d.ip ? `<text x="${cx}" y="${cy + 40}" class="ip">${esc(d.ip)}</text>` : ''}</g>`; }).join('');
-    return `<div class="topo"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Network diagram">${links}${nodes}</svg></div>`;
+    const nodes = x.nodes.map(d => { const [cx, cy] = pos[d.id]; const cls = show ? (d.id === x.answer ? ' right' : d.id === a ? ' wrong' : '') : (d.id === a ? ' sel' : ''); return `<g class="nd${cls}" data-node="${esc(d.id)}" tabindex="${show ? -1 : 0}" role="button" aria-label="${esc(d.label + (d.ip ? ' ' + d.ip : ''))}"><rect x="${cx - 62}" y="${cy - 26}" width="124" height="52" rx="10"/><text x="${cx}" y="${cy - 6}" class="ic">${esc(ICON[d.kind] || '•')}</text><text x="${cx}" y="${cy + 10}" class="lb">${esc(d.label)}</text>${d.ip ? `<text x="${cx}" y="${cy + 40}" class="ip">${esc(d.ip)}</text>` : ''}</g>`; }).join('');
+    return `<div class="topo"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Diagram">${links}${nodes}</svg></div>`;
   }
 
   function partHTML(x, i, show) {
@@ -509,7 +510,7 @@ Topology: 5 to 10 nodes laid out left to right or top to bottom so labels do not
     if (!topics) { v.innerHTML = '<div class="card"><p class="lead">Loading&hellip;</p></div>'; return; }
     if (st.phase === 'idle') {
       const objs = Object.keys(topics.objective_titles || {});
-      v.innerHTML = `<div class="card"><p class="lead">PBQ drill</p><p>Claude writes you a fresh performance-based question on topics you've already studied: one scenario, four parts, with clicks on a network diagram or tool output like the real exam. It's graded right here when you finish.</p>
+      v.innerHTML = `<div class="card"><p class="lead">PBQ drill</p><p>Claude writes you a fresh performance-based question on topics you've already studied: one scenario, four parts, with clicks on a diagram or tool output instead of plain multiple choice. It's graded right here when you finish.</p>
         <label class="pick">Topics <select id="pobj"><option value="mix">Mix of what you've studied</option>${objs.map(o => `<option value="${esc(o)}" ${o === obj ? 'selected' : ''}>${esc(o)} ${esc(topics.objective_titles[o])}</option>`).join('')}</select></label>
         <div class="row"><button class="btn" id="pgo">Start a PBQ</button><span class="mut">Takes about 30 to 60 seconds to write.</span></div>${err ? `<div class="warn">${esc(err)}</div>` : ''}</div>`;
       $('pobj').onchange = e => { obj = e.target.value; };
@@ -550,7 +551,9 @@ async function boot() {
   if (tab) setTab(tab);
   if (!window.claude) { $('status').textContent = 'Open this page in Claude to load your quizzes.'; return; }
   [files, db, cm] = await Promise.all([claude.use('files'), claude.use('db'), claude.use('comments')]);
-  if (!files) { $('status').textContent = 'Could not reach your study files from here.'; $('view').innerHTML = '<div class="card"><p class="lead">Your quizzes could not load.</p><p class="mut">This page reads them from your Net+ project, so it has to be opened by you, signed in to Claude.</p></div>'; return; }
+  if (!files) { $('status').textContent = 'Could not reach your study files from here.'; $('view').innerHTML = '<div class="card"><p class="lead">Your quizzes could not load.</p><p class="mut">This page reads them from your study project, so it has to be opened by you, signed in to Claude.</p></div>'; return; }
+  try { study = await readJSON('study.json') || {}; } catch (e) {}
+  if (study.short_name) $('title').textContent = document.title = study.short_name + ' Quiz';
   try { current = await readJSON('quiz/current.json'); } catch (e) {}
   if (!current) { $('status').textContent = 'Could not load the quiz list. Reopen the page to try again.'; return; }
   await Promise.all([loadQuiz(current.closing), loadQuiz(current.opening)]);

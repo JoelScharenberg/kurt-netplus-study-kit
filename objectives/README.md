@@ -1,1 +1,1 @@
-Setup writes `N10-009-objectives.md` here from the PDF you give Claude. The public kit leaves it out because CompTIA does not allow its objectives document to be redistributed. Keep your copy of this repo private.
+Setup writes `objectives.md` here from the official exam objectives you give Claude. The public kit has none because vendors generally don't allow their objectives documents to be redistributed. Keep your copy of this repo private.

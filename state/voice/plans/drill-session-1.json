@@ -1,8 +1,7 @@
 {
  "builder_version": "1.12.0",
- "cert": "CompTIA Network+ N10-009",
- "slug": "netplus",
- "objectives_source": "N10-009-objectives.md",
+ "cert": "CERT NAME",
+ "objectives_source": "objectives.md",
  "session": 1,
  "built": null,
  "plan": {

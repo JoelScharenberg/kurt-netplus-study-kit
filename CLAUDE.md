@@ -1,6 +1,6 @@
-# Net+ study project: standing rules
+# Cert study project: standing rules
 
-This repo runs one person's CompTIA Network+ (N10-009) study system. README.md explains the whole design. If `objectives/N10-009-objectives.md` does not exist yet, setup has not run: follow SETUP.md.
+This repo runs one person's study system for one IT certification. `state/study.json` says which one. README.md explains the whole design. If `objectives/objectives.md` does not exist yet, setup has not run: follow SETUP.md.
 
 ## Which file runs what
 
@@ -20,10 +20,11 @@ Prompts live in this repo only. Study state is worked on in the project's shared
 
 | Working copy in `/mnt/project-files/` | Mirror in this repo |
 |---|---|
-| `N10-009-objectives.md` | `objectives/` and `voice-project/` |
+| `study.json` | `state/study.json` |
+| `objectives.md` | `objectives/` and `voice-project/` |
 | `drill/missed-bank.json` | `state/missed-bank.json` |
-| `drill/voice/drill-session-N-netplus.json` | `state/voice/plans/`, and the newest also as `voice-project/current-plan.json` |
-| `drill/voice/netplus-voice-evidence.json` | `state/voice/` |
+| `drill/voice/drill-session-N.json` | `state/voice/plans/`, and the newest also as `voice-project/current-plan.json` |
+| `drill/voice/study-voice-evidence.json` | `state/voice/` |
 | `drill/voice/session-map.json` | `state/session-map.json` |
 | `tutor/` (ledgers, reports, handoffs, chat bundles) | `state/tutor/` |
 | `quiz/` (`current.json`, `sNNN.json`, `keys/`, `results/`) | `state/quiz/` |
@@ -50,8 +51,8 @@ These are the kit's defaults. The learner can change any of them.
 
 ## Practice exams
 
-Follow the engine in full. Its section 9.3 rules for simulation-style tasks are requirements. On top of it:
+Follow the engine in full. Where the exam has performance-based tasks, its section 9.3 rules for simulation-style tasks are requirements. Where it has none, the engine leaves them out. On top of it:
 
 - Publish the form as a private artifact with the database capability, so nothing has to be copied by hand. Autosave answers to db doc `state/<code>-f<N>`, and on Submit or when time runs out save the Markdown export to `results/<code>-f<N>`. Keep the copy and download buttons as a fallback.
-- Save the form, sealed key and engine ledger in `practice/`, named `<code>-f<N>.html`, `<code>-f<N>-key.md`, `<code>-s<N>.md`. The short code is `N10-9`. Never show or summarize the key before the form is graded.
+- Save the form, sealed key and engine ledger in `practice/`, named `<code>-f<N>.html`, `<code>-f<N>-key.md`, `<code>-s<N>.md`. The short code is `short_code` in `study.json`. Never show or summarize the key before the form is graded.
 - To grade, read `results/<code>-f<N>` from the page's database, save it as `practice/<code>-f<N>-res.md`, grade under the engine, write `<code>-f<N>-debrief.md` and the next ledger, then run builder section 10.
